@@ -1,6 +1,6 @@
 # Personal Grocery Tracker
 
-A mobile-first, installable local-first PWA for Costco and Sprouts. Plain HTML/CSS/JavaScript with no runtime packages, backend, API keys, database or subscription. Green is the sole accent: active store, progress and primary actions. No animations.
+A mobile-first, installable local-first PWA for Costco and Sprouts. Plain HTML/CSS/JavaScript with no runtime packages, backend, API keys, database or subscription. Green anchors actions and the selected section; Costco buttons use cranberry. Twelve labeled category colors and local SVG icons identify food types. Georgia headings pair with native system text. Five accessible tabs support touch and keyboard navigation. Controls have no motion.
 
 ## Run
 
@@ -12,7 +12,7 @@ Node.js 20+: `npm test`, then `npm run build`. Build output is `dist/`. Serve wi
 - Buy again: prior items, receipt-backed suggestions, repeat-purchase filter, historical prices, receipt details, completed trips, one-tap re-add.
 - Budget: optional per-store budgets; estimated list and picked-up totals; missing-price count. Decimal amounts × unit prices, rounded per line to cents. Taxes/fees excluded. Old discounts are never assumed current.
 - Pantry: manual Have/Low/Out and optional expiry; Finish trip archives selected items and adds them to Pantry. Historical receipts do not populate Pantry automatically.
-- Meals: twelve starter recipes seeded once, searchable/filterable collection, structured ingredient editor, 1×/2×/3× batch shopping buttons and meal calendar. The chili base is editable. Repeat cookie/filling ingredients combine with compatible unit conversion. Have pantry items and cooking water are skipped. Existing shopping quantities are preserved; different names/brands remain separate. Meal plans use one base batch per scheduled entry and do not sum across separate recipes.
+- Meals: twelve starter recipes seeded once, searchable/filterable collection, structured ingredient editor, 1×/2×/3× batches, separate Add to Costco / Add to Sprouts buttons on every regular recipe, and separate store buttons for planned meals. Direct additions keep the selected store unchanged; the chosen batch stays selected while adding to either store. A meal calendar is included. The chili base is editable. Repeat cookie/filling ingredients combine with compatible unit conversion. Have pantry items and cooking water are skipped. Existing shopping quantities are preserved; different names/brands remain separate. Meal plans use one base batch per scheduled entry and do not sum across separate recipes.
 - Share: native device share or text copy, both snapshots; no real-time sync. This app does not send lists by itself.
 - Voice: browser speech with explicit user prompt where supported; keyboard dictation fallback. Barcode photo detection: browser capability only, otherwise manual code; no online product lookup.
 - Family: six original family cards with eight byte-identical handwritten photos. Read-only recipes and per-recipe grocery checkboxes stay outside regular Shopping, Buy again, Pantry, templates, and meal-plan additions. Checkbox state survives reload/backup. Photos display upright without altering their bytes. Original ingredient notes and alternatives stay intact. One Pie Crust transcription correction was explicitly approved against the photo: 3/4 C + 2 T Crisco (14 T).
@@ -46,10 +46,10 @@ A no-memory agent should orient from this file, run tests/build, read the audit,
 2. Edit amount and unit price; check item; reload. Confirm persistence and correct totals.
 3. Favorite an item, browse Buy again, re-add twice. Confirm no duplicate and favorite remembered.
 4. Mark item At home; set Low; restock. Confirm both views and persistence.
-5. In Meals confirm 12 starter recipes. Select Sprouts, add Chicken Thigh Lettuce Wraps twice, and confirm duplicate-safe needed items. Mark a matching ingredient Have and confirm it skips. Check pumpkin totals (butter 6 tbsp equivalent, maple 1/3 cup + 2 tbsp, vanilla 1.5 tsp). Edit chili and reload; confirm the edit persists without a duplicate seed. Schedule a saved recipe and confirm its ID survives editing.
+5. In Meals confirm 12 starter recipes. While Costco is selected, tap Add to Sprouts on Chicken Thigh Lettuce Wraps twice, and confirm duplicate-safe needed items. Mark a matching ingredient Have and confirm it skips. Check pumpkin totals (butter 6 tbsp equivalent, maple 1/3 cup + 2 tbsp, vanilla 1.5 tsp). Edit chili and reload; confirm the edit persists without a duplicate seed. Schedule a saved recipe and confirm its ID survives editing.
 6. In Family confirm six cards and eight original photos (Peach Cobbler and Best White Bread each have two). Check a family grocery row, reload, and confirm its tick persists. Regular lists, catalog, pantry and meal dropdown must stay unchanged. Verify the original photos can open separately.
 7. Finish a test trip; confirm history and Pantry. Export/import backup and verify all sections.
-7. Check 320/375/390/430px widths, install on phone, open online then reopen offline.
-8. Write findings and exact deployment commit to the verification report. Claim no check without evidence.
+8. Check 320/375/390/430px widths, keyboard arrows/Home/End on the tabs, visible focus, both store buttons at 2× batch, install on phone, open online then reopen offline.
+9. Write findings and exact deployment commit to the verification report. Claim no check without evidence.
 
 Gate: 0 failed tests, 5/5 receipt subtotals reconciled, actual browser persistence, mobile/installed limitations named. Date: October 9, 2026 America/Phoenix.

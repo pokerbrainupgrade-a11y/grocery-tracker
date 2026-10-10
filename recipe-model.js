@@ -36,13 +36,16 @@ export function recipeShoppingRows(recipe,multiplier=1){
  });
 }
 
-export function addRecipeIngredients(s,recipe,multiplier,makeId){
+export function addRecipeIngredients(s,recipe,multiplier,makeId,store=s.store){
+ if(!['Costco','Sprouts'].includes(store))throw Error('Choose Costco or Sprouts.');
+ // Share grocery collections while keeping the user's selected store unchanged.
+ const target={...s,store};
  const rows=recipeShoppingRows(recipe,multiplier),result={added:0,existing:0,skipped:0,cookingOnly:0};
  for(const row of rows){
   if(cookingOnly.has(norm(row.name))){result.cookingOnly++;continue;}
   if(s.pantry.some(p=>norm(p.name)===norm(row.name)&&p.stock==='have')){result.skipped++;continue;}
-  const existing=s.lists[s.store].some(i=>norm(i.name)===norm(row.name));
-  add(s,{...row,quantity:formatAmount(row.amount)+' '+row.unit,notes:'For '+recipe.name+'. Recipe measures; choose a suitable retail pack.'},makeId());
+  const existing=s.lists[store].some(i=>norm(i.name)===norm(row.name));
+  add(target,{...row,quantity:formatAmount(row.amount)+' '+row.unit,notes:'For '+recipe.name+'. Recipe measures; choose a suitable retail pack.'},makeId());
   if(existing)result.existing++;else result.added++;
  }
  return result;

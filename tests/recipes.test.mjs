@@ -60,5 +60,5 @@ test('recipe ingredients enter appropriate shopping categories',()=>{
 test('recipe collection and rules are included in offline build without remote data calls',async()=>{
  const sw=await readFile('sw.js','utf8'),build=await readFile('build.mjs','utf8'),app=await readFile('app.js','utf8');
  for(const file of ['starter-recipes.js','recipe-model.js']){assert.ok(sw.includes(file));assert.ok(build.includes(file));}
- assert.ok(!app.includes('innerHTML'));assert.ok(!app.includes('fetch('));assert.match(sw,/grocery-v4-family/);
+ assert.ok(!app.includes('innerHTML'));assert.ok(!app.includes('fetch('));assert.match(sw,/grocery-v5-color-tabs/);
 });

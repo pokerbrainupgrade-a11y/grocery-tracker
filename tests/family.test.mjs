@@ -73,7 +73,7 @@ test('rendered recipe controls save ticks, keep disclosures open, and roll back 
 test('offline build includes family content, constraints and card renderer',async()=>{
  const sw=await readFile('sw.js','utf8'),build=await readFile('build.mjs','utf8'),app=await readFile('app.js','utf8');
  for(const file of ['family-recipes.js','family-model.js','family-view.js']){assert.ok(sw.includes(file));assert.ok(build.includes(file));}
- assert.match(app,/data-tab/);assert.ok(app.includes("'family'"));assert.ok(!app.includes('innerHTML'));
+ assert.match(await readFile('ui.js','utf8'),/data-tab/);assert.match(await readFile('index.html','utf8'),/data-tab="family"/);assert.ok(!app.includes('innerHTML'));
 });
 
 test('each family card has its matching original photos, with byte-exact files and offline coverage',async()=>{
