@@ -16,6 +16,8 @@ Consolidation uses exact normalized product names, preserving distinctions such 
 
 ## Browser and release verification
 
-Pending production release and direct UI verification. Responsive CSS has mobile breakpoints and wrapping for the added filters and labels. The available browser has no supported mobile emulation or viewport resize API; no physical-phone test is claimed. Production evidence will be recorded after deployment.
+App source commit: `1a16cbd19e235a171041cd9ca0bf36fcea93a05a`.
+The self-contained V6 review preview boots with 32 regular cards, 6 Family cards, exactly 10 AIP cards under its collection filter and isolated preview storage.
+Production deployment was rejected by automatic approval review: the prior GitHub/Vercel approval was scoped to V5, and V6 needs a fresh production release approval. No V6 production deployment was created. The existing V5 production release remains in place. Live verification is pending this approval. Responsive CSS has mobile breakpoints and wrapping for the added filters and labels. The available browser has no supported mobile emulation or viewport resize API; no physical-phone test is claimed. Production evidence will be recorded after deployment.
 
 Deployment target: only `pokerbrainupgrade-a11y/personal-grocery-tracker`, branch `build/grocery-pwa`, project `personal-grocery-tracker` under Anubis Quant Hobby. Git auto-deployment stays disabled. No Anubis repositories, services, credentials, receipt uploads, Family source or Family photos are part of the change.
