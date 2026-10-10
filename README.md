@@ -12,10 +12,16 @@ Node.js 20+: `npm test`, then `npm run build`. Build output is `dist/`. Serve wi
 - Buy again: prior items, receipt-backed suggestions, repeat-purchase filter, historical prices, receipt details, completed trips, one-tap re-add.
 - Budget: optional per-store budgets; estimated list and picked-up totals; missing-price count. Decimal amounts × unit prices, rounded per line to cents. Taxes/fees excluded. Old discounts are never assumed current.
 - Pantry: manual Have/Low/Out and optional expiry; Finish trip archives selected items and adds them to Pantry. Historical receipts do not populate Pantry automatically.
-- Meals: saved recipes with links, pasted ingredients and instructions, date-based meal plan, add missing ingredients. Have items are skipped. Matching names deduplicate without guessing how to sum differing quantities.
+- Meals: twelve starter recipes seeded once, searchable/filterable collection, structured ingredient editor, 1×/2×/3× batch shopping buttons and meal calendar. The chili base is editable. Repeat cookie/filling ingredients combine with compatible unit conversion. Have pantry items and cooking water are skipped. Existing shopping quantities are preserved; different names/brands remain separate. Meal plans use one base batch per scheduled entry and do not sum across separate recipes.
 - Share: native device share or text copy, both snapshots; no real-time sync. This app does not send lists by itself.
 - Voice: browser speech with explicit user prompt where supported; keyboard dictation fallback. Barcode photo detection: browser capability only, otherwise manual code; no online product lookup.
 - Storage: device-local state, validated backups, once-only v1 migration and receipt merge. Original localStorage key is retained. Errors preserve original data and stop editing.
+
+## Recipe collection
+
+`starter-recipes.js` holds curated input separately from stable shopping controls in `recipe-model.js`. Seed IDs remain stable so upgrades and reloads preserve edits, including renamed recipes. Legacy v2 recipes remain readable; invalid older ingredient measures require editing before ingredient buttons become available. Recipe edits keep their ID, so scheduled meals keep working.
+
+All eight requested dishes plus four whole-food fill-ins are present. The lettuce-wrap flavor base was recovered from earlier context and adapted from ground chicken to diced thighs. Pumpkin pies preserve the saved card amounts. Hero wraps are explicitly flagged as the requested exception to organic/minimal processing; no organic certification was verified. Dolce/Greenfield dishes are original adaptations with source links, not endorsements. Wild fish and mineral ingredients do not receive invented organic claims.
 
 ## Receipt data
 
@@ -37,7 +43,7 @@ A no-memory agent should orient from this file, run tests/build, read the audit,
 2. Edit amount and unit price; check item; reload. Confirm persistence and correct totals.
 3. Favorite an item, browse Buy again, re-add twice. Confirm no duplicate and favorite remembered.
 4. Mark item At home; set Low; restock. Confirm both views and persistence.
-5. Save a recipe, plan a date, add ingredients. Confirm stock exclusions and deduplication.
+5. In Meals confirm 12 starter recipes. Select Sprouts, add Chicken Thigh Lettuce Wraps twice, and confirm duplicate-safe needed items. Mark a matching ingredient Have and confirm it skips. Check pumpkin totals (butter 6 tbsp equivalent, maple 1/3 cup + 2 tbsp, vanilla 1.5 tsp). Edit chili and reload; confirm the edit persists without a duplicate seed. Schedule a saved recipe and confirm its ID survives editing.
 6. Finish a test trip; confirm history and Pantry. Export/import backup and verify all sections.
 7. Check 320/375/390/430px widths, install on phone, open online then reopen offline.
 8. Write findings and exact deployment commit to the verification report. Claim no check without evidence.
