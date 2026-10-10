@@ -1,6 +1,6 @@
 # Grocery UI and explicit store buttons — V5 verification
 
-Date: October 9, 2026, America/Phoenix. Status: owner approved GitHub save and Vercel release at 18:56 America/Phoenix; release in progress.
+Date: October 9, 2026, America/Phoenix. Status: owner approved GitHub save and Vercel release at 18:56 America/Phoenix; published and live controls verified.
 
 ## Result
 
@@ -18,11 +18,22 @@ All twelve category text/background pairs exceed 4.5:1 contrast (minimum 5.16:1)
 
 The self-contained review HTML uses a separate preview storage key; it embeds existing original photos and disables service-worker registration. Its bundled JavaScript passed `node --check`. Production continues using grocery-tracker:v1 and retains existing data.
 
-## Limits and release gate
+## Published release and live verification
 
-No GitHub write or new Vercel deployment has been submitted for V5. Current build branch remains 1ae4b1af6ec221effcd1d23e6ef7eb20817d8662; current deployed app commit remains 678e8f4802177a100529f55b63d10afa42456c7d.
+- App commit: 93c4309abb351b3d402590116e393267f92862c0 on build/grocery-pwa. Source saved atomically against the prior branch head. Existing photos and all other tracked source were retained.
+- Vercel production deployment: dpl_H8HpR85J1fFUnnjRhzM9Ugwas2yT, READY, exact matching Git SHA, build 3.629 seconds, alias error null.
+- Stable production URL: https://personal-grocery-tracker.vercel.app/ . Browser displayed version 05 after two reloads activated the new service-worker cache.
+- While Costco remained selected, Olive-Oil Roasted Carrots at 2× batch added 7 missing ingredients to Sprouts (17 → 24), without changing Costco (43). Repeating the Sprouts action added 0 duplicates and marked 7 existing matches needed. Batch selection remained 2× and focus returned to the activated button. The Costco action matched 7 existing ingredients and preserved that store's quantities.
+- Sprouts Shopping displayed Organic carrots at 3 lb, garlic at 4 clove and thyme at 2 tsp. Reload retained Sprouts selection, its 24 items, Costco's 43 items and version 05.
+- End moved Shopping to Family; Right wrapped Family to Shopping. Six family cards retained all eight loaded original photos and the pre-existing saved checkbox. No store-add buttons exist in the Family cards.
+- Rendered tabs were 68px tall and recipe store buttons 48px tall. Buttons showed the intended cranberry/green colors. Desktop page had no horizontal overflow: viewport and page width both 1348px, main content 800px. Screenshot captured and saved as 2026-10-09_Grocery_UI_Release_v5.jpg.
+- No application-origin console errors were observed in the captured log sample; browser-extension metadata messages were excluded.
 
-Browser rendering, actual mobile widths, installed-app storage and offline execution have not been verified for V5. The available browser cannot open a local file preview; protected Vercel preview authentication remains intact. Do not create an authentication bypass or weaken protection. After owner approval, save the reviewed source atomically to build/grocery-pwa, deploy its exact SHA on the existing Anubis Quant Hobby project, verify the stable production URL, and record the release commit and browser findings here.
+No authentication settings were changed, no bypass link was created, no services were purchased, and no Anubis repository was modified.
+
+## Remaining verification limits
+
+The available browser has no supported mobile viewport emulation control. Actual 320/375/390/430px browser rendering, a physical phone's installed-app storage, and offline execution have not been verified for V5. Responsive CSS and contrast checks passed; desktop production behavior and reload persistence are verified. The owner should refresh the phone app until version 05 appears and inspect the new controls there. This limit does not change the verified production deployment or functional controls above.
 
 ## Control classification
 
