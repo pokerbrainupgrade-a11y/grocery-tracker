@@ -24,7 +24,7 @@
 - Existing buy amounts remain user-controlled. Separate scheduled recipes do not sum their requirements automatically.
 - Actual phone/installed/offline checks require a device; prior v2 device feedback is not claimed as a v3 check.
 - Continue gate: 0 failing automated checks and a browser walk of seeding, ingredient add, duplicate protection, editing and reload by 2026-10-09 America/Phoenix. Publish only after the owner approves the concrete v3 release.
-- Browser result and exact app/deployment IDs will be appended after protected staging. Production remains v2.
+- Staging and approved production verification are recorded below. Production now serves v3.
 
 ## Browser walk — protected staging
 - App commit: 5dd48401d56a80084c8941236e0918bc0f270257.
@@ -39,4 +39,18 @@
 - Search for Pumpkin reduced the collection to 1 of 12 recipes. Selected 2x batch and clicked ingredients: 12 combined shopping rows were added. Item details showed butter 0.75 cup, equivalent to 12 tbsp across cookie and filling.
 - No application-origin console errors were observed in this staging walk.
 - Screenshot: 2026-10-09_Recipe_Collection_Preview_v1.jpg.
-- Gate passed for protected staging. Public release awaits owner approval; production continues to serve v2.
+- Gate passed for protected staging; the owner subsequently approved production publishing.
+
+## Approved production release
+- Owner approved the V3 release in this conversation before deployment.
+- App commit: 5dd48401d56a80084c8941236e0918bc0f270257.
+- Production deployment: dpl_5hp6GpNTjdYnfhfS3NjtUGaiCnvY, READY; alias assigned without error.
+- Live URL: https://personal-grocery-tracker.vercel.app/ .
+- Deployed the same pinned app commit tested in staging; automatic Git deployments remain disabled. This report update does not change deployed code.
+- Existing production browser storage retained 37 Costco items and 17 Sprouts items while all 12 recipes were seeded. V2 offline cache required reloads before header 03 appeared.
+- Clicked Olive-Oil Roasted Carrots ingredients to Costco: 6 missing ingredients added and 1 existing match marked needed; Costco rose from 37 to 43, Sprouts stayed 17.
+- Repeated click: 0 added, 7 existing matches; no duplicate rows.
+- Reloaded: header 03, Costco 43 and Sprouts 17 persisted. Reopened Meals: still 12 of 12 recipes.
+- These interactions used the agent's isolated browser storage; they do not change another device's shopping list.
+- Release screenshot: 2026-10-09_Recipe_Collection_Release_v1.jpg.
+- Production gate passed. Actual V3 phone, installed-app and offline-device verification remains a device check; no such result is asserted here.
