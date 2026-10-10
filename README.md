@@ -53,3 +53,11 @@ A no-memory agent should orient from this file, run tests/build, read the audit,
 9. Write findings and exact deployment commit to the verification report. Claim no check without evidence.
 
 Gate: 0 failed tests, 5/5 receipt subtotals reconciled, actual browser persistence, mobile/installed limitations named. Date: October 9, 2026 America/Phoenix.
+
+## Healthy Meals and AIP Meals (V6)
+
+Meals includes the twelve existing recipes, ten owner-supplied Healthy Meals recipes and ten owner-supplied AIP Meals recipes. Use the Collection and Protein filters together; AIP has no separate navigation tab. Family remains separate. Cards retain original ingredient wording and numbered instructions alongside scaled shopping measures. AIP cards carry “Core AIP Elimination,” the original full cooking-time text and the packaged-product label checks.
+
+Choose 1–100 whole servings per card. Unspecified amounts remain unspecified. Select several cards to preview their combined requirements, or add cards individually. Costco and Sprouts are independent. Requirements from different recipes accumulate; repeat additions of the same recipe replace its previous serving contribution. Each calendar entry has its own contribution, so scheduling the same recipe twice counts both meals. Compatible units combine. Different measures remain explicit, and different product names/sourcing requirements stay separate. Manual or priced shopping amounts are preserved with a visible “Recipes need” note and in shared list text. Delete a grocery row to clear its recipe contributions when starting a new plan. Pantry Have items and cooking water retain their existing skip behavior.
+
+New modules are static data and native JavaScript; no new service, dependency or paid feature. The existing local-storage key and backup format remain compatible. The service worker includes the new modules for offline use.

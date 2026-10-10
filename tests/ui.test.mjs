@@ -17,7 +17,7 @@ test('explicit recipe targets preserve store selection, separate quantities and 
  assert.equal(s.store,'Costco');assert.deepEqual(s.lists.Costco,costco);assert.equal(first.added,2);
  const carrot=s.lists.Sprouts.find(i=>i.name==='Carrots');assert.equal(carrot.amount,4);assert.equal(carrot.category,'Frozen');
  assert.ok(s.catalog.some(c=>c.store==='Sprouts'&&c.name==='Carrots'));assert.ok(!s.lists.Sprouts.some(i=>i.name==='Water'));
- carrot.checked=true;assert.equal(addRecipeIngredients(s,recipe,3,makeId,'Sprouts').existing,2);assert.equal(carrot.amount,4);assert.equal(carrot.checked,false);
+ carrot.checked=true;assert.equal(addRecipeIngredients(s,recipe,3,makeId,'Sprouts').existing,2);assert.equal(carrot.amount,6);assert.equal(carrot.checked,false);
  addRecipeIngredients(s,recipe,1,makeId,'Costco');assert.equal(s.lists.Costco[0].amount,7);assert.equal(s.lists.Costco[0].notes,'Keep this');assert.equal(s.lists.Costco[0].checked,false);
  const storage=memory();save(storage,s);assert.deepEqual(load(storage),s);
 });
@@ -41,7 +41,7 @@ class Element {
  click(){if(!this.disabled)this.dispatch('click');}focus(){this.ownerDocument.activeElement=this;}
  querySelectorAll(selector){const found=[];for(const c of this.children){if(c.matches(selector))found.push(c);found.push(...c.querySelectorAll(selector));}return found;}
  querySelector(selector){return this.querySelectorAll(selector)[0]||null;}
- matches(selector){if(selector[0]==='.')return selector.slice(1).split('.').every(c=>this.className.split(' ').includes(c));const m=selector.match(/^\[([^=\]]+)(?:="([^"]*)")?\]$/);if(m)return m[2]===undefined?Object.hasOwn(this.attrs,m[1]):this.attrs[m[1]]===m[2];if(selector==='details[open]')return this.tagName==='DETAILS'&&this.open;return this.tagName===selector.toUpperCase();}
+ matches(selector){if(selector[0]==='.')return selector.slice(1).split('.').every(c=>this.className.split(' ').includes(c));const m=selector.match(/^\[([^=\]]+)(?:="([^"]*)")?\]$/);if(m)return m[2]===undefined?Object.hasOwn(this.attrs,m[1]):this.attrs[m[1]]===m[2];if(selector==='input[type="number"]')return this.tagName==='INPUT'&&this.type==='number';if(selector==='details[open]')return this.tagName==='DETAILS'&&this.open;return this.tagName===selector.toUpperCase();}
 }
 function documentFixture(html){
  const doc={createElement:tag=>new Element(tag,doc),createElementNS:(_,tag)=>new Element(tag,doc)};
@@ -78,11 +78,25 @@ test('actual app store buttons, meal calendar, reload and Family isolation work 
  const globals={document:globalThis.document,window:globalThis.window,navigator:Object.getOwnPropertyDescriptor(globalThis,'navigator'),localStorage:globalThis.localStorage};
  const boot=async suffix=>{globalThis.document=documentFixture(html);globalThis.window={addEventListener(){}};Object.defineProperty(globalThis,'navigator',{value:{},configurable:true});globalThis.localStorage=storage;await import('../app.js?test='+suffix);return globalThis.document;};
  try{
-  let doc=await boot('one'),cards=doc.getElementById('recipes').children;assert.equal(cards.length,12);
-  const batch=cards[0].querySelector('select');batch.value='2';batch.dispatch('change');const buttons=cards[0].querySelectorAll('button'),sprouts=buttons.find(b=>b.attrs['aria-label']?.endsWith('to Sprouts'));assert.ok(sprouts);sprouts.click();
+  let doc=await boot('one'),cards=doc.getElementById('recipes').children;assert.equal(cards.length,32);
+  const batch=cards[0].querySelector('input[type="number"]');batch.value='8';batch.dispatch('input');const buttons=cards[0].querySelectorAll('button'),sprouts=buttons.find(b=>b.attrs['aria-label']?.endsWith('to Sprouts'));assert.ok(sprouts);sprouts.click();
   let after=load(storage);assert.equal(after.store,'Costco');assert.equal(after.lists.Costco.length,0);assert.ok(after.lists.Sprouts.length>0);const sproutsCount=after.lists.Sprouts.length;
-  assert.match(doc.getElementById('status').textContent,/Sprouts:/);assert.equal(doc.getElementById('recipes').children[0].querySelector('select').value,'2');assert.equal(doc.activeElement.attrs['aria-label'].endsWith('to Sprouts'),true);doc.getElementById('recipes').children[0].querySelectorAll('button').find(b=>b.attrs['aria-label']?.endsWith('to Sprouts')).click();assert.equal(load(storage).lists.Sprouts.length,sproutsCount);
+  assert.match(doc.getElementById('status').textContent,/Sprouts:/);assert.equal(doc.getElementById('recipes').children[0].querySelector('input[type="number"]').value,8);assert.equal(doc.activeElement.attrs['aria-label'].endsWith('to Sprouts'),true);doc.getElementById('recipes').children[0].querySelectorAll('button').find(b=>b.attrs['aria-label']?.endsWith('to Sprouts')).click();assert.equal(load(storage).lists.Sprouts.length,sproutsCount);
   doc.getElementById('recipes').children[0].querySelectorAll('button').find(b=>b.attrs['aria-label']?.endsWith('to Costco')).click();assert.equal(load(storage).lists.Costco[0].amount,load(storage).lists.Sprouts[0].amount);doc.getElementById('meal-list-costco').click();after=load(storage);assert.ok(after.lists.Costco.length>0);assert.equal(after.lists.Sprouts.length,sproutsCount);
+  const collection=doc.getElementById('recipe-collection');collection.value='AIP Meals';collection.dispatch('input');
+  let aipCards=doc.getElementById('recipes').children;assert.equal(aipCards.length,10);assert.ok(aipCards.every(c=>c.textContent.includes('Core AIP Elimination')));
+  for(const c of aipCards){assert.ok(c.querySelector('pre').textContent);assert.match(c.querySelector('.recipe-instructions').textContent,/^1\. /);}
+  const protein=doc.getElementById('recipe-protein');protein.value='Pork';protein.dispatch('input');assert.equal(doc.getElementById('recipes').children.length,1);assert.match(doc.getElementById('recipes').textContent,/Carnitas/);
+  protein.value='all';protein.dispatch('input');aipCards=doc.getElementById('recipes').children;
+  const original=aipCards[0].querySelector('pre').textContent,servings=aipCards[0].querySelector('input[type="number"]');servings.value='8';servings.dispatch('input');
+  assert.match(aipCards[0].querySelector('.recipe-ingredients').textContent,/4 lb/);assert.equal(aipCards[0].querySelector('pre').textContent,original);
+  for(const card of [aipCards[0],aipCards[2]]){const select=card.querySelector('input');select.checked=true;select.dispatch('change');}
+  assert.match(doc.getElementById('selection-count').textContent,/2/);assert.match(doc.getElementById('selection-preview').textContent,/4 sprig \+ 2 tbsp/);
+  const beforeAipCostco=structuredClone(load(storage).lists.Costco);doc.getElementById('selected-sprouts').click();assert.deepEqual(load(storage).lists.Costco,beforeAipCostco);
+  const afterAipSprouts=structuredClone(load(storage).lists.Sprouts);doc.getElementById('selected-sprouts').click();assert.deepEqual(load(storage).lists.Sprouts,afterAipSprouts);
+  doc.getElementById('selected-costco').click();assert.deepEqual(load(storage).lists.Sprouts,afterAipSprouts);
+  collection.value='Healthy Meals';collection.dispatch('input');assert.equal(doc.getElementById('recipes').children.length,10);
+  after=load(storage);
   const familyBefore=structuredClone(after.lists);doc.getElementById('tab-family').click();assert.equal(doc.getElementById('pane-family').hidden,false);assert.equal(doc.getElementById('family-recipes').querySelectorAll('button').length,0);
   const tick=doc.getElementById('family-recipes').querySelector('input');tick.checked=true;tick.dispatch('change');assert.deepEqual(load(storage).lists,familyBefore);
   const saved=load(storage);doc=await boot('reload');assert.deepEqual(load(storage),saved);assert.equal(doc.getElementById('family-recipes').querySelector('input').checked,true);

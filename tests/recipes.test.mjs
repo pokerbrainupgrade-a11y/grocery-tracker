@@ -17,12 +17,12 @@ test('all twelve starter recipes have valid shopping measures and metadata',()=>
 test('v2 upgrade adds recipes without changing lists, receipts or custom recipes',()=>{
  const storage=memory(),s=blank();s.recipes=[{id:'custom',name:'My dinner',url:'',ingredients:'Test item | 2 | each',notes:'Mine'}];
  add(s,{name:'Keep me',amount:3,checked:true},'kept');storage.setItem(KEY,JSON.stringify(s));
- const upgraded=load(storage);assert.equal(upgraded.recipes.length,13);assert.deepEqual(upgraded.lists,s.lists);assert.deepEqual(upgraded.receipts,s.receipts);assert.equal(upgraded.recipes[0].notes,'Mine');assert.equal(ensureStarterRecipes(upgraded),0);
+ const upgraded=load(storage);assert.equal(upgraded.recipes.length,33);assert.deepEqual(upgraded.lists,s.lists);assert.deepEqual(upgraded.receipts,s.receipts);assert.equal(upgraded.recipes[0].notes,'Mine');assert.equal(ensureStarterRecipes(upgraded),0);
 });
 test('renamed starter recipe and chili edits persist without reseeding or calendar changes',()=>{
  const s=blank(),storage=memory(),r=s.recipes.find(r=>r.id===find('chili').id);s.meals.push({id:'meal',date:'2026-10-10',recipeId:r.id});
  upsertRecipe(s,{...r,name:'Our custom chili',ingredients:'Organic grass-fed grass-finished ground beef | 3 | lb',notes:'No beans'},r.id,ids());
- save(storage,s);const reloaded=load(storage);assert.equal(reloaded.recipes.length,12);assert.equal(reloaded.recipes.find(x=>x.id===r.id).notes,'No beans');assert.equal(reloaded.meals[0].recipeId,r.id);
+ save(storage,s);const reloaded=load(storage);assert.equal(reloaded.recipes.length,32);assert.equal(reloaded.recipes.find(x=>x.id===r.id).notes,'No beans');assert.equal(reloaded.meals[0].recipeId,r.id);
 });
 test('pumpkin cookie and filling quantities are combined with unit conversion',()=>{
  const rows=recipeShoppingRows(find('pumpkin-pies'));
@@ -49,7 +49,7 @@ test('invalid quantities and incompatible repeated units do not mutate lists',()
 test('recipe editor rejects duplicate names, blank recipes and unsafe links',()=>{
  const s=blank(),r={...find('chili')};assert.throws(()=>upsertRecipe(s,r,null,ids()),/already exists/);
  for(const input of [{...r,name:'   '},{...r,name:'New',url:'javascript:bad'},{...r,name:'New',ingredients:''},{...r,name:'New',baseServings:0}])assert.throws(()=>upsertRecipe(s,input,null,ids()));
- assert.equal(s.recipes.length,12);
+ assert.equal(s.recipes.length,32);
 });
 test('new recipes retain structure across backup and reload',()=>{
  const s=blank(),storage=memory();upsertRecipe(s,{name:'Custom bowl',ingredients:'Organic avocado | 1 | each',url:'',notes:'Cook',baseServings:2,minutes:10,kind:'Dinner'},null,ids());save(storage,s);assert.deepEqual(load(storage),s);
@@ -60,5 +60,5 @@ test('recipe ingredients enter appropriate shopping categories',()=>{
 test('recipe collection and rules are included in offline build without remote data calls',async()=>{
  const sw=await readFile('sw.js','utf8'),build=await readFile('build.mjs','utf8'),app=await readFile('app.js','utf8');
  for(const file of ['starter-recipes.js','recipe-model.js']){assert.ok(sw.includes(file));assert.ok(build.includes(file));}
- assert.ok(!app.includes('innerHTML'));assert.ok(!app.includes('fetch('));assert.match(sw,/grocery-v5-color-tabs/);
+ assert.ok(!app.includes('innerHTML'));assert.ok(!app.includes('fetch('));assert.match(sw,/grocery-v6-healthy-aip-protein/);
 });
