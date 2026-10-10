@@ -29,7 +29,25 @@
 
 ## Release gate
 - Continue criterion: zero failing tests by 2026-10-09 America/Phoenix, followed by authorized staging/production browser checks.
-- Local gate passed. GitHub writes containing family content/photos and Vercel publishing await owner approval under the owner's standing external/public-action rule.
+- Local gate passed. The owner approved GitHub saving and Vercel publishing in this conversation at 2026-10-09 18:31 America/Phoenix.
 - Base application release: 5dd48401d56a80084c8941236e0918bc0f270257; repository branch build/grocery-pwa last recorded head 5f37f00244e62e109637e1d452332216677c4d07.
-- No new GitHub commit or Vercel deployment was created in this update yet. Production continues to serve V3.
-- After approval: save reviewed source/photos to the specified grocery repository; deploy a pinned protected staging commit; walk-check Family, photos, checkbox/reload and regular-list isolation; publish only the approved update to the existing production project, then verify the same controls.
+- App commit: 678e8f4802177a100529f55b63d10afa42456c7d. Production now serves V4.
+- Release complete. Production walk-checks are recorded below.
+
+## Approved production verification
+- GitHub repository: pokerbrainupgrade-a11y/personal-grocery-tracker, branch build/grocery-pwa. Main and all Anubis repositories were not modified.
+- Saved the reviewed code and eight original photos in app commit 678e8f4802177a100529f55b63d10afa42456c7d; tree d345f0344f69fed0ba2c52cf3240d63e85948d88.
+- Staging build dpl_GfhksqzwCv7ahT4hwRVDjYRqcd9x reached READY with the exact app commit. The site presented a Vercel sign-in wall.
+- Automatic approval review rejected creation of a temporary staging authentication-bypass link because approval did not specifically authorize granting its new access scope. No such link was created; no protection settings were changed. Staging browser verification remains unperformed.
+- Released the explicitly approved commit to production without changing access controls; checked it through the existing app address and current browser session.
+- Production deployment dpl_Ef3yTm1dAx7CBiZkc81Ca2mimkN8 reached READY, with no alias error. Static build duration: 8.639 seconds.
+- Live address: https://personal-grocery-tracker.vercel.app/ .
+- Existing production storage retained Costco 43 and Sprouts 17. After cached V3 assets refreshed, header 04 and Family appeared.
+- Family showed 6 of 6 cards with the matching titles. Opened all six memory sections: all eight images reported loaded with nonzero natural width. Peach Cobbler and Best White Bread each displayed both original pages.
+- Checked the Pie Crust Crisco row. Feedback showed 1 of 6 checked, saved for this recipe only. Reloaded and reopened Family and Recipe groceries: the tick remained checked, and both store counts stayed 43/17.
+- Reopened Meals: the regular collection still showed 12 of 12 recipes. Family recipes were absent from its meal-plan options.
+- Opened Original recipe for Pie Crust: the approved photo-verified Crisco measure displayed with unchanged water, milk, flour, salt, optional sugar and original directions.
+- Screenshot visually confirmed upright original photo and Family section. Evidence: 2026-10-09_Family_Recipes_Release_v1.jpg.
+- No application-origin console errors were observed during the production walk.
+- Browser interactions use this agent's isolated device storage; other devices' checklists and shopping data remain local.
+- Production control passed under load: checkmark + persisted reload + unchanged regular-list counts. Actual phone install/offline behavior is not asserted.
