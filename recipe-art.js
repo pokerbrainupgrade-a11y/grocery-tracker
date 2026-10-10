@@ -1,0 +1,37 @@
+// Generated serving inspiration, separate from the immutable recipe data.
+export const PHOTO_ATLASES=[{src:'recipe-photos/meals-atlas-a-v7.png',width:1254,height:1254},{src:'recipe-photos/meals-atlas-b-v7.png',width:1254,height:1254}];
+const ids=[
+ "starter-20261009-lettuce-wraps",
+ "starter-20261009-pumpkin-pies",
+ "starter-20261009-fajitas",
+ "starter-20261009-tomato-soup",
+ "starter-20261009-chili",
+ "starter-20261009-carrots",
+ "starter-20261009-purple-potatoes",
+ "starter-20261009-smoothie",
+ "starter-20261009-dolce-bowl",
+ "starter-20261009-salmon",
+ "starter-20261009-egg-skillet",
+ "starter-20261009-beef-bowl",
+ "healthy-20261009-chicken-bowls",
+ "healthy-20261009-power-skillet",
+ "healthy-20261009-salmon-vegetables",
+ "healthy-20261009-turkey-meatballs",
+ "healthy-20261009-steak-bites",
+ "healthy-20261009-shrimp-chickpeas",
+ "healthy-20261009-coconut-curry",
+ "healthy-20261009-stuffed-peppers",
+ "healthy-20261009-chicken-bean-soup",
+ "healthy-20261009-steak-salad",
+ "aip-20261009-short-ribs",
+ "aip-20261009-carnitas",
+ "aip-20261009-lamb-chops",
+ "aip-20261009-coconut-soup",
+ "aip-20261009-cod-salsa",
+ "aip-20261009-bison-burgers",
+ "aip-20261009-turkey-stuffing",
+ "aip-20261009-scallops",
+ "aip-20261009-pulled-chicken",
+ "aip-20261009-plantain-hash"
+];
+export const RECIPE_ART=Object.fromEntries(ids.map((id,index)=>[id,{atlas:Math.floor(index/16),column:index%4,row:Math.floor(index%16/4)}]));
