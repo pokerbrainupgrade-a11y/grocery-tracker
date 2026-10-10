@@ -25,3 +25,18 @@
 - Actual phone/installed/offline checks require a device; prior v2 device feedback is not claimed as a v3 check.
 - Continue gate: 0 failing automated checks and a browser walk of seeding, ingredient add, duplicate protection, editing and reload by 2026-10-09 America/Phoenix. Publish only after the owner approves the concrete v3 release.
 - Browser result and exact app/deployment IDs will be appended after protected staging. Production remains v2.
+
+## Browser walk — protected staging
+- App commit: 5dd48401d56a80084c8941236e0918bc0f270257.
+- Deployment: dpl_F5i7o5YPrn46S1esN6msW7nSD531, READY, staging.
+- Team/project: anubis-quant / personal-grocery-tracker; framework: none; no install step or environment variables.
+- Preview: https://personal-grocery-tracker-hy3dkc67e-anubis-quant.vercel.app/ .
+- Fresh device showed 12 of 12 starter recipes, with original seven Costco seeds retained.
+- Selected Sprouts, clicked Chicken Thigh Lettuce Wraps: 12 ingredients added to Sprouts. Second click: 0 added, 12 existing matches, shopping count stayed 12.
+- Confirmed chicken amount 1.5 lb in item details and correct Meat & seafood category.
+- Marked the chicken ingredient Have in Pantry; next recipe click skipped that ingredient and kept existing shopping amounts.
+- Changed chili beef amount from 2 to 3 lb through the structured editor. Reloaded, reopened Meals and Edit recipe: amount remained 3; recipe count remained 12.
+- Search for Pumpkin reduced the collection to 1 of 12 recipes. Selected 2x batch and clicked ingredients: 12 combined shopping rows were added. Item details showed butter 0.75 cup, equivalent to 12 tbsp across cookie and filling.
+- No application-origin console errors were observed in this staging walk.
+- Screenshot: 2026-10-09_Recipe_Collection_Preview_v1.jpg.
+- Gate passed for protected staging. Public release awaits owner approval; production continues to serve v2.
