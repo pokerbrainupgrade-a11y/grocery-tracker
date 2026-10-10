@@ -1,10 +1,13 @@
+import {FAMILY_RECIPES} from './family-recipes.js';
+import {setFamilyChecked} from './family-model.js';
+import {renderFamilyCards} from './family-view.js';
 import {KEY,CATEGORIES,RECEIPTS,seed,load,save,migrate,item,add,remember,norm,inferCategory,saveTemplate,reuse,totals,pantryAdd,finishTrip,addIngredients,shareText,mergeReceipts} from './model.js';
 import {RECIPE_KINDS,parseRecipeIngredients,addRecipeIngredients,upsertRecipe,formatAmount} from './recipe-model.js';
 const $=id=>document.getElementById(id),uid=()=>crypto.randomUUID(),money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
 let state,blocked=false,editing=null,editPhoto='',editingRecipe=null,tab='list',tile=false,focus=false,installPrompt,undo;
 function message(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
 try{state=load(localStorage);}catch{state=seed();blocked=true;message('Your saved data could not be read or written. It was not overwritten. Restore browser storage or import a valid backup before making changes.',true);}
-function change(fn,notice='Saved on this device.'){if(blocked){message('Storage recovery required. Import a valid backup before editing.',true);return false;}const next=structuredClone(state);try{fn(next);save(localStorage,next);undo=state;state=next;render();message(notice);return true;}catch(e){message(`Not saved: ${e.message}`,true);return false;}}
+function change(fn,notice='Saved on this device.',renderUI=true){if(blocked){message('Storage recovery required. Import a valid backup before editing.',true);return false;}const next=structuredClone(state);try{fn(next);save(localStorage,next);undo=state;state=next;if(renderUI)render();message(notice);return true;}catch(e){message(`Not saved: ${e.message}`,true);return false;}}
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
 function btn(text,fn,cls='secondary'){const b=el('button',text,cls);b.type='button';b.addEventListener('click',fn);return b;}
 function empty(parent,text){parent.append(el('p',text,'empty'));}
@@ -46,7 +49,16 @@ function renderMeals(){
  }
  $('meal-calendar').replaceChildren();for(const m of [...state.meals].sort((a,b)=>a.date.localeCompare(b.date))){const r=state.recipes.find(r=>r.id===m.recipeId),row=el('div',undefined,'history-row');row.append(el('div',m.date+' · '+(r?.name||'Recipe unavailable')),btn('Remove',()=>change(s=>{s.meals=s.meals.filter(x=>x.id!==m.id);})));$('meal-calendar').append(row);}$('meal-list').disabled=!state.meals.length;
 }
-function render(){for(const store of ['Costco','Sprouts']){document.querySelector(`[data-store="${store}"]`).setAttribute('aria-pressed',String(state.store===store));$(store.toLowerCase()+'-count').textContent=state.lists[store].filter(i=>!i.checked).length;}for(const name of ['list','catalog','pantry','meals']){$('pane-'+name).hidden=tab!==name;const button=document.querySelector(`[data-tab="${name}"]`);if(tab===name)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');}$('suggestions').replaceChildren();for(const c of state.catalog.filter(c=>c.store===state.store)){const o=el('option');o.value=c.name;$('suggestions').append(o);}renderList();renderCatalog();renderPantry();renderMeals();}
+function renderFamily(){
+ const query=norm($('family-search').value);
+ const recipes=FAMILY_RECIPES.filter(r=>!query||norm(r.name+' '+r.original).includes(query));
+ $('family-count').textContent=recipes.length+' of '+FAMILY_RECIPES.length+' family recipes';
+ renderFamilyCards($('family-recipes'),recipes,state,(id,index,checked)=>{
+  const ok=change(s=>setFamilyChecked(s,id,index,checked),'Family recipe checklist saved. Regular groceries unchanged.',false);
+  return ok?state:null;
+ });
+}
+function render(){for(const store of ['Costco','Sprouts']){document.querySelector(`[data-store="${store}"]`).setAttribute('aria-pressed',String(state.store===store));$(store.toLowerCase()+'-count').textContent=state.lists[store].filter(i=>!i.checked).length;}for(const name of ['list','catalog','pantry','meals','family']){$('pane-'+name).hidden=tab!==name;const button=document.querySelector(`[data-tab="${name}"]`);if(tab===name)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');}$('suggestions').replaceChildren();for(const c of state.catalog.filter(c=>c.store===state.store)){const o=el('option');o.value=c.name;$('suggestions').append(o);}renderList();renderCatalog();renderPantry();renderMeals();renderFamily();}
 document.querySelectorAll('[data-store]').forEach(b=>b.addEventListener('click',()=>change(s=>{s.store=b.dataset.store;})));document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render();}));
 $('name').addEventListener('input',()=>{if($('category').value==='')$('name').title='Suggested section: '+inferCategory(state,$('name').value);});
 $('add-form').addEventListener('submit',e=>{e.preventDefault();const known=state.catalog.find(c=>c.store===state.store&&norm(c.name)===norm($('name').value));const input={...known,name:$('name').value,amount:Number($('quantity').value),unit:$('unit').value||'each',quantity:undefined,checked:false,category:$('category').value||inferCategory(state,$('name').value)};if(change(s=>add(s,input,uid()))){$('name').value='';$('quantity').value='1';$('unit').value='each';$('name').focus();}});
@@ -72,5 +84,6 @@ $('export').addEventListener('click',()=>{if(blocked)return;const url=URL.create
 $('receipt-import').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>2000000)throw Error('Receipt import must be under 2 MB.');const input=JSON.parse(await f.text());let n=0;change(s=>{n=mergeReceipts(s,input);},'Receipt import saved locally. Existing items and edits preserved.');}catch(e){message(`Receipt import failed: ${e.message}`,true);}e.target.value='';});
 window.addEventListener('storage',e=>{if(e.key===KEY){try{state=load(localStorage);blocked=false;render();message('Updated from another tab.');}catch{blocked=true;message('Storage could not be read. Recover with a valid backup.',true);}}});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false;});$('install').addEventListener('click',async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('install').hidden=true;}});if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').then(()=>{$('offline-state').textContent='Offline cache available after setup';}).catch(()=>{$('offline-state').textContent='Offline setup unavailable';});
+$('family-search').addEventListener('input',renderFamily);
 addRecipeRow();
 render();

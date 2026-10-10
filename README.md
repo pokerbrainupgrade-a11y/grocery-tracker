@@ -15,9 +15,12 @@ Node.js 20+: `npm test`, then `npm run build`. Build output is `dist/`. Serve wi
 - Meals: twelve starter recipes seeded once, searchable/filterable collection, structured ingredient editor, 1×/2×/3× batch shopping buttons and meal calendar. The chili base is editable. Repeat cookie/filling ingredients combine with compatible unit conversion. Have pantry items and cooking water are skipped. Existing shopping quantities are preserved; different names/brands remain separate. Meal plans use one base batch per scheduled entry and do not sum across separate recipes.
 - Share: native device share or text copy, both snapshots; no real-time sync. This app does not send lists by itself.
 - Voice: browser speech with explicit user prompt where supported; keyboard dictation fallback. Barcode photo detection: browser capability only, otherwise manual code; no online product lookup.
+- Family: six original family cards with eight byte-identical handwritten photos. Read-only recipes and per-recipe grocery checkboxes stay outside regular Shopping, Buy again, Pantry, templates, and meal-plan additions. Checkbox state survives reload/backup. Photos display upright without altering their bytes. Original ingredient notes and alternatives stay intact. One Pie Crust transcription correction was explicitly approved against the photo: 3/4 C + 2 T Crisco (14 T).
 - Storage: device-local state, validated backups, once-only v1 migration and receipt merge. Original localStorage key is retained. Errors preserve original data and stop editing.
 
 ## Recipe collection
+
+family-recipes.js holds original family content and the approved photo transcription correction; family-model.js constrains checklist-only writes, and family-view.js renders cards. Family records are never seeded into regular recipes or purchase history.
 
 `starter-recipes.js` holds curated input separately from stable shopping controls in `recipe-model.js`. Seed IDs remain stable so upgrades and reloads preserve edits, including renamed recipes. Legacy v2 recipes remain readable; invalid older ingredient measures require editing before ingredient buttons become available. Recipe edits keep their ID, so scheduled meals keep working.
 
@@ -44,7 +47,8 @@ A no-memory agent should orient from this file, run tests/build, read the audit,
 3. Favorite an item, browse Buy again, re-add twice. Confirm no duplicate and favorite remembered.
 4. Mark item At home; set Low; restock. Confirm both views and persistence.
 5. In Meals confirm 12 starter recipes. Select Sprouts, add Chicken Thigh Lettuce Wraps twice, and confirm duplicate-safe needed items. Mark a matching ingredient Have and confirm it skips. Check pumpkin totals (butter 6 tbsp equivalent, maple 1/3 cup + 2 tbsp, vanilla 1.5 tsp). Edit chili and reload; confirm the edit persists without a duplicate seed. Schedule a saved recipe and confirm its ID survives editing.
-6. Finish a test trip; confirm history and Pantry. Export/import backup and verify all sections.
+6. In Family confirm six cards and eight original photos (Peach Cobbler and Best White Bread each have two). Check a family grocery row, reload, and confirm its tick persists. Regular lists, catalog, pantry and meal dropdown must stay unchanged. Verify the original photos can open separately.
+7. Finish a test trip; confirm history and Pantry. Export/import backup and verify all sections.
 7. Check 320/375/390/430px widths, install on phone, open online then reopen offline.
 8. Write findings and exact deployment commit to the verification report. Claim no check without evidence.
 
