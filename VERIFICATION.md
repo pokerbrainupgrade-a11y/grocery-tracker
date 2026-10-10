@@ -6,7 +6,10 @@
 - Vercel staging deployment: dpl_Euv9n4YwZG4hLSGawAAm8dPTr2B6
 - Preview: https://personal-grocery-tracker-c2la0s9vt-anubis-quant.vercel.app/
 - Vercel account: Anubis Quant (anubis-quant); project: personal-grocery-tracker.
-- Production remains the earlier application. This revision has not replaced the production alias.
+- Production release was explicitly approved by the owner on 2026-10-09 America/Phoenix.
+- Production deployment: dpl_6oGszUiJVRmV7NMEEXJxe53y6MdV; READY; alias error: none.
+- Live URL: https://personal-grocery-tracker.vercel.app/
+- Production serves the tested application commit e60a045cc8c609a5ca133f48004223eb4eabfc01.
 - Automatic Git deployments remain disabled.
 
 ## Automated verification
@@ -29,4 +32,15 @@
 - CSS includes mobile layouts and touch controls, but actual phone rendering, installed mode, voice recognition, camera barcode recognition and offline launch have not been verified in this environment.
 - Sharing sends a snapshot; it does not provide collaborative synchronization.
 - Historical receipt prices are estimates, not current prices. Pantry stock requires explicit user confirmation.
-- Preview and production use separate device storage because they are separate origins. Import the private file again at the production origin when the release is approved.
+- Preview and production use separate device storage because they are separate origins. Import the private file again at the production origin after this release.
+
+## Production run after approval
+- Vercel rejected direct staging promotion with HTTP 422. Created a production deployment from the same pinned app commit; static build completed in approximately 2.3 seconds.
+- Verified the project, account, production target, commit SHA and production alias mapping through Vercel deployment inspection.
+- Opened the production URL in the browser and verified the v2 Shopping, Buy again, Pantry and Meals interface.
+- Imported the private receipt file locally on the production browser origin. The UI showed 37 Costco and 17 Sprouts items.
+- Reloaded the production app; imported counts and list contents persisted.
+- No application-origin console errors were observed during this production walk.
+- Receipt records were not embedded in deployed source. Each phone must perform its own local import.
+- Device installation, real phone rendering and offline launch remain owner-device checks.
+- Release screenshot: 2026-10-09_Grocery_Tracker_Published_v2.jpg.
