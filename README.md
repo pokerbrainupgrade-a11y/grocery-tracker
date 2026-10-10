@@ -1,34 +1,45 @@
 # Personal Grocery Tracker
 
-Mobile-first local-first PWA for Costco and Sprouts. Plain HTML, CSS, JavaScript; no runtime dependencies, database, API keys, or recurring costs. Green is the single accent: active store, progress, and primary actions.
+A mobile-first, installable local-first PWA for Costco and Sprouts. Plain HTML/CSS/JavaScript with no runtime packages, backend, API keys, database or subscription. Green is the sole accent: active store, progress and primary actions. No animations.
 
-## Run and verify
+## Run
 
-Requires Node.js 20 or later. Run `npm test` for automated checks and `npm run build` to generate `dist/`. Serve `dist/` through any static HTTP server for development. HTTPS is required for installed/offline use, except localhost.
+Node.js 20+: `npm test`, then `npm run build`. Build output is `dist/`. Serve with a static HTTP server; install/offline support requires HTTPS or localhost. Application files are copied, not bundled.
 
-## Controls
+## Features
 
-- Software: add/edit/remove items; quantities; section grouping; checkboxes; next-trip reset; reusable named lists; device storage; validated backup export/import.
-- Rule: source saved on build branch; `vercel.json` disables automatic Git deployments pending owner approval.
-- AI: none. No judgment-dependent control is needed.
+- Shopping: grouped lists, checkboxes, editable amounts/units/prices/notes, favorites, priorities, product reference photos, barcode field, safe deletion, search, filters, tile/list display, shop mode, aisle order, reusable lists and multiline paste.
+- Buy again: prior items, receipt-backed suggestions, repeat-purchase filter, historical prices, receipt details, completed trips, one-tap re-add.
+- Budget: optional per-store budgets; estimated list and picked-up totals; missing-price count. Decimal amounts × unit prices, rounded per line to cents. Taxes/fees excluded. Old discounts are never assumed current.
+- Pantry: manual Have/Low/Out and optional expiry; Finish trip archives selected items and adds them to Pantry. Historical receipts do not populate Pantry automatically.
+- Meals: saved recipes with links, pasted ingredients and instructions, date-based meal plan, add missing ingredients. Have items are skipped. Matching names deduplicate without guessing how to sum differing quantities.
+- Share: native device share or text copy, both snapshots; no real-time sync. This app does not send lists by itself.
+- Voice: browser speech with explicit user prompt where supported; keyboard dictation fallback. Barcode photo detection: browser capability only, otherwise manual code; no online product lookup.
+- Storage: device-local state, validated backups, once-only v1 migration and receipt merge. Original localStorage key is retained. Errors preserve original data and stop editing.
 
-Data lives in localStorage under `grocery-tracker:v1`. Clearing browser data removes lists. Devices and browsers do not synchronize. Export/import supports migration and backups. Corrupt stored data is preserved and editing stops until a valid backup is imported. Write failures are surfaced instead of reporting success.
+## Receipt data
 
-## Deployment gate — October 9, 2026
+`receipt-catalog.js` is an empty import boundary. Private per-run receipt input is a separate local JSON file; never commit or host it. `model.js` holds stable data controls and validation. `2026-10-09_Feature_Benchmark_v1.md` for the five-app/25-feature mapping. Source contains no receipt purchase history, raw PDFs, membership/payment identifiers or delivery addresses. Import receipts through Buy again → Import receipts; file contents are read locally, merged once, and persisted on-device.
 
-Continue only after 0 failed automated tests, 0 horizontal overflows at 320/375/390/430px, and 1 successful actual-browser reload persistence test. Public deployment additionally requires Q's explicit approval. Current browser checks are pending: this execution environment has no supported browser QA capability. Do not claim a production control passed based on model tests.
+## Deployment
 
-Vercel target: Anubis Quant Hobby account, repository `pokerbrainupgrade-a11y/personal-grocery-tracker`. Framework Other; build `npm run build`; output `dist`; no environment variables; no install command required. Select the build branch for manual deployment after approval. Automatic Git deployments are disabled in configuration. Do not enable them or merge into main before approval. Vercel account/project association has not been verified; its connector is not installed.
+Vercel team: `anubis-quant`, team `team_MD3rVmgpCoRByiQDPhrgxN6q`.
+Project: `personal-grocery-tracker`, `prj_icxdGj9FdUOXzBeriL37AtKR6s6x`.
+Build: `npm run build`; output: `dist`; framework Other; no install or env vars.
+Git automatic deployments are disabled. This revision must be verified and owner-approved before public release. Do not modify project authentication without exact approval. No Anubis repository work.
 
-## Walk test after authorized deployment
+Cache name is versioned in `sw.js`; increment on app revisions. Installation caches the whole app, then activates the new version. An already open older app may need another reload to show the update.
 
-1. Open deployed HTTPS URL on iPhone Safari and Android Chrome.
-2. Verify seven Costco seed items and empty Sprouts. Add apples to Sprouts, edit to 2 bags, check the item.
-3. Reload and close/reopen. Confirm store, quantity and check survive.
-4. Save a reusable list, remove an item, reuse the list. Confirm restored item, unchecked state, and no duplicates.
-5. Export and re-import backup. Verify lists match. Cancel removal and confirm data is unchanged.
-6. Verify no horizontal overflow at 320, 375, 390, 430 and 768 pixels and usable touch targets.
-7. Install to Home Screen, open once online, close, enable airplane mode, reopen. Confirm list and editing work offline.
-8. Record browser versions, results, deployment URL and exact commit in verification report.
+## Walk test
 
-Installed-app storage can differ from browser storage. Use backup import when necessary. Offline assets are versioned in `sw.js`; increment cache name when publishing changed assets.
+A no-memory agent should orient from this file, run tests/build, read the audit, then:
+1. Confirm seven original Costco seed items on a fresh device. Import a valid local receipt JSON and verify product counts; old device keeps existing items and receives missing imported products once.
+2. Edit amount and unit price; check item; reload. Confirm persistence and correct totals.
+3. Favorite an item, browse Buy again, re-add twice. Confirm no duplicate and favorite remembered.
+4. Mark item At home; set Low; restock. Confirm both views and persistence.
+5. Save a recipe, plan a date, add ingredients. Confirm stock exclusions and deduplication.
+6. Finish a test trip; confirm history and Pantry. Export/import backup and verify all sections.
+7. Check 320/375/390/430px widths, install on phone, open online then reopen offline.
+8. Write findings and exact deployment commit to the verification report. Claim no check without evidence.
+
+Gate: 0 failed tests, 5/5 receipt subtotals reconciled, actual browser persistence, mobile/installed limitations named. Date: October 9, 2026 America/Phoenix.
