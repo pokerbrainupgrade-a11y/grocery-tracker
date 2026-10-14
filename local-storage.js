@@ -21,7 +21,7 @@ export async function createLocalStore({factory=globalThis.indexedDB,storage=glo
  }
  let writing=Promise.resolve();
  const persist=next=>{validate(next);const snapshot={state:structuredClone(next),migration:'complete',connected:false};writing=writing.then(()=>db.put('snapshot',snapshot));return writing;};
- const controller={state,needsMigration,legacy,commit(next){this.state=structuredClone(next);return persist(this.state);},async confirmMigration(next){if(!needsMigration)return this.state;await persist(next);this.state=structuredClone(next);needsMigration=false;legacy=null;return this.state;},async importBackup(next){validate(next);await persist(next);this.state=structuredClone(next);needsMigration=false;legacy=null;return this.state;},flush:()=>writing,close:()=>db.close()};
+ const controller={state,get needsMigration(){return needsMigration;},get legacy(){return legacy;},commit(next){this.state=structuredClone(next);return persist(this.state);},async confirmMigration(next){if(!needsMigration)return this.state;await persist(next);this.state=structuredClone(next);needsMigration=false;legacy=null;return this.state;},async importBackup(next){validate(next);await persist(next);this.state=structuredClone(next);needsMigration=false;legacy=null;return this.state;},flush:()=>writing,close:()=>db.close()};
  if(!saved&&!needsMigration)await persist(state);
  return controller;
 }
