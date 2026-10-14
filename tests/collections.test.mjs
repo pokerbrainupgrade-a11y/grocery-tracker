@@ -90,7 +90,7 @@ test('AIP import contains no explicit excluded ingredient or silent source alter
  assert.ok(recipeShoppingRows(aip('turkey-stuffing')).some(i=>i.name==='Organic turkey or chicken bone broth, AIP-compliant'));
  assert.ok(recipeShoppingRows(aip('coconut-soup')).some(i=>i.name==='Coconut aminos, soy-free and AIP-compliant'));
 });
-test('AIP collection remains in shared Meals, with no new tab, and ships offline',async()=>{
- const html=await readFile('index.html','utf8');assert.equal((html.match(/role="tab"/g)||[]).length,5);assert.match(html,/<option>AIP Meals<\/option>/);assert.ok(!html.includes('pane-aip'));
+test('AIP collection remains in Meals alongside the dedicated planner tab, and ships offline',async()=>{
+ const html=await readFile('index.html','utf8');assert.equal((html.match(/role="tab"/g)||[]).length,6);assert.match(html,/<option>AIP Meals<\/option>/);assert.ok(html.includes('data-tab="planner"'));assert.ok(!html.includes('pane-aip'));
  for(const file of ['aip-recipes.js','healthy-recipes.js','recipe-requirements.js','recipe-metadata.js']){assert.ok((await readFile('sw.js','utf8')).includes(file));assert.ok((await readFile('build.mjs','utf8')).includes(file));}
 });

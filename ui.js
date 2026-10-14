@@ -52,7 +52,7 @@ export function updateTabs(doc,selected){
 export function setupTabs(doc,onSelect){
  const buttons=[...doc.querySelectorAll('[data-tab]')];
  for(const [index,button]of buttons.entries()){
-  button.prepend(icon({list:'cart',catalog:'repeat',pantry:'pantry',meals:'meals',family:'family'}[button.dataset.tab],doc));
+  button.prepend(icon({list:'cart',catalog:'repeat',pantry:'pantry',meals:'meals',planner:'meals',family:'family'}[button.dataset.tab],doc));
   button.addEventListener('click',()=>onSelect(button.dataset.tab));
   button.addEventListener('keydown',event=>{
    const next={ArrowRight:(index+1)%buttons.length,ArrowLeft:(index+buttons.length-1)%buttons.length,Home:0,End:buttons.length-1}[event.key];

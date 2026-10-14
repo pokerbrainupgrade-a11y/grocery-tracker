@@ -5,6 +5,8 @@ import {seed,save,load} from '../model.js';
 import {PHOTO_ATLASES,RECIPE_ART} from '../recipe-art.js';
 import {recipeMedia} from '../recipe-view.js';
 import {documentFixture} from './dom-fixture.mjs';
+import {IDBFactory} from 'fake-indexeddb';
+import {openLocalStore} from '../local-storage.js';
 
 test('every original regular recipe has one unique, bounded food photo and both atlases ship offline',async()=>{
  const recipes=seed().recipes,slots=new Set();assert.deepEqual(Object.keys(RECIPE_ART).sort(),recipes.map(r=>r.id).sort());
@@ -21,20 +23,21 @@ test('custom recipes use an honest fallback instead of inheriting another recipe
 });
 
 test('gallery pages reach all recipes, retain cross-page selections, reset after filtering, and titles open details',async()=>{
- const html=await readFile('index.html','utf8'),values=new Map(),storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)},s=seed();s.lists={Costco:[],Sprouts:[]};save(storage,s);
- const previous={document:globalThis.document,window:globalThis.window,navigator:Object.getOwnPropertyDescriptor(globalThis,'navigator'),localStorage:globalThis.localStorage};
- globalThis.document=documentFixture(html);globalThis.window={addEventListener(){}};globalThis.localStorage=storage;Object.defineProperty(globalThis,'navigator',{value:{},configurable:true});
+ const html=await readFile('index.html','utf8'),values=new Map(),storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)},factory=new IDBFactory(),s=seed();s.lists={Costco:[],Sprouts:[]};save(storage,s);
+ const db=await openLocalStore(factory);await db.put('snapshot',{state:s,migration:'complete',connected:false});
+ const previous={document:globalThis.document,window:globalThis.window,navigator:Object.getOwnPropertyDescriptor(globalThis,'navigator'),localStorage:globalThis.localStorage,indexedDB:globalThis.indexedDB};
+ globalThis.document=documentFixture(html);globalThis.window={addEventListener(){}};globalThis.localStorage=storage;globalThis.indexedDB=factory;Object.defineProperty(globalThis,'navigator',{value:{},configurable:true});let app;
  try{
-  await import('../app.js?test=gallery');const doc=globalThis.document;doc.getElementById('tab-meals').click();const cards=()=>doc.getElementById('recipes').children,ids=[];
+  app=await import('../app.js?test=gallery');await app.flushStorage();const state=async()=>{await app.flushStorage();return app.currentState();};const doc=globalThis.document;doc.getElementById('tab-meals').click();const cards=()=>doc.getElementById('recipes').children,ids=[];
   const tick=()=>{const input=cards()[0].querySelector('input');input.checked=true;input.dispatch('change');};
   assert.equal(doc.getElementById('recipe-prev').disabled,true);tick();ids.push(...cards().map(c=>c.dataset.recipeId));
   doc.getElementById('recipe-next').click();assert.equal(cards().length,12);tick();ids.push(...cards().map(c=>c.dataset.recipeId));
   doc.getElementById('recipe-next').click();assert.equal(cards().length,8);assert.equal(doc.getElementById('recipe-next').disabled,true);ids.push(...cards().map(c=>c.dataset.recipeId));assert.deepEqual(ids,s.recipes.map(r=>r.id));assert.equal(new Set(ids).size,32);
   doc.getElementById('recipe-prev').click();doc.getElementById('recipe-prev').click();assert.equal(cards()[0].querySelector('input').checked,true);assert.match(doc.getElementById('selection-count').textContent,/2 selected/);
-  const costco=structuredClone(load(storage).lists.Costco);doc.getElementById('selected-sprouts').click();assert.deepEqual(load(storage).lists.Costco,costco);assert.ok(load(storage).lists.Sprouts.length>0);
+  const costco=structuredClone((await state()).lists.Costco);doc.getElementById('selected-sprouts').click();let current=await state();assert.deepEqual(current.lists.Costco,costco);assert.ok(current.lists.Sprouts.length>0);
   doc.getElementById('recipe-next').click();doc.getElementById('recipe-next').click();const search=doc.getElementById('recipe-search');search.value='Pumpkin';search.dispatch('input');assert.equal(cards().length,1);assert.match(doc.getElementById('recipe-page').textContent,/Page 1 of 1/);assert.equal(doc.getElementById('recipe-pagination').hidden,true);
   cards()[0].querySelector('.recipe-title-button').click();assert.equal(doc.getElementById('recipe-dialog').open,true);assert.match(doc.getElementById('recipe-dialog-title').textContent,/Pumpkin/);assert.equal(doc.getElementById('recipe-dialog-content').querySelector('.recipe-instructions').textContent,s.recipes[1].notes);doc.getElementById('recipe-dialog-close').click();assert.equal(doc.activeElement,cards()[0].querySelector('.recipe-image-button'));
   search.value='no such recipe';search.dispatch('input');assert.match(doc.getElementById('recipes').textContent,/No recipes match/);assert.equal(doc.getElementById('recipe-next').disabled,true);assert.match(doc.getElementById('selection-count').textContent,/2 selected/);
   doc.getElementById('selection-clear').click();assert.equal(doc.getElementById('recipe-selection').hidden,true);
- }finally{globalThis.document=previous.document;globalThis.window=previous.window;globalThis.localStorage=previous.localStorage;if(previous.navigator)Object.defineProperty(globalThis,'navigator',previous.navigator);else delete globalThis.navigator;}
+ }finally{globalThis.document=previous.document;globalThis.window=previous.window;globalThis.localStorage=previous.localStorage;globalThis.indexedDB=previous.indexedDB;if(previous.navigator)Object.defineProperty(globalThis,'navigator',previous.navigator);else delete globalThis.navigator;}
 });

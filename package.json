@@ -1,1 +1,1 @@
-{"name":"personal-grocery-tracker","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test tests/*.test.mjs"}}
+{"name":"personal-grocery-tracker","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test tests/*.test.mjs","test:planner-browser":"node tests/planner-browser.mjs","test:inventory-browser":"node tests/inventory-browser.mjs"},"devDependencies":{"fake-indexeddb":"6.2.5"}}
