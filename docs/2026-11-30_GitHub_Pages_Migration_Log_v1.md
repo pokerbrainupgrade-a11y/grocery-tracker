@@ -12,3 +12,4 @@ Asana: "Grocery Tracker — GitHub Pages Migration" (gid 1221024025045145). Resu
 - 2026-11-30 08:55 MST — S1.2 Q pushed v7-meal-planner:main from the old folder (agent push was blocked by the permission guard). Done.
 - 2026-11-30 08:56 MST — S1.3 Cloned to ~/Personal-Apps/grocery-tracker: one branch (main), no tags, HEAD 89e1be0, 29 commits, no untracked files, history scan 0 hits. Pass.
 - 2026-11-30 08:57 MST — S1.4 Added plan + this log in docs/; committed, not pushed.
+- 2026-11-30 08:57 MST — S2.1 manifest id/start_url/scope "/" → "./"; new tests/pages.test.mjs guard proven failing on the old manifest (actual '/'), then npm test 70/70. Committed.
