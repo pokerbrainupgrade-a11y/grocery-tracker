@@ -21,3 +21,16 @@ test('page links and service-worker cache entries are relative, never root paths
   assert.ok(assets.length>=30,'expected service-worker assets to scan');
   for(const asset of assets)assert.ok(asset.startsWith('./'),`sw.js asset ${asset} is not relative`);
 });
+
+// Pages cannot send headers, so the policy vercel.json used to send lives in <meta> tags.
+// frame-ancestors and X-Content-Type-Options cannot be set by <meta>; that is an accepted limit.
+const CSP="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'self'";
+
+test('index.html carries the content security policy and no-referrer policy before any resource loads',async()=>{
+  const html=await readFile('index.html','utf8');
+  const head=html.slice(0,html.indexOf('<link'));
+  assert.ok(head.includes(`<meta http-equiv="Content-Security-Policy" content="${CSP}">`),'CSP meta missing or changed');
+  assert.ok(head.includes('<meta name="referrer" content="no-referrer">'),'referrer meta missing');
+  assert.ok(!html.includes('frame-ancestors'),'frame-ancestors is ignored in <meta> and logs a console error');
+  assert.equal((html.match(/Content-Security-Policy/g)||[]).length,1);
+});
