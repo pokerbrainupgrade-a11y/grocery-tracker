@@ -75,3 +75,24 @@ What changed and why:
 | 14 | `npm run build` | PASS | `Static build ready in dist/`; `dist/` copies of `facebook-recipes.js`, `recipe-model.js`, `planner-engine.js` are byte-identical to source |
 
 Not verified here: no browser run for these two fixes (no layout change; the dialog now shows "2 fl oz" text). Production waits for the owner-approved deploy.
+
+### Codex review of the fixes
+
+`codex review --base a247966` (commits `66f6879`, `5802b71`), verbatim:
+
+> The household-meal exclusions and fluid-ounce corrections are consistent with the existing planner and quantity calculations. All 69 tests pass, and no actionable regressions were identified.
+
+No P0/P1/P2 findings.
+
+### Browser check of the fixes
+
+This run replaces the "no browser run" note above. Build of `5802b71` (`npm run build`), served with `python3 -m http.server 8787 --bind 127.0.0.1 --directory dist`. Headless Chromium, Playwright 1.63.0, 390px, fresh device, service worker ready before checks. 0 page errors. Script and report: `local-playwright-results/codex-p2/codex-p2-browser.mjs` and `report.json` (local, not in Git: this commit is docs only).
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 15 | Saved Videos shows 84 | PASS | `84 of 116 recipes · showing 1–12`; 84 cards counted across pages |
+| 16 | Cannoli Espresso Martini shows "2 fl oz" for vodka | PASS | Ingredient rows: `2 fl oz — Espresso`, `2 fl oz — Vodka`, `1 fl oz — Coffee liqueur`, `2 tsp — Mascarpone`, `amount not specified — Ricotta`, `1 tsp — Powdered sugar`, `3 fl oz — Heavy cream`, `0.25 tsp — Vanilla extract`, `amount not specified — Cannoli shell for garnish`; original line `2 fl oz Vodka` shown. Screenshot `local-playwright-results/codex-p2/martini-dialog-390.png`: no clipped or overlapping text |
+| 17 | This week's plan, meal type "All recipe types", never schedules a dog treat, the baby food bowl or a home remedy | PASS | Set through the planner settings form (`mealType: all` saved). Generate Week, then Regenerate Week 24 times (app's own random seeds), all for week `2026-11-30`: 67 distinct recipes scheduled, none of the 7. The "Review an eligible recipe" picker lists 109 recipes, none of the 7. Screenshot `local-playwright-results/codex-p2/planner-week-390.png` |
+| 18 | The same script fails on the pre-fix build (`a247966`, built separately) | FAIL as expected | Vodka row `2 oz — Vodka`. Planner: picker listed 116 including all 7; 5 of 25 generations scheduled one (Onion Honey Citrus Syrup twice, Frozen Watermelon Dog Treats, Onion Honey Tea, 4-Ingredient Dog Treats) |
+
+README "Saved Videos (V8)" now records the 11 `oz` → `fl oz` cocktail rows as the one exception to frozen recipe data.

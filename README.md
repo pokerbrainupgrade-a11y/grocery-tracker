@@ -72,7 +72,7 @@ New photos total 7,483,419 bytes and are cached with the app. First installation
 
 ## Saved Videos (V8)
 
-Meals adds an 84-recipe Saved Videos collection, extracted on November 30, 2026 from the owner's Facebook saved videos. `facebook-recipes.js` holds the records (`FACEBOOK_RECIPES`, IDs `fb-20261130-*`); `import/2026-11-30_Facebook_Recipes_Manifest_v1.md` records what was checked, kept, watch-listed and excluded. The data is frozen: names, ingredients, amounts, notes, links, servings and minutes are not edited in this repository.
+Meals adds an 84-recipe Saved Videos collection, extracted on November 30, 2026 from the owner's Facebook saved videos. `facebook-recipes.js` holds the records (`FACEBOOK_RECIPES`, IDs `fb-20261130-*`); `import/2026-11-30_Facebook_Recipes_Manifest_v1.md` records what was checked, kept, watch-listed and excluded. The data is frozen: names, ingredients, amounts, notes, links, servings and minutes are not edited in this repository. One exception: on 2026-11-30, 11 cocktail rows (Cannoli Espresso Martini, Polyjuice Cocktail, Bubbling Witches Brew) changed `oz` to `fl oz`, with their matching original ingredient lines, so the liquids count as volume.
 
 Nothing is invented. An amount the video did not state is stored as `| taste | to taste` and shows as “amount not specified”; adding the recipe puts the ingredient on the list without a quantity. Each record carries `sourceCompleteness`: Full (12, amounts and method), Ingredients (49, no amounts) or Partial (23, some ingredients only). Check the video before shopping for anything not Full. Placeholder servings and minutes are named in each record's notes.
 
