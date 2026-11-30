@@ -60,7 +60,9 @@ export function allRecipes(s){
  const p=planner(s);
  return [...s.recipes,...FAMILY_RECIPES.map(f=>{const m=p.familyMeasures.find(x=>x.id===f.id);return {...f,ingredients:m?.ingredients||'',baseServings:m?.baseServings,collection:'Family',kind:'Other'};})];
 }
-export function eligibleRecipes(s){const settings=planner(s).settings,f=settings.filters;return allRecipes(s).filter(r=>(r.collection==='Family'?f.family:r.collection==='AIP Meals'?f.aip:f.regular)&&(r.collection==='Family'||settings.mealType==='all'||r.kind===settings.mealType));}
+// Pet food, baby food and home remedies are not household meals: never auto-scheduled (still in the gallery and addable by hand).
+const householdMeal=r=>!['Pet','Baby food','Remedy'].includes(r.recipeCategory)&&r.style!=='Home remedy';
+export function eligibleRecipes(s){const settings=planner(s).settings,f=settings.filters;return allRecipes(s).filter(r=>householdMeal(r)&&(r.collection==='Family'?f.family:r.collection==='AIP Meals'?f.aip:f.regular)&&(r.collection==='Family'||settings.mealType==='all'||r.kind===settings.mealType));}
 export function recipeNeeds(s,r,servings){
  if(!Number.isInteger(servings)||servings<2||servings>6)throw Error('Choose 2–6 whole servings.');
  if(!r.ingredients)throw Error(r.name+': enter planning measures from the original Family card.');

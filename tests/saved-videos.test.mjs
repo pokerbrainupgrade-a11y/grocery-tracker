@@ -9,6 +9,7 @@ import {openLocalStore} from '../local-storage.js';
 import {validate,ensureStarterRecipes} from '../model.js';
 import {matchesRecipe,validRecipeMetadata} from '../recipe-metadata.js';
 import {recipeShoppingRows,addRecipeIngredients} from '../recipe-model.js';
+import {ensurePlanner,eligibleRecipes,allRecipes,generateWeek} from '../planner-engine.js';
 import {RECIPE_ART} from '../recipe-art.js';
 
 test('84 Saved Videos records seed alongside the 32 regular recipes with the expected collection counts',()=>{
@@ -46,4 +47,16 @@ test('an existing device snapshot with only the original 32 recipes gains Saved 
   assert.equal(s.recipes.filter(r=>r.collection==='Saved Videos').length,FACEBOOK_RECIPES.length);
   const reopened=await openLocalStore(factory),saved=await reopened.get('snapshot');reopened.close();assert.equal(saved.state.recipes.length,116);
  }finally{globalThis.document=previous.document;globalThis.window=previous.window;globalThis.localStorage=previous.localStorage;globalThis.indexedDB=previous.indexedDB;if(previous.navigator)Object.defineProperty(globalThis,'navigator',previous.navigator);else delete globalThis.navigator;}
+});
+
+const NOT_HOUSEHOLD_MEALS=['fb-20261130-baby-first-food-bowl','fb-20261130-ginger-turmeric-shot','fb-20261130-husky-dog-treats','fb-20261130-onion-celery-garlic-broth','fb-20261130-onion-honey-citrus-syrup','fb-20261130-onion-honey-tea','fb-20261130-watermelon-dog-treats'];
+test('the planner never auto-schedules pet food, baby food or home remedies (Codex repro: all types, week 2026-11-30, seed 11)',()=>{
+ const s=seed(),settings=ensurePlanner(s).settings;settings.filters={regular:true,aip:true,family:true};
+ for(const mealType of ['all','Dinner','Breakfast']){settings.mealType=mealType;assert.deepEqual(eligibleRecipes(s).filter(r=>NOT_HOUSEHOLD_MEALS.includes(r.id)),[],mealType);}
+ settings.mealType='all';const eligible=new Set(eligibleRecipes(s).map(r=>r.id));
+ assert.deepEqual(allRecipes(s).filter(r=>!eligible.has(r.id)).map(r=>r.id).sort(),NOT_HOUSEHOLD_MEALS);
+ settings.filters={regular:true,aip:true,family:false};
+ for(const key of ['11',...Array.from({length:20},(_,i)=>String(i))]){const plan=generateWeek(s,{week:'2026-11-30',seed:key});assert.deepEqual(plan.meals.filter(m=>NOT_HOUSEHOLD_MEALS.includes(m.recipeId)),[],'seed '+key);}
+ const shown=s.recipes.filter(r=>NOT_HOUSEHOLD_MEALS.includes(r.id));assert.equal(shown.length,7);assert.ok(shown.every(r=>matchesRecipe(r,{collection:'Saved Videos'})));
+ s.lists={Costco:[],Sprouts:[]};let n=0;addRecipeIngredients(s,shown.find(r=>r.id==='fb-20261130-watermelon-dog-treats'),1,()=>'pet-test-'+n++,'Costco');assert.ok(s.lists.Costco.length>0);validate(s);
 });
