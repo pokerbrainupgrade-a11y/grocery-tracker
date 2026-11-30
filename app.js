@@ -9,7 +9,7 @@ import {AIP_FOOD_STANDARDS} from './aip-recipes.js';
 import {FAMILY_RECIPES} from './family-recipes.js';
 import {setFamilyChecked} from './family-model.js';
 import {renderFamilyCards} from './family-view.js';
-import {CATEGORIES,RECEIPTS,seed,migrate,item,add,remember,norm,inferCategory,saveTemplate,reuse,totals,pantryAdd,finishTrip,addIngredients,shareText,mergeReceipts,validate} from './model.js';
+import {CATEGORIES,RECEIPTS,seed,migrate,item,add,remember,norm,inferCategory,saveTemplate,reuse,totals,pantryAdd,finishTrip,addIngredients,shareText,mergeReceipts,validate,ensureStarterRecipes} from './model.js';
 import {RECIPE_KINDS,parseRecipeIngredients,addRecipeIngredients,upsertRecipe,formatAmount,recipeShoppingRows,ingredientQuantity,servingsMultiplier,addRecipeSelection,recipeSelectionShoppingRows,scheduleMeal} from './recipe-model.js';
 import {PROTEINS,recipeProtein,matchesRecipe} from './recipe-metadata.js';
 import {icon,categoryBadge,CATEGORY_UI,setupTabs,updateTabs} from './ui.js';
@@ -23,7 +23,7 @@ for(const id of ['recipe-protein','recipe-edit-protein'])for(const protein of PR
 for(const standard of AIP_FOOD_STANDARDS)$('aip-standards').append(el('li',standard));
 function message(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
 let localStore;
-try{localStore=await createLocalStore();state=localStore.state;ensurePlanner(state);initializeInventory(state);validate(state);blocked=localStore.needsMigration;if(!blocked)await localStore.commit(state);}catch(e){state=seed();ensurePlanner(state);initializeInventory(state);blocked=true;message('Local storage unavailable: '+e.message,true);}
+try{localStore=await createLocalStore();state=localStore.state;ensureStarterRecipes(state);ensurePlanner(state);initializeInventory(state);validate(state);blocked=localStore.needsMigration;if(!blocked)await localStore.commit(state);}catch(e){state=seed();ensurePlanner(state);initializeInventory(state);blocked=true;message('Local storage unavailable: '+e.message,true);}
 export async function flushStorage(){await localStore?.flush();}
 export function currentState(){return structuredClone(state);}
 function change(fn,notice='Saved on this device.',renderUI=true){if(blocked){message(localStore?.needsMigration?'To edit your saved groceries, tap “Keep using my saved groceries” above. You can still browse both stores.':'Saving is unavailable. Export a backup before reloading, then restore browser storage or import your backup.',true);return false;}const next=structuredClone(state);try{fn(next);if(next.planner?.activeWeek){const active=next.planner.plans.find(p=>p.id===next.planner.activeWeek);if(active)active.manualRefs=[...new Set([...active.manualRefs,...manualItems(next).map(i=>manualRef(i.store,i))])];}synchronizeReceipts(next);refreshGroceries(next);validate(next);const saving=localStore.commit(next);undo=state;state=next;if(renderUI)render();message('Saving locally…');saving.then(()=>message(notice)).catch(e=>{blocked=true;message('Storage failed. Export a backup before reloading: '+e.message,true);});return true;}catch(e){message(`Not saved: ${e.message}`,true);return false;}}
