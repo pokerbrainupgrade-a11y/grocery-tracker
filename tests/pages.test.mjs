@@ -42,3 +42,12 @@ test('secret and local-only files can never be committed to the public repo',asy
     assert.ok(out.length>0,`${path} is not ignored`);
   }
 });
+
+test('Pages workflow deploys main only after tests and build pass',async()=>{
+  const wf=await readFile('.github/workflows/deploy.yml','utf8');
+  assert.match(wf,/on:\s*\n\s*push:\s*\n\s*branches: \[main\]/);
+  const order=['npm test','npm run build','actions/upload-pages-artifact','actions/deploy-pages'].map(step=>{const at=wf.indexOf(step);assert.ok(at>=0,`workflow is missing ${step}`);return at;});
+  assert.deepEqual([...order].sort((a,b)=>a-b),order,'tests and build must run before upload and deploy');
+  assert.match(wf,/path: dist\b/);
+  assert.match(wf,/needs: build/);
+});
