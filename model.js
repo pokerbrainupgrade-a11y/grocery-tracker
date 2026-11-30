@@ -3,6 +3,7 @@ import {RECEIPTS,RECEIPT_BATCH} from './receipt-catalog.js';
 import {STARTER_RECIPES} from './starter-recipes.js';
 import {HEALTHY_RECIPES} from './healthy-recipes.js';
 import {AIP_RECIPES} from './aip-recipes.js';
+import {FACEBOOK_RECIPES} from './facebook-recipes.js';
 import {validRecipeRequirements} from './recipe-requirements.js';
 import {validRecipeMetadata} from './recipe-metadata.js';
 import {validateFamilyChecklists} from './family-model.js';
@@ -21,7 +22,7 @@ export function validateReceiptInput(input){
 }
 export function mergeReceipts(s,input){if(!input)return 0;validateReceiptInput(input);if(s.receiptBatches.includes(input.batch))return 0;const fresh=input.receipts.filter(r=>!s.receipts.some(x=>x.id===r.id));let n=0;for(const p of receiptProducts(fresh)){const old=s.lists[p.store].find(i=>norm(i.name)===norm(p.name));const i=item(p,`receipt-${p.store}-${norm(p.name)}`);if(!old){s.lists[p.store].push(i);n++;}if(!s.catalog.some(c=>c.key===p.key))remember(s,i,p.store);const c=s.catalog.find(c=>c.key===p.key);Object.assign(c,{history:[...(c.history||[]),...p.history],frequency:(c.frequency||0)+p.frequency});}s.receipts.push(...structuredClone(fresh));s.receiptBatches.push(input.batch);return n;}
 
-export function ensureStarterRecipes(s){let count=0;for(const r of [...STARTER_RECIPES,...HEALTHY_RECIPES,...AIP_RECIPES])if(!s.recipes.some(old=>old.id===r.id||norm(old.name)===norm(r.name))){s.recipes.push(structuredClone(r));count++;}return count;}
+export function ensureStarterRecipes(s){let count=0;for(const r of [...STARTER_RECIPES,...HEALTHY_RECIPES,...AIP_RECIPES,...FACEBOOK_RECIPES])if(!s.recipes.some(old=>old.id===r.id||norm(old.name)===norm(r.name))){s.recipes.push(structuredClone(r));count++;}return count;}
 export function seed(){const s=defaults();for(const [name,category] of [['Kinder seasoning','Pantry'],['Black pepper','Pantry'],['Coconut water','Beverages'],['Chicken tenders','Meat & seafood'],['Frozen blueberries','Frozen'],['Mixed frozen fruit','Frozen'],['Dawn dish soap','Household']]){const i=item({name,category},`seed-${s.lists.Costco.length}`);s.lists.Costco.push(i);remember(s,i);}ensureStarterRecipes(s);return s;}
 const string=(v,max)=>typeof v==='string'&&v.length<=max;
 const money=v=>v===null||(typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100000);
