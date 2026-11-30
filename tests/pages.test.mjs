@@ -34,3 +34,11 @@ test('index.html carries the content security policy and no-referrer policy befo
   assert.ok(!html.includes('frame-ancestors'),'frame-ancestors is ignored in <meta> and logs a console error');
   assert.equal((html.match(/Content-Security-Policy/g)||[]).length,1);
 });
+
+test('secret and local-only files can never be committed to the public repo',async()=>{
+  const {execFileSync}=await import('node:child_process');
+  for(const path of ['.household-code.local','firestore.rules.local','.env','.env.production','.vercel/project.json']){
+    const out=execFileSync('git',['check-ignore','--no-index','-v',path],{encoding:'utf8'}).trim();
+    assert.ok(out.length>0,`${path} is not ignored`);
+  }
+});
