@@ -32,10 +32,11 @@ All eight requested dishes plus four whole-food fill-ins are present. The lettuc
 
 ## Deployment
 
-Vercel team: `anubis-quant`, team `team_MD3rVmgpCoRByiQDPhrgxN6q`.
-Project: `personal-grocery-tracker`, `prj_icxdGj9FdUOXzBeriL37AtKR6s6x`.
-Build: `npm run build`; output: `dist`; framework Other; no install or env vars.
-Git automatic deployments are disabled. This revision must be verified and owner-approved before public release. Do not modify project authentication without exact approval. No Anubis repository work.
+Live: https://pokerbrainupgrade-a11y.github.io/grocery-tracker/ (GitHub Pages, public repo `pokerbrainupgrade-a11y/grocery-tracker`).
+Pushing to `main` deploys: `.github/workflows/deploy.yml` installs, runs `npm test`, runs `npm run build` and publishes `dist/`. A failing test stops the deploy. No other branch deploys.
+The app lives under `/grocery-tracker/`, so every path stays relative: the manifest `id`, `start_url` and `scope` are `./`, and `tests/pages.test.mjs` fails on any root path. Pages cannot send HTTP headers; the content security policy and `no-referrer` policy are `<meta>` tags in `index.html`. `frame-ancestors` and `X-Content-Type-Options: nosniff` cannot be set that way: accepted limit.
+Vercel is retired (2026-11-30): no `vercel.json`, no Vercel commands. Pre-migration history and unmerged branches stay in the private archive repo `pokerbrainupgrade-a11y/personal-grocery-tracker`; never push them here. Never commit `*.local` or `.env*` files (`.gitignore` blocks them).
+Each web address has its own device storage, so this address started empty; Export backup / Import backup moves data between addresses.
 
 Cache name is versioned in `sw.js`; increment on app revisions. Installation caches the whole app, then activates the new version. An already open older app may need another reload to show the update.
 
@@ -76,4 +77,4 @@ Meals adds an 84-recipe Saved Videos collection, extracted on November 30, 2026 
 
 Nothing is invented. An amount the video did not state is stored as `| taste | to taste` and shows as “amount not specified”; adding the recipe puts the ingredient on the list without a quantity. Each record carries `sourceCompleteness`: Full (12, amounts and method), Ingredients (49, no amounts) or Partial (23, some ingredients only). Check the video before shopping for anything not Full. Placeholder servings and minutes are named in each record's notes.
 
-`recipe-art.js` has no cells for these IDs, so Saved Videos cards use the neutral photo fallback; no art is added. Devices that already have data receive the new recipes on their next load, matched by ID or name, so edits are kept and nothing duplicates. The service-worker cache is `grocery-v8-saved-videos`. See `2026-11-30_Saved_Videos_Recipes_Verification_v1.md`.
+`recipe-art.js` has no cells for these IDs, so Saved Videos cards use the neutral photo fallback; no art is added. Devices that already have data receive the new recipes on their next load, matched by ID or name, so edits are kept and nothing duplicates. Saved Videos shipped with service-worker cache `grocery-v8-saved-videos`; the current name is in `sw.js`. See `2026-11-30_Saved_Videos_Recipes_Verification_v1.md`.
