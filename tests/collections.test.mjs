@@ -36,7 +36,7 @@ test('AIP upgrade is additive and preserves Healthy, custom edits, family and gr
  setFamilyChecked(s,FAMILY_RECIPES[0].id,0,true);
  add(s,{name:'Keep my grocery amount',amount:7,unit:'pack',notes:'Unchanged'},id());
  const before=structuredClone(s),family=JSON.stringify(FAMILY_RECIPES);storage.setItem(KEY,JSON.stringify(s));const upgraded=load(storage);
- assert.equal(upgraded.recipes.length,32);assert.deepEqual(upgraded.recipes.filter(r=>r.collection!=='AIP Meals'),before.recipes);
+ assert.equal(upgraded.recipes.length,116);assert.deepEqual(upgraded.recipes.filter(r=>r.collection!=='AIP Meals'),before.recipes);
  for(const key of ['lists','catalog','pantry','templates','familyChecklists','meals','receipts'])assert.deepEqual(upgraded[key],before[key]);
  assert.equal(JSON.stringify(FAMILY_RECIPES),family);assert.equal(ensureStarterRecipes(upgraded),0);save(storage,upgraded);assert.deepEqual(load(storage),upgraded);
 });

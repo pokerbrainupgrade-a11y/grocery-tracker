@@ -35,7 +35,7 @@ test('family ticks survive save/reload and backup restore; repeated ticking is i
 });
 test('existing v2 backups without family state retain all regular data',()=>{
  const storage=memory(),s=seed();delete s.familyChecklists;save(storage,s);assert.deepEqual(load(storage),s);
- setFamilyChecked(s,FAMILY_RECIPES[0].id,1,true);assert.deepEqual(s.familyChecklists[FAMILY_RECIPES[0].id],[1]);assert.equal(s.recipes.length,32);
+ setFamilyChecked(s,FAMILY_RECIPES[0].id,1,true);assert.deepEqual(s.familyChecklists[FAMILY_RECIPES[0].id],[1]);assert.equal(s.recipes.length,116);
  assert.ok(s.recipes.every(r=>!r.id.startsWith('family-')));assert.equal(s.meals.length,0);
 });
 test('invalid family checklist input is rejected before mutation and backup import',()=>{

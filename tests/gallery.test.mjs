@@ -9,7 +9,7 @@ import {IDBFactory} from 'fake-indexeddb';
 import {openLocalStore} from '../local-storage.js';
 
 test('every original regular recipe has one unique, bounded food photo and both atlases ship offline',async()=>{
- const recipes=seed().recipes,slots=new Set();assert.deepEqual(Object.keys(RECIPE_ART).sort(),recipes.map(r=>r.id).sort());
+ const all=seed().recipes,recipes=all.filter(r=>r.collection!=='Saved Videos'),slots=new Set();assert.equal(recipes.length,32);assert.ok(all.filter(r=>r.collection==='Saved Videos').every(r=>!RECIPE_ART[r.id]));assert.deepEqual(Object.keys(RECIPE_ART).sort(),recipes.map(r=>r.id).sort());
  const sw=await readFile('sw.js','utf8'),build=await readFile('build.mjs','utf8');
  for(const recipe of recipes){const art=RECIPE_ART[recipe.id];assert.ok(PHOTO_ATLASES[art.atlas]);assert.ok(Number.isInteger(art.column)&&art.column>=0&&art.column<4);assert.ok(Number.isInteger(art.row)&&art.row>=0&&art.row<4);slots.add(`${art.atlas}:${art.row}:${art.column}`);}
  assert.equal(slots.size,32);
@@ -32,8 +32,9 @@ test('gallery pages reach all recipes, retain cross-page selections, reset after
   const tick=()=>{const input=cards()[0].querySelector('input');input.checked=true;input.dispatch('change');};
   assert.equal(doc.getElementById('recipe-prev').disabled,true);tick();ids.push(...cards().map(c=>c.dataset.recipeId));
   doc.getElementById('recipe-next').click();assert.equal(cards().length,12);tick();ids.push(...cards().map(c=>c.dataset.recipeId));
-  doc.getElementById('recipe-next').click();assert.equal(cards().length,8);assert.equal(doc.getElementById('recipe-next').disabled,true);ids.push(...cards().map(c=>c.dataset.recipeId));assert.deepEqual(ids,s.recipes.map(r=>r.id));assert.equal(new Set(ids).size,32);
-  doc.getElementById('recipe-prev').click();doc.getElementById('recipe-prev').click();assert.equal(cards()[0].querySelector('input').checked,true);assert.match(doc.getElementById('selection-count').textContent,/2 selected/);
+  for(let page=3;page<=9;page++){doc.getElementById('recipe-next').click();assert.equal(cards().length,12);ids.push(...cards().map(c=>c.dataset.recipeId));}
+  doc.getElementById('recipe-next').click();assert.equal(cards().length,8);assert.match(doc.getElementById('recipe-page').textContent,/Page 10 of 10/);assert.equal(doc.getElementById('recipe-next').disabled,true);ids.push(...cards().map(c=>c.dataset.recipeId));assert.deepEqual(ids,s.recipes.map(r=>r.id));assert.equal(new Set(ids).size,116);
+  for(let page=10;page>1;page--)doc.getElementById('recipe-prev').click();assert.equal(cards()[0].querySelector('input').checked,true);assert.match(doc.getElementById('selection-count').textContent,/2 selected/);
   const costco=structuredClone((await state()).lists.Costco);doc.getElementById('selected-sprouts').click();let current=await state();assert.deepEqual(current.lists.Costco,costco);assert.ok(current.lists.Sprouts.length>0);
   doc.getElementById('recipe-next').click();doc.getElementById('recipe-next').click();const search=doc.getElementById('recipe-search');search.value='Pumpkin';search.dispatch('input');assert.equal(cards().length,1);assert.match(doc.getElementById('recipe-page').textContent,/Page 1 of 1/);assert.equal(doc.getElementById('recipe-pagination').hidden,true);
   cards()[0].querySelector('.recipe-title-button').click();assert.equal(doc.getElementById('recipe-dialog').open,true);assert.match(doc.getElementById('recipe-dialog-title').textContent,/Pumpkin/);assert.equal(doc.getElementById('recipe-dialog-content').querySelector('.recipe-instructions').textContent,s.recipes[1].notes);doc.getElementById('recipe-dialog-close').click();assert.equal(doc.activeElement,cards()[0].querySelector('.recipe-image-button'));
