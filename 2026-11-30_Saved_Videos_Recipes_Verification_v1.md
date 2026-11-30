@@ -44,3 +44,34 @@ New Node tests were each shown to fail against a deliberately broken copy: seed 
 1. The neutral photo fallback reads "Your own creation" on cards and "Your own recipe." in the dialog. That wording was written for custom recipes and is inaccurate for the 84 Saved Videos. At 430px the "Your own creation" label is clipped at the card's right edge and sits under the open-arrow badge. At 375px it wraps to two lines next to the badge.
 2. `facebook-recipes.js` has file mode 600 (owner-only), inherited from `import/`, and `dist/` copies keep it. Local serving works. Git stores it as a normal 644 file, so a Vercel build from Git is unaffected.
 3. Not verified here: a physical-phone install, a real offline reload of the new cache, and production. These wait for the owner-approved deploy.
+
+## Codex P2 fixes (November 30, 2026)
+
+Scope: the two P2 findings from the Codex review of `a379ae1..a247966`. Started from `a247966`. Not pushed, not deployed.
+
+| # | Commit | Change |
+|---|---|---|
+| 6 | `66f6879d2fed4e543310ec145c08627b295b3818` | `planner-engine.js`: `eligibleRecipes()` skips recipes whose `recipeCategory` is Pet, Baby food or Remedy, or whose `style` is Home remedy. Test added to `tests/saved-videos.test.mjs` |
+| 7 | The commit that contains this section (`git log -1 -- 2026-11-30_Saved_Videos_Recipes_Verification_v1.md`) | `recipe-model.js`: `'fl oz':['volume',6]` (1 fl oz = 6 tsp = 1/8 cup). `facebook-recipes.js`: 11 cocktail rows `oz` → `fl oz`, plus the 11 matching `originalIngredients` lines. Two tests. This section |
+
+Findings fixed (Codex, verbatim):
+
+- [P2] Exclude pet recipes from automatic household meal planning: when the planner's meal type is `all`, `eligibleRecipes()` includes both dog-treat recipes as regular household meals. Repro: seeded state, mealType='all', week 2026-11-30, seed '11' schedules Frozen Watermelon Dog Treats.
+- [P2] Preserve fluid-volume units for cocktail ingredients: cocktail liquids use `oz`, which both quantity engines treat as weight (vodka 2 oz -> 56.699 g, can't convert to ml). Heavy cream stays separated from cup-based requirements.
+
+What changed and why:
+
+1. The 7 recipes that are not household meals are 2 Pet, 1 Baby food, 3 Remedy, and Onion, Celery & Garlic Broth, which is filed as `recipeCategory: "Soup"` with `style: "Home remedy"`. Because the data is frozen, the rule also matches `style === "Home remedy"`. Across all 116 recipes plus the Family cards, it excludes exactly those 7 IDs. They still show in the Saved Videos gallery and can still be added to a Costco or Sprouts list by hand. The planner's "Review an eligible recipe" picker also no longer lists them, because it uses `eligibleRecipes()`.
+2. The planner engine already had `'fl oz':['volume',29.5735295625]` (`planner-engine.js:37`, base unit ml) and needed no change. The new test covers it, and it fails when that entry is removed.
+3. Recipe data: since `a379ae1`, the only change to `facebook-recipes.js` is these 22 unit substitutions (66 bytes, `oz` → `fl oz`). New sha256 `56f56ac8e246cba7d6e9e6f96e44e0a3343a3aa445cd8f5f216c7b9923961757`. The only weight-ounce row left is Mascarpone 8 oz (Basque Burnt Cheesecake), unchanged.
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 9 | Codex repro before the fix | FAIL as reported | seed `'11'` → `fb-20261130-watermelon-dog-treats` in meal 1; 5 of seeds `'0'`–`'19'` scheduled one of the 7 |
+| 10 | Planner test (Codex case, seeds `'0'`–`'19'`, meal types all/Dinner/Breakfast) | PASS | Failed before the fix: `eligibleRecipes()` returned all 7 IDs |
+| 11 | Fluid-ounce data test | PASS | Failed before the data edit |
+| 12 | Fluid-ounce engine test: 2 fl oz vodka = 59.147 ml; 3 fl oz + 1 cup heavy cream = `1.375 cup` (recipe engine) and one 11 fl oz volume line, no "quantities stay separate" warning (planner) | PASS | With the data fixed but no recipe-engine unit: `1 cup + 3 fl oz` (mixed measures). With `'fl oz'` removed from the planner table: fails at `vodka ml` |
+| 13 | `npm test` | PASS | `ℹ tests 69 · ℹ pass 69 · ℹ fail 0 · ℹ skipped 0` (baseline 66/66) |
+| 14 | `npm run build` | PASS | `Static build ready in dist/`; `dist/` copies of `facebook-recipes.js`, `recipe-model.js`, `planner-engine.js` are byte-identical to source |
+
+Not verified here: no browser run for these two fixes (no layout change; the dialog now shows "2 fl oz" text). Production waits for the owner-approved deploy.

@@ -1112,8 +1112,8 @@ export const FACEBOOK_RECIPES=[
     "collection": "Saved Videos",
     "kind": "Drink",
     "url": "https://facebook.com/reel/802027889649179/",
-    "originalIngredients": "2 oz Espresso\n2 oz Vodka\n1 oz Coffee liqueur\n2 tsp Mascarpone\nRicotta (amount not stated in the video)\n1 tsp Powdered sugar\n3 oz Heavy cream\n0.25 tsp Vanilla extract\nCannoli shell for garnish (amount not stated in the video)",
-    "ingredients": "Espresso | 2 | oz\nVodka | 2 | oz\nCoffee liqueur | 1 | oz\nMascarpone | 2 | tsp\nRicotta | taste | to taste\nPowdered sugar | 1 | tsp\nHeavy cream | 3 | oz\nVanilla extract | 0.25 | tsp\nCannoli shell for garnish | taste | to taste",
+    "originalIngredients": "2 fl oz Espresso\n2 fl oz Vodka\n1 fl oz Coffee liqueur\n2 tsp Mascarpone\nRicotta (amount not stated in the video)\n1 tsp Powdered sugar\n3 fl oz Heavy cream\n0.25 tsp Vanilla extract\nCannoli shell for garnish (amount not stated in the video)",
+    "ingredients": "Espresso | 2 | fl oz\nVodka | 2 | fl oz\nCoffee liqueur | 1 | fl oz\nMascarpone | 2 | tsp\nRicotta | taste | to taste\nPowdered sugar | 1 | tsp\nHeavy cream | 3 | fl oz\nVanilla extract | 0.25 | tsp\nCannoli shell for garnish | taste | to taste",
     "notes": "1. Shake espresso, vodka and coffee liqueur with ice; strain into a coupe.\n2. Whisk mascarpone, ricotta, powdered sugar, vanilla and cream.\n3. Pour the cannoli cream on top; garnish with cannoli and powdered sugar.\nSource: Drinks with Danica on Facebook, saved 2026-04-09 (item N-293).\nCompleteness: full — ingredients, amounts and method from the video.\nRicotta amount is not shown on screen.",
     "dietaryLabel": "Contains alcohol",
     "sourceCompleteness": "Full"
@@ -1195,8 +1195,8 @@ export const FACEBOOK_RECIPES=[
     "collection": "Saved Videos",
     "kind": "Drink",
     "url": "https://facebook.com/reel/1862735180980953/",
-    "originalIngredients": "1.5 oz Tequila\n1 oz Green apple syrup\nOrange liqueur (amount not stated in the video)\nLime juice (amount not stated in the video)\nEdible glitter (amount not stated in the video)\nDried lime wheel (amount not stated in the video)",
-    "ingredients": "Tequila | 1.5 | oz\nGreen apple syrup | 1 | oz\nOrange liqueur | taste | to taste\nLime juice | taste | to taste\nEdible glitter | taste | to taste\nDried lime wheel | taste | to taste",
+    "originalIngredients": "1.5 fl oz Tequila\n1 fl oz Green apple syrup\nOrange liqueur (amount not stated in the video)\nLime juice (amount not stated in the video)\nEdible glitter (amount not stated in the video)\nDried lime wheel (amount not stated in the video)",
+    "ingredients": "Tequila | 1.5 | fl oz\nGreen apple syrup | 1 | fl oz\nOrange liqueur | taste | to taste\nLime juice | taste | to taste\nEdible glitter | taste | to taste\nDried lime wheel | taste | to taste",
     "notes": "1. Shake tequila, apple syrup, orange liqueur, lime juice and glitter 8 seconds.\n2. Strain over fresh ice; garnish with a dried lime wheel.\nSource: Nikki Sips on Facebook, saved 2025-12-08 (item N-328).\nCompleteness: full — ingredients, amounts and method from the video.",
     "dietaryLabel": "Contains alcohol",
     "sourceCompleteness": "Full"
@@ -1228,8 +1228,8 @@ export const FACEBOOK_RECIPES=[
     "collection": "Saved Videos",
     "kind": "Drink",
     "url": "https://facebook.com/reel/2059376034849114/",
-    "originalIngredients": "2 oz Malibu liqueur\n2 oz Vodka\n2 oz Orange juice\n2 oz Lime juice\n10 oz Sparkling water\nDry ice (amount not stated in the video)",
-    "ingredients": "Malibu liqueur | 2 | oz\nVodka | 2 | oz\nOrange juice | 2 | oz\nLime juice | 2 | oz\nSparkling water | 10 | oz\nDry ice | taste | to taste",
+    "originalIngredients": "2 fl oz Malibu liqueur\n2 fl oz Vodka\n2 fl oz Orange juice\n2 fl oz Lime juice\n10 fl oz Sparkling water\nDry ice (amount not stated in the video)",
+    "ingredients": "Malibu liqueur | 2 | fl oz\nVodka | 2 | fl oz\nOrange juice | 2 | fl oz\nLime juice | 2 | fl oz\nSparkling water | 10 | fl oz\nDry ice | taste | to taste",
     "notes": "1. Mix Malibu, vodka, orange juice, lime juice and sparkling water in a bowl.\n2. Serve in martini glasses.\n3. Pour water over dry ice in a cauldron for fog. Never put dry ice in a drink.\nSource: Chef Genevieve LaMonaca on Facebook, saved 2025-10-19 (item N-336).\nCompleteness: full — ingredients, amounts and method from the video.\nServings not stated; set to 4 as a placeholder.",
     "dietaryLabel": "Contains alcohol",
     "sourceCompleteness": "Full"

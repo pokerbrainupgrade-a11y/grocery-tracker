@@ -2,7 +2,7 @@ import {add,norm} from './model.js';
 import {PROTEINS,recipeProtein,validRecipeMetadata} from './recipe-metadata.js';
 
 export const RECIPE_KINDS=['Breakfast','Dinner','Side','Dessert','Drink','Other'];
-const units={cup:['volume',48],cups:['volume',48],pint:['volume',96],pints:['volume',96],tbsp:['volume',3],tsp:['volume',1],lb:['weight',16],lbs:['weight',16],oz:['weight',1],g:['weight',1/28.349523125],kg:['weight',1000/28.349523125]};
+const units={cup:['volume',48],cups:['volume',48],pint:['volume',96],pints:['volume',96],tbsp:['volume',3],tsp:['volume',1],'fl oz':['volume',6],lb:['weight',16],lbs:['weight',16],oz:['weight',1],g:['weight',1/28.349523125],kg:['weight',1000/28.349523125]};
 const cookingOnly=new Set(['water','filtered water','ice']);
 export const formatAmount=n=>String(Number(n.toFixed(4)));
 

@@ -8,8 +8,8 @@ import {IDBFactory} from 'fake-indexeddb';
 import {openLocalStore} from '../local-storage.js';
 import {validate,ensureStarterRecipes} from '../model.js';
 import {matchesRecipe,validRecipeMetadata} from '../recipe-metadata.js';
-import {recipeShoppingRows,addRecipeIngredients} from '../recipe-model.js';
-import {ensurePlanner,eligibleRecipes,allRecipes,generateWeek} from '../planner-engine.js';
+import {recipeShoppingRows,addRecipeIngredients,parseRecipeIngredients,recipeSelectionShoppingRows} from '../recipe-model.js';
+import {ensurePlanner,eligibleRecipes,allRecipes,generateWeek,convert,estimate} from '../planner-engine.js';
 import {RECIPE_ART} from '../recipe-art.js';
 
 test('84 Saved Videos records seed alongside the 32 regular recipes with the expected collection counts',()=>{
@@ -59,4 +59,32 @@ test('the planner never auto-schedules pet food, baby food or home remedies (Cod
  for(const key of ['11',...Array.from({length:20},(_,i)=>String(i))]){const plan=generateWeek(s,{week:'2026-11-30',seed:key});assert.deepEqual(plan.meals.filter(m=>NOT_HOUSEHOLD_MEALS.includes(m.recipeId)),[],'seed '+key);}
  const shown=s.recipes.filter(r=>NOT_HOUSEHOLD_MEALS.includes(r.id));assert.equal(shown.length,7);assert.ok(shown.every(r=>matchesRecipe(r,{collection:'Saved Videos'})));
  s.lists={Costco:[],Sprouts:[]};let n=0;addRecipeIngredients(s,shown.find(r=>r.id==='fb-20261130-watermelon-dog-treats'),1,()=>'pet-test-'+n++,'Costco');assert.ok(s.lists.Costco.length>0);validate(s);
+});
+
+const byId=id=>FACEBOOK_RECIPES.find(r=>r.id===id);
+const FLUID_OUNCE_ROWS={'fb-20261130-cannoli-espresso-martini':['Espresso','Vodka','Coffee liqueur','Heavy cream'],'fb-20261130-polyjuice-cocktail':['Tequila','Green apple syrup'],'fb-20261130-witches-brew-cocktail':['Malibu liqueur','Vodka','Orange juice','Lime juice','Sparkling water']};
+test('cocktail liquids are stored in fluid ounces, and every weight ounce is left alone',()=>{
+ for(const [id,names] of Object.entries(FLUID_OUNCE_ROWS)){
+  const r=byId(id),original=r.originalIngredients.split('\n');
+  for(const row of parseRecipeIngredients(r.ingredients))assert.equal(row.unit==='fl oz',names.includes(row.name),id+': '+row.name);
+  for(const name of names)assert.ok(original.some(line=>new RegExp('^\\d+(?:\\.\\d+)? fl oz '+name+'$').test(line)),id+' original: '+name);
+  assert.ok(!original.some(line=>/^\d+(?:\.\d+)? oz /.test(line)),id+' original keeps no weight oz');
+ }
+ const rows=FACEBOOK_RECIPES.flatMap(r=>parseRecipeIngredients(r.ingredients).map(x=>({...x,id:r.id})));
+ assert.equal(rows.filter(x=>x.unit==='fl oz').length,11);
+ assert.deepEqual(rows.filter(x=>x.unit==='oz'),[{name:'Mascarpone',amount:8,unit:'oz',id:'fb-20261130-basque-burnt-cheesecake'}]);
+});
+test('fluid ounces are volume in both quantity engines: 2 fl oz vodka is about 59.15 ml, and 3 fl oz heavy cream combines with cups',()=>{
+ const martini=byId('fb-20261130-cannoli-espresso-martini'),rows=parseRecipeIngredients(martini.ingredients);
+ const vodka=rows.find(x=>x.name==='Vodka'),cream=rows.find(x=>x.name==='Heavy cream');
+ assert.equal(vodka.amount,2);assert.ok(Math.abs(convert(vodka.amount,vodka.unit,'ml')-59.1471)<0.001,'vodka ml');
+ assert.equal(cream.amount,3);assert.ok(Math.abs(convert(1,'fl oz','tsp')-6)<1e-9);assert.ok(Math.abs(convert(8,'fl oz','cup')-1)<1e-9);
+ // Recipe engine: a cup-based heavy cream requirement and the martini's 3 fl oz become one quantity (1 cup + 3/8 cup).
+ const sauce={name:'Cream sauce',ingredients:'Heavy cream | 1 | cup'};
+ assert.deepEqual(recipeSelectionShoppingRows([{recipe:sauce},{recipe:martini}]).filter(x=>x.name==='Heavy cream'),[{name:'Heavy cream',amount:1.375,unit:'cup',quantity:'1.375 cup'}]);
+ // Planner engine: one volume requirement, no "quantities stay separate" warning (3 fl oz + 8 fl oz).
+ const e=estimate(seed(),[{...cream,source:'meal',recipeId:martini.id},{name:'Heavy cream',amount:1,unit:'cup',source:'meal',recipeId:'cream-sauce'}],'2026-11-30');
+ assert.ok(!e.warnings.some(w=>w.includes('Heavy cream')),e.warnings.join(' '));
+ const lines=e.lines.filter(l=>l.name==='Heavy cream');assert.equal(lines.length,1);assert.equal(lines[0].dimension,'volume');
+ assert.equal(lines[0].net.length,1);assert.equal(lines[0].net[0].unit,'fl oz');assert.ok(Math.abs(lines[0].net[0].amount-11)<1e-9);
 });
