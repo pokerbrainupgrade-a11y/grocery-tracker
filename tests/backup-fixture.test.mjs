@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {migrate,validate,save,load,KEY} from '../model.js';
 import {ensurePlanner} from '../planner-engine.js';
-import {initializeInventory,productFor,availableStock} from '../inventory-model.js';
+import {initializeInventory,productFor,availableStock,updateStock,setPackageSize,setCountsAs,setNoMatch,saveInventoryBatch,parseInventoryBatch} from '../inventory-model.js';
+import {addRecipeIngredients,coveredLine} from '../recipe-model.js';
 
 // Frozen on 2026-12-03 from the main branch with the app's own functions (make-fixture script in the
 // Pantry Math verification record). It is the shape of a backup Q could export from his phone today:
@@ -38,4 +39,18 @@ test('the fixture keeps the data Q relies on: pantry rows, recipe lines, aliases
  assert.equal(s.planner.inventoryEvents.length,6);assert.ok(s.planner.inventoryEvents.some(e=>e.kind==='purchase'&&e.id==='fx-purchase'));
  assert.equal(s.planner.essentials.length,2);assert.equal(s.planner.prices.length,1);assert.equal(s.templates.length,1);assert.equal(s.meals.length,1);assert.equal(s.budgets.Costco,250);
  assert.equal(availableStock(s,'Grass-fed ground beef','lb'),.5);assert.equal(availableStock(s,'Eggs','each'),18);assert.equal(availableStock(s,'Spinach','bag'),0);
+});
+
+// Failure caught: an export → import round trip dropping package sizes, matching links, partial amounts or stock notes.
+test('export → import round trip keeps package sizes, counts-as and don’t-match links, partial amounts and recipe stock notes',async()=>{
+ const s=migrate(await fixture());ensurePlanner(s);initializeInventory(s);
+ saveInventoryBatch(s,parseInventoryBatch('1 1/2 bag oats\nhalf jar salsa'));setPackageSize(s,productFor(s,'Rice').id,{unit:'bag',amount:25,to:'lb'});setCountsAs(s,productFor(s,'Grass-fed ground beef').id,['Lean ground beef']);setNoMatch(s,productFor(s,'Eggs').id,['Duck eggs']);
+ updateStock(s,{name:'Butter',amount:.75,unit:'lb',store:'Costco',category:'Dairy & eggs'});let n=0;addRecipeIngredients(s,{id:'rt',name:'Round trip','ingredients':'Lean ground beef | 2 | lb\nRice | 2 | lb\nButter | 4 | oz'},1,()=>'rt-'+n++,'Sprouts');
+ validate(s);const exported=JSON.parse(JSON.stringify(s)),imported=migrate(exported);ensurePlanner(imported);initializeInventory(imported);validate(imported);
+ assert.deepEqual(imported.planner.products,s.planner.products);assert.deepEqual(imported.lists,s.lists);assert.deepEqual(imported.pantry.map(p=>[p.name,p.amount,p.unit]),s.pantry.map(p=>[p.name,p.amount,p.unit]));
+ assert.deepEqual(productFor(imported,'Rice').packages,[{unit:'bag',amount:25,to:'lb'}]);assert.deepEqual(productFor(imported,'Grass-fed ground beef').countsAs,['Lean ground beef']);assert.deepEqual(productFor(imported,'Eggs').noMatch,['Duck eggs']);
+ assert.equal(imported.pantry.find(p=>p.name==='oats').amount,1.5);assert.equal(imported.pantry.find(p=>p.name==='salsa').amount,.5);assert.equal(imported.pantry.find(p=>p.name==='Butter').quantity,'¾ lb');
+ const beef=imported.lists.Sprouts.find(i=>i.name==='Lean ground beef'&&i.recipeStock),rice=imported.lists.Sprouts.find(i=>i.name==='Rice'&&i.recipeStock),butter=imported.lists.Sprouts.find(i=>i.name==='Butter');
+ assert.equal(beef.recipeStock.have,'½ lb (Grass-fed ground beef)');assert.ok(coveredLine(rice));assert.equal(rice.recipeStock.have,'2 lb (Rice)');assert.equal(butter.recipeStock.buy,'0 oz');assert.ok(coveredLine(butter));
+ const storage=memory();save(storage,imported);assert.deepEqual(load(storage),imported);
 });

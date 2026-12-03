@@ -9,7 +9,7 @@ const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.PAGES_URL||'http://127.0.0.1:8791/grocery-tracker/';
 assert.ok(base.endsWith('/grocery-tracker/'),'PAGES_URL must end with /grocery-tracker/');
 const basePath=new URL(base).pathname,out=process.env.PAGES_OUT||'local-playwright-results/pages';
-const CACHE='grocery-v8-github-pages';
+const CACHE='grocery-v9-pantry-math';
 const NOT_HOUSEHOLD_MEALS=['fb-20261130-baby-first-food-bowl','fb-20261130-ginger-turmeric-shot','fb-20261130-husky-dog-treats','fb-20261130-onion-celery-garlic-broth','fb-20261130-onion-honey-citrus-syrup','fb-20261130-onion-honey-tea','fb-20261130-watermelon-dog-treats'];
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({headless:true,...process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}});
