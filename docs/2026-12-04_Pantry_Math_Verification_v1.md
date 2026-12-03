@@ -136,3 +136,13 @@ pushed, deployed or installed; no device holds it. The adoption rule stays as th
 - The header version badge still reads "07".
 - Local main was two commits ahead of origin (`417c33f` AGENTS.md, `e61d268` ignore pantry photos); this push carries them.
 - An untracked `.DS_Store` sits in the working tree (ignored by hand, never added).
+
+## Deploy (added after the push)
+
+| Item | Value |
+|---|---|
+| Merge | `pantry-math` fast-forwarded into `main` at `9ec3755608678d70739376078132a7bb5248d283`; pushed `16c7b91..9ec3755` (no force) |
+| Workflow | Deploy to GitHub Pages run 47230757624: success (`gh run watch --exit-status`) |
+| Live | https://pokerbrainupgrade-a11y.github.io/grocery-tracker/ serves `grocery-v9-pantry-math`; 42 of 42 built files byte-identical to `dist/` |
+| Live walk | `tests/pantry-math-browser.mjs` against the live URL: 6/6 PASS, offline reload on the v9 cache, test data cleared (report `local-playwright-results/pantry-math-live/report.json`, local) |
+| Gate (2026-12-04) | PASS on 2026-12-03: all six stages committed, 112/112 tests, 6/6 walk scenarios, 0 open P0/P1 |
