@@ -3,9 +3,10 @@ import {validDate} from './planner-schema.js';
 import {ensurePlanner,planner,identity,categoryFor,isProtein,phoenixDate} from './planner-engine.js';
 import {convert,knownUnit,splitAmount,parseAmount,formatQuantity,validPackageSize,MAX_PACKAGE_SIZES,unitWord,measure} from './units.js';
 import {parseRecipeIngredients} from './recipe-model.js';
+import {coreName} from './match-rules.js';
 
 // Product identities are independent of the store where an item was purchased.
-// Only exact names and user-confirmed aliases match; no fuzzy food substitutions.
+// Identity: exact name or a user-confirmed alias. Covering a recipe need is wider (matchPantry below).
 export function productFor(s,name){return planner(s).products?.find(p=>identity(p.name)===identity(name)||p.aliases.some(a=>identity(a)===identity(name)))||{id:'product:'+identity(name),name:name.trim(),aliases:[],category:categoryFor(name),store:'auto'};}
 export const productKey=(s,name)=>productFor(s,name).id;
 // Package sizes belong to one product and convert only that product's amounts.
@@ -22,6 +23,40 @@ export function setPackageSize(s,id,{unit,amount,to}){
  if(packages.length>MAX_PACKAGE_SIZES)throw Error('Use at most '+MAX_PACKAGE_SIZES+' package sizes per product.');
  p.packages=packages;return entry;
 }
+// Rule changes 2026-12-03 (owner-approved): which pantry products may cover a recipe ingredient.
+// 1 exact name · 2 alias or a "counts as" link Q set · 3 core name (match-rules.js) · 4 a "don't match" pair blocks rule 3.
+const linked=(product,other)=>(product.countsAs||[]).some(n=>identity(n)===identity(other.name)||other.aliases.some(a=>identity(a)===identity(n)));
+const blocked=(product,other)=>(product.noMatch||[]).some(n=>identity(n)===identity(other.name)||other.aliases.some(a=>identity(a)===identity(n)));
+export function matchRule(s,pantryName,needName){
+ const product=productFor(s,pantryName),target=productFor(s,needName);
+ if(product.id===target.id)return 'exact';
+ if(linked(product,target)||linked(target,product))return 'counts as';
+ if(blocked(product,target)||blocked(target,product))return null;
+ return coreName(product.name)===coreName(target.name)?'core name':null;
+}
+// Every pantry row that may cover `name`, with the rule that matched it, in pantry order.
+export function matchPantry(s,name){return s.pantry.map(row=>({row,rule:matchRule(s,row.name,name)})).filter(m=>m.rule);}
+// Only usable stock counts: confirmed, not in conflict, not expired, amount > 0.
+export const usableRow=(row,date=phoenixDate())=>!!row.inventoryConfirmed&&!row.inventoryConflict&&row.stock!=='out'&&row.amount>0&&(!row.expiry||validDate(row.expiry)&&row.expiry>=date);
+export function usableStock(s,name,date=phoenixDate()){return matchPantry(s,name).filter(m=>usableRow(m.row,date));}
+// Takes up to `amount unit` of `name` from the matched usable rows, in pantry order, skipping what earlier
+// takes already used (`used`: row id → amount taken in the row's unit). Stock is counted once across callers
+// that share the same map. Returns the amount taken in `unit`, the rows counted, and rows whose units cannot
+// compare (no package size) so the caller can flag them instead of treating them as zero.
+export function takeStock(s,name,amount,unit,used=new Map(),date=phoenixDate(),{commit=true}={}){
+ if(!commit)used=new Map(used);let taken=0;const counted=[],incompatible=[],unusable=matchPantry(s,name).filter(m=>!usableRow(m.row,date)).map(m=>m.row);
+ for(const {row,rule}of usableStock(s,name,date)){
+  const packages=[...productPackages(s,row.name),...productPackages(s,name)],remaining=row.amount-(used.get(row.id)||0);if(remaining<=1e-9)continue;
+  const available=convert(remaining,row.unit,unit,packages);if(available===null){incompatible.push(row);continue;}
+  const need=Math.max(0,amount-taken);if(need<=1e-9)break;
+  const take=Math.min(available,need),inRowUnit=convert(take,unit,row.unit,packages);
+  used.set(row.id,(used.get(row.id)||0)+inRowUnit);taken+=take;counted.push({row,rule,amount:inRowUnit,unit:row.unit,converted:take});
+ }
+ return {taken:Number(taken.toFixed(8)),counted,incompatible,unusable};
+}
+const cleanNames=(names,label)=>{const clean=[...new Map(names.map(x=>String(x).trim()).filter(Boolean).map(x=>[identity(x),x])).values()];if(clean.length>20||clean.some(x=>x.length>120))throw Error('Use at most 20 '+label+' names of 120 characters.');return clean;};
+export function setCountsAs(s,id,names){const p=ensurePlanner(s).products.find(p=>p.id===id);if(!p)throw Error('Choose an existing product.');const clean=cleanNames(names,'counts-as');if(clean.some(n=>identity(n)===identity(p.name)||p.aliases.some(a=>identity(a)===identity(n))))throw Error('A product already counts as itself.');if(clean.length)p.countsAs=clean;else delete p.countsAs;}
+export function setNoMatch(s,id,names){const p=ensurePlanner(s).products.find(p=>p.id===id);if(!p)throw Error('Choose an existing product.');const clean=cleanNames(names,'don\'t-match');if(clean.some(n=>identity(n)===identity(p.name)||p.aliases.some(a=>identity(a)===identity(n))))throw Error('A product cannot be blocked from itself.');if(clean.length)p.noMatch=clean;else delete p.noMatch;}
 export function removePackageSize(s,id,unit){const p=ensurePlanner(s).products.find(p=>p.id===id);if(!p)throw Error('Choose an existing product.');p.packages=(p.packages||[]).filter(k=>unitWord(k.unit)!==unitWord(unit));if(!p.packages.length)delete p.packages;}
 export function ensureProduct(s,name,fields={}){
  if(typeof name!=='string'||!name.trim()||name.length>120)throw Error('Enter a product name of 1–120 characters.');
@@ -51,7 +86,7 @@ export function saveEssential(s,{name,unit='each',minimum=null,target=null,enabl
  if(old)Object.assign(old,rule);else p.essentials.push(rule);return rule;
 }
 export function availableStock(s,name,unit,date=phoenixDate()){
- return s.pantry.filter(i=>productKey(s,i.name)===productKey(s,name)&&i.inventoryConfirmed&&!i.inventoryConflict&&i.stock!=='out'&&(!i.expiry||validDate(i.expiry)&&i.expiry>=date)).reduce((n,i)=>n+(convertFor(s,i.name,i.amount,i.unit,unit)??0),0);
+ return usableStock(s,name,date).reduce((n,{row})=>n+(convert(row.amount,row.unit,unit,[...productPackages(s,row.name),...productPackages(s,name)])??0),0);
 }
 export function inventoryStatus(s,row){const e=essentialFor(s,row.name);return row.inventoryConflict?'Needs recount':!row.inventoryConfirmed?'Needs quantity':row.amount===0?'Out of Stock':e?.minimum!=null&&convertFor(s,row.name,row.amount,row.unit,e.unit)!==null&&convertFor(s,row.name,row.amount,row.unit,e.unit)<e.minimum?'Low Stock':'In Stock';}
 

@@ -1,5 +1,5 @@
 import {item} from './model.js';
-import {productKey,productFor,stockLine,appendStockEvent,updateStock,availableStock,convertFor} from './inventory-model.js';
+import {productKey,productFor,stockLine,appendStockEvent,updateStock,takeStock,convertFor} from './inventory-model.js';
 import {validDate} from './planner-schema.js';
 import {planner,ensurePlanner,identity,estimatePlan,manualItems,manualRef,recipeNeeds,allRecipes,phoenixDate,weekStart,spendingRecords} from './planner-engine.js';
 
@@ -87,11 +87,14 @@ export function prepareMeal(s,week,index){
   if(old){const qty=convertFor(draft,row.name,row.amount,row.unit,old.unit);if(qty===null)throw Error('Correct incompatible units for '+row.name+' before preparing.');old.amount+=qty;}
   else quantities.set(productId,{...row});
  }
- const lines=[];
+ // Deduct from the pantry rows that cover each ingredient (matched by rule), counting each row once.
+ const used=new Map(),deductions=new Map();
  for(const row of quantities.values()){
-  if(availableStock(draft,row.name,row.unit)+1e-8<row.amount)throw Error('Confirm enough '+row.name+' in Pantry before marking this meal prepared.');
-  lines.push(stockLine(draft,{name:row.name,amount:-row.amount,unit:row.unit,category:productFor(draft,row.name).category}));
+  const take=takeStock(draft,row.name,row.amount,row.unit,used);
+  if(take.taken+1e-8<row.amount)throw Error('Confirm enough '+row.name+' in Pantry before marking this meal prepared.');
+  for(const part of take.counted){const old=deductions.get(part.row.productId);if(old)old.amount+=part.amount;else deductions.set(part.row.productId,{name:part.row.name,amount:part.amount,unit:part.unit});}
  }
+ const lines=[...deductions.values()].map(d=>stockLine(draft,{name:d.name,amount:-d.amount,unit:d.unit,category:productFor(draft,d.name).category}));
  appendStockEvent(draft,{id,kind:'preparation',at:Date.now(),date:phoenixDate(),week,mealIndex:index,recipeId:meal.recipeId,lines});
  commitInventory(s,draft);meal.cooked=true;refreshGroceries(s);
 }

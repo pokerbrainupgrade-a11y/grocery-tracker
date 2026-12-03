@@ -1,9 +1,9 @@
-import {productFor,productKey,essentialFor,availableStock,productPackages} from './inventory-model.js';
+import {productFor,productKey,essentialFor,availableStock,productPackages,usableStock,takeStock} from './inventory-model.js';
 import {parseRecipeIngredients} from './recipe-model.js';
 import {recipeProtein} from './recipe-metadata.js';
 import {FAMILY_RECIPES} from './family-recipes.js';
 import {plannerDefaults,validDate} from './planner-schema.js';
-import {measure,convert,formatAmount} from './units.js';
+import {measure,convert,formatAmount,formatQuantity} from './units.js';
 export {measure,convert};
 
 export const identity=name=>name.trim().toLowerCase(); // No fuzzy matching, stemming or brand removal.
@@ -92,6 +92,8 @@ export function estimate(s,rows,date=phoenixDate(),initialIssues=[]){
  const p=planner(s),groups=new Map(),issues=[...initialIssues],warnings=[],lines=[];
  for(const row of rows){const product=productFor(s,row.name),key=identity(product.name),dimension=measure(row.unit)?.[0]||'unknown',groupKey=key+'|'+dimension;let group=groups.get(groupKey);if(!group){group={key,name:product.name,productId:product.id,dimension,rows:[]};groups.set(groupKey,group);}group.rows.push(row);}
  for(const g of groups.values())if([...groups.values()].filter(x=>x.productId===g.productId).length>1)g.key+='|'+g.dimension;
+ // Stock is counted once: rows used by one line are not available to the next (matched by rule, see inventory-model.js).
+ const used=new Map();
  for(const g of groups.values()){
   const problems=[],rule=p.rules.find(r=>productKey(s,r.name)===g.productId),product=productFor(s,g.name),essential=essentialFor(s,g.name),category=g.rows.find(r=>r.category)?.category||product.category;
   const preference=essential?.store||rule?.store||product.store,protein=isProtein(g.name,category)||rule?.protein,forced=protein?'Sprouts':preference&&preference!=='auto'?preference:null;
@@ -107,15 +109,16 @@ export function estimate(s,rows,date=phoenixDate(),initialIssues=[]){
    else if(r.source==='essential')req.legacy+=amount;
    else req.meal+=amount;
   }
-  const stocks=s.pantry.filter(i=>productKey(s,i.name)===g.productId&&i.inventoryConfirmed===true&&!i.inventoryConflict&&i.stock!=='out'&&(!i.expiry||validDate(i.expiry)&&i.expiry>=date));
+  const stocks=usableStock(s,g.name,date).map(m=>m.row),counted=[];
   if([...groups.values()].some(x=>x.productId===g.productId&&x.dimension!==g.dimension))warnings.push('Incompatible measurement dimensions for '+g.name+'; quantities stay separate.');
-  for(const stock of stocks)if(![...requirements.values()].some(req=>convert(1,stock.unit,req.unit,productPackages(s,stock.name))!==null))warnings.push('Pantry '+g.name+': unit '+stock.unit+' cannot cover these requirements. Set a package size.');
+  for(const stock of stocks)if(![...requirements.values()].some(req=>convert(1,stock.unit,req.unit,[...productPackages(s,stock.name),...productPackages(s,g.name)])!==null))warnings.push('Pantry '+g.name+': unit '+stock.unit+' ('+stock.name+') cannot cover these requirements. Set a package size.');
   // buy = recipe + legacy weekly + max(stock-target top-up, manual total) - usable owned.
   // A manual entry for a stock-target product is that top-up request, not an extra one.
   const fmt=formatAmount;
   for(const req of requirements.values()){
-   const owned=stocks.reduce((n,i)=>n+(convert(i.amount,i.unit,req.unit,productPackages(s,i.name))??0),0),replenish=req.minimum!==null&&owned-req.meal<req.minimum,desired=replenish?req.target:0;
-   req.amount=Math.max(0,req.meal+req.legacy+Math.max(desired,req.manual)-owned);
+   const owned=takeStock(s,g.name,Infinity,req.unit,used,date,{commit:false}).taken,replenish=req.minimum!==null&&owned-req.meal<req.minimum,desired=replenish?req.target:0;
+   const gross=req.meal+req.legacy+Math.max(desired,req.manual);req.amount=Math.max(0,gross-owned);
+   counted.push(...takeStock(s,g.name,Math.min(owned,gross),req.unit,used,date).counted);
    const parts=[];if(req.meal)parts.push(fmt(req.meal)+' recipe');if(req.legacy)parts.push(fmt(req.legacy)+' weekly essential');if(desired)parts.push(fmt(desired)+' stock target');else if(req.minimum!==null)parts.push('stock target met');if(req.manual)parts.push(fmt(req.manual)+' manual'+(desired?' (counts toward target)':''));
    calculations.push(`${parts.join(' + ')||'0'} − ${fmt(owned)} owned = ${fmt(req.amount)} ${req.unit} to buy`);
   }
@@ -140,7 +143,8 @@ export function estimate(s,rows,date=phoenixDate(),initialIssues=[]){
   if(option?.price&&option.price.updated<addDays(date,-90))warnings.push('Stale price: '+g.name+' at '+option.store+' ('+option.price.updated+').');
   const requiredText=required.map(r=>fmt(r.amount)+' '+r.unit).join(' + ')||(problems.length?'Quantity to confirm':'Available at home');
   issues.push(...problems);
-  lines.push({...g,category,calculation:calculations.join('; '),net:required,required:requiredText,problems,...(option||{store:forced||'Sprouts',price:null,packages:required.length===1?required[0].amount:0,subtotal:0,tax:0,cents:0,purchaseAmount:required.length===1?required[0].amount:0,unit:required.length===1?required[0].unit:'to confirm'})});
+  const countedText=counted.length?'Counted: '+counted.map(c=>c.row.name+' '+formatQuantity(c.amount,c.unit)).join(' · '):'';
+  lines.push({...g,category,calculation:calculations.join('; '),counted:countedText,net:required,required:requiredText,problems,...(option||{store:forced||'Sprouts',price:null,packages:required.length===1?required[0].amount:0,subtotal:0,tax:0,cents:0,purchaseAmount:required.length===1?required[0].amount:0,unit:required.length===1?required[0].unit:'to confirm'})});
  }
  const complete=!issues.length,stale=lines.some(l=>l.price&&l.price.updated<addDays(date,-90));
  // Contract rule C: unknown prices are never zero. Label totals by evidence.

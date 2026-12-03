@@ -16,7 +16,7 @@ test('0.5 bag rice with 1 bag = 25 lb covers a 2 lb need; without a size the pai
  const s=blank();updateStock(s,{name:'Rice',amount:.5,unit:'bag',store:'Costco',category:'Pantry'});
  assert.equal(availableStock(s,'Rice','lb'),0);assert.equal(convertFor(s,'Rice',.5,'bag','lb'),null);
  let e=estimate(s,[{name:'Rice',amount:2,unit:'lb',source:'meal',recipeId:'r'}],phoenixDate());
- assert.ok(e.warnings.some(w=>/Pantry Rice: unit bag cannot cover.*Set a package size/.test(w)),e.warnings.join(' '));assert.ok(Math.abs(e.lines[0].net[0].amount-2)<1e-9);
+ assert.ok(e.warnings.some(w=>/Pantry Rice: unit bag \(Rice\) cannot cover.*Set a package size/.test(w)),e.warnings.join(' '));assert.ok(Math.abs(e.lines[0].net[0].amount-2)<1e-9);
  setPackageSize(s,productFor(s,'Rice').id,{unit:'bag',amount:25,to:'lb'});validate(s);
  assert.equal(availableStock(s,'Rice','lb'),12.5);assert.equal(convertFor(s,'Rice',2,'lb','bag'),.08);assert.equal(availableStock(s,'Rice','oz'),200);
  e=estimate(s,[{name:'Rice',amount:2,unit:'lb',source:'meal',recipeId:'r'}],phoenixDate());assert.deepEqual(e.warnings,[]);assert.equal(e.lines[0].net.length,0);assert.match(e.lines[0].calculation,/2 recipe − 12½ owned = 0 lb to buy/);
