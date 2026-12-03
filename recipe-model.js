@@ -89,7 +89,8 @@ const lineComponents=recipeLineComponents;
 // equals what the old buttons wrote (recipeRequired), then marked recipeOrigin.
 // A line that already carries recipeStock but no recipeOrigin came from a pre-release build of this sprint; it is
 // adopted when its quantity is still what the math wrote and its note is the one the recipe buttons write ("For …").
-const preRelease=line=>line.recipeStock&&line.recipeOrigin===undefined&&line.quantity===line.recipeStock.buy&&/^For /.test(line.notes||'');
+const BUTTON_NOTE=/^For .*\. Recipe measures; choose a suitable retail pack\.$/;
+const preRelease=line=>line.recipeStock&&line.recipeOrigin===undefined&&line.quantity===line.recipeStock.buy&&BUTTON_NOTE.test(line.notes||'');
 export const ownsRecipeAmount=line=>line.price===null&&(line.recipeStock?(line.recipeOrigin===true||preRelease(line))&&line.quantity===line.recipeStock.buy:line.recipeRequired!==undefined&&line.quantity===line.recipeRequired);
 // A recipe-created line the pantry fully covers: kept for its need, shown apart, never bought.
 export const coveredLine=line=>line.recipeOrigin===true&&line.amount===0&&!!line.recipeStock;

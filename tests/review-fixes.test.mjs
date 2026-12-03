@@ -96,3 +96,18 @@ test('P2 pass 2 · a pre-release line with recipeStock but no recipeOrigin is ad
  const m=blank();updateStock(m,{name:'Rice',amount:1,unit:'lb',store:'Costco'});m.store='Costco';const manual=add(m,{name:'Rice',amount:1,unit:'lb',notes:'My own note'},id());addRecipeIngredients(m,recipe('Rice bowl','Rice | 2 | lb'),1,id,'Costco');
  assert.equal(manual.quantity,'1 lb');assert.equal(manual.recipeStock.buy,'1 lb','the coincidence case');updateStock(m,{name:'Rice',amount:0,unit:'lb',store:'Costco'});refreshRecipeLines(m);assert.equal(manual.quantity,'1 lb','a manual line never follows the math');assert.equal(manual.recipeOrigin,undefined);
 });
+
+// Third Codex pass (base 79d65f2): two P2 findings, pinned here.
+test('P2 pass 3 · a mixed-measure recipe line partly covered by stock is flagged in the planner, not subtracted again',()=>{
+ const s=blank();s.recipes=Array.from({length:5},(_,i)=>({id:'wk3-'+i,name:'Week dinner '+i,ingredients:'Oats | 1 | lb',baseServings:2,url:'',notes:'',kind:'Dinner'}));s.planner.settings.leftoverMeals=0;
+ s.planner.prices.push({id:'oats-price',name:'Oats',store:'Costco',size:1,unit:'lb',cents:300,updated:phoenixDate(),source:'verified'},{id:'rice-price',name:'Rice',store:'Costco',size:1,unit:'cup',cents:100,updated:phoenixDate(),source:'verified'});
+ updateStock(s,{name:'Rice',amount:2,unit:'lb',store:'Costco'});addRecipeIngredients(s,recipe('Rice pilaf','Rice | 2 | lb'),1,id,'Costco');addRecipeIngredients(s,recipe('Rice pudding','Rice | 3 | cup'),1,id,'Costco');
+ const rice=s.lists.Costco.find(i=>i.name==='Rice');assert.equal(rice.quantity,'3 cup','the pounds are covered, the cups are not');
+ const plan=generateWeek(s,{week:'2026-12-07',tripDate:'2026-12-09',seed:'review3'});savePlan(s,plan);linkPlan(s,plan.id);
+ const e=estimatePlan(s,s.planner.plans[0]);assert.equal(e.complete,false);assert.ok(e.issues.some(i=>/Missing quantity for Rice/.test(i)),e.issues.join(' '));assert.ok(!e.lines.some(l=>l.name==='Rice'&&l.cents>0&&l.complete),'never priced from an already-net amount');
+});
+test('P2 pass 3 · a manual line whose note starts with "For " is not adopted as a recipe line',()=>{
+ const m=blank();updateStock(m,{name:'Rice',amount:1,unit:'lb',store:'Costco'});m.store='Costco';const manual=add(m,{name:'Rice',amount:1,unit:'lb',notes:'For dinner'},id());addRecipeIngredients(m,recipe('Rice bowl','Rice | 2 | lb'),1,id,'Costco');
+ assert.equal(manual.recipeStock.buy,'1 lb');updateStock(m,{name:'Rice',amount:0,unit:'lb',store:'Costco'});refreshRecipeLines(m);assert.equal(manual.quantity,'1 lb');assert.equal(manual.recipeOrigin,undefined);
+ const note=m.lists.Costco.find(i=>i.name==='Rice').notes;assert.equal(note,'For dinner');
+});

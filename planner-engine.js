@@ -80,7 +80,7 @@ export function collectNeeds(s,plan,{meals=true,nonMeals=true}={}){
    // A line the recipe buttons wrote already has pantry stock subtracted; give the planner its gross need so
    // the same stock is not subtracted twice. One measure is swapped in; an unspecified amount stays a missing
    // quantity and mixed measures stay flagged, exactly as before. Hand-edited and manual lines keep their numbers.
-   if(x.recipeAmounts&&ownsRecipeAmount(x)){const c=recipeLineComponents(x);if(c.length===1)x={...x,amount:c[0].amount,unit:c[0].unit};}
+   if(x.recipeAmounts&&ownsRecipeAmount(x)){const c=recipeLineComponents(x);x=c.length===1?{...x,amount:c[0].amount,unit:c[0].unit}:{...x,amount:null,unit:'mixed measures'};}
    const packagePrice=/^(pack|packs|package|packages)$/.test(identity(x.unit))?planner(s).prices.find(p=>identity(p.name)===identity(x.name)&&p.store===x.store):null;
    return {...x,...packagePrice&&x.amount!==null?{amount:x.amount*packagePrice.size,unit:packagePrice.unit}:{},source:'manual',ref:manualRef(x.store,x)};
   }));
