@@ -1,5 +1,5 @@
 import {productFor,productKey,essentialFor,availableStock,productPackages,usableStock,takeStock} from './inventory-model.js';
-import {parseRecipeIngredients} from './recipe-model.js';
+import {parseRecipeIngredients,recipeLineComponents,ownsRecipeAmount} from './recipe-model.js';
 import {recipeProtein} from './recipe-metadata.js';
 import {FAMILY_RECIPES} from './family-recipes.js';
 import {plannerDefaults,validDate} from './planner-schema.js';
@@ -76,9 +76,12 @@ export function collectNeeds(s,plan,{meals=true,nonMeals=true}={}){
  if(nonMeals){
   for(const d of planner(s).demands||[]){if(plan?.meals.some(m=>m.recipeId===d.recipeId)&&d.id.startsWith('recipe:'))continue;const r=allRecipes(s).find(r=>r.id===d.recipeId);if(!r){issues.push('Recipe unavailable: '+d.recipeId);continue;}try{rows.push(...parseRecipeIngredients(r.ingredients).filter(x=>!['water','filtered water','ice'].includes(identity(x.name))).map(x=>{const corrected=planner(s).measures.find(m=>m.recipeId===r.id&&identity(m.name)===identity(x.name))||x;return {...corrected,amount:corrected.amount===null?null:corrected.amount*d.multiplier,source:'meal',recipeId:r.id};}));}catch(e){issues.push(e.message);}}
   rows.push(...planner(s).essentials.filter(x=>x.enabled).map(x=>({...x,amount:x.productId?x.target:x.amount,source:x.productId?'target':'essential'})));
-  rows.push(...manualItems(s,plan).map(x=>{
+  rows.push(...manualItems(s,plan).flatMap(x=>{
+   // A line the recipe buttons wrote already has pantry stock subtracted; give the planner its gross need so
+   // the same stock is not subtracted twice. Hand-edited and manual lines keep their numbers.
+   if(x.recipeAmounts&&ownsRecipeAmount(x))return recipeLineComponents(x).filter(c=>c.amount!==null).map(c=>({...x,amount:c.amount,unit:c.unit,source:'manual',ref:manualRef(x.store,x)}));
    const packagePrice=/^(pack|packs|package|packages)$/.test(identity(x.unit))?planner(s).prices.find(p=>identity(p.name)===identity(x.name)&&p.store===x.store):null;
-   return {...x,...packagePrice?{amount:x.amount*packagePrice.size,unit:packagePrice.unit}:{},source:'manual',ref:manualRef(x.store,x)};
+   return [{...x,...packagePrice?{amount:x.amount*packagePrice.size,unit:packagePrice.unit}:{},source:'manual',ref:manualRef(x.store,x)}];
   }));
  }
  if(nonMeals&&plan)for(const override of plan.overrides||[]){

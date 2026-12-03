@@ -80,8 +80,14 @@ export function recipeSelectionShoppingRows(selections){return combineRows(selec
 // A line Q never edited by hand (its quantity is still what the recipe math wrote) follows the math; a hand-edited
 // or priced line keeps his number. A line the recipe buttons created is zeroed when fully covered and shown under
 // "Covered by your pantry" (its need still counts, so a second recipe cannot reuse the same stock); manual lines stay.
-const lineComponents=line=>combineComponents(Object.values(line.recipeAmounts).flat().map(r=>({...r,name:line.name})));
-export const ownsRecipeAmount=line=>line.price===null&&(line.quantity===line.recipeRequired||line.quantity===line.recipeStock?.buy);
+// The gross need of a line: every recipe contribution, before any pantry subtraction.
+export const recipeLineComponents=line=>combineComponents(Object.values(line.recipeAmounts||{}).flat().map(r=>({...r,name:line.name})));
+const lineComponents=recipeLineComponents;
+// Ownership: the recipe math may rewrite a line's quantity only if the recipe buttons created the line
+// (recipeOrigin) and its quantity is still what the math last wrote. A manual line is never owned (contract
+// rule D). Lines from before 2026-12-03 have no recipeOrigin yet: they are adopted once if their quantity still
+// equals what the old buttons wrote (recipeRequired), then marked recipeOrigin.
+export const ownsRecipeAmount=line=>line.price===null&&(line.recipeStock?line.recipeOrigin===true&&line.quantity===line.recipeStock.buy:line.recipeRequired!==undefined&&line.quantity===line.recipeRequired);
 // A recipe-created line the pantry fully covers: kept for its need, shown apart, never bought.
 export const coveredLine=line=>line.recipeOrigin===true&&line.amount===0&&!!line.recipeStock;
 function stockForLine(s,line,used,date){
@@ -101,12 +107,13 @@ function stockForLine(s,line,used,date){
 // Recalculates every recipe-driven line on both lists against today's pantry. Stock is counted once:
 // Costco lines first, then Sprouts, each list in the order its lines were added, so the same pound of beef
 // never reduces two lines and a line Q already saw covered keeps its stock when a newer recipe arrives.
-export function refreshRecipeLines(s,date=phoenixDate()){
+export function refreshRecipeLines(s,date=phoenixDate(),{frozen=new Set()}={}){
  const used=new Map(),outcome={reduced:[],covered:[],flagged:[]};
  for(const store of ['Costco','Sprouts']){
   const lines=s.lists[store].filter(i=>i.recipeAmounts&&Object.keys(i.recipeAmounts).length&&!i.planner?.generated);
   for(const line of lines){
-   const owns=ownsRecipeAmount(line),result=stockForLine(s,line,used,date);
+   const owns=!frozen.has(line)&&ownsRecipeAmount(line),result=stockForLine(s,line,used,date);
+   if(owns&&!line.recipeStock)line.recipeOrigin=true;
    line.recipeRequired=result.recipeStock.need;
    if(result.covered)outcome.covered.push(line);else if(result.reduced)outcome.reduced.push(line);
    if(result.recipeStock.flag)outcome.flagged.push(line);
@@ -135,14 +142,16 @@ export function addRecipeSelection(s,selections,makeId,store=s.store){
   const row=combineRows(Object.values(recipeAmounts).flat().map(r=>({...r,name:group.name})))[0];
   plans.push({existing,row,recipeAmounts});
  }
- const target={...s,store},touched=[],created=[];
+ const target={...s,store},touched=[],created=[],frozen=new Set();
  for(const {existing,row,recipeAmounts}of plans){
+  // Decide ownership before the line's provenance changes: a manual line keeps its number (rule D).
+  if(existing&&!ownsRecipeAmount(existing))frozen.add(existing);
   const grocery=existing||add(target,{...row,notes:('For '+selections.map(x=>x.recipe.name).join('; ')+'. Recipe measures; choose a suitable retail pack.').slice(0,1000)},makeId());
   if(!existing){grocery.recipeOrigin=true;created.push(grocery);}
   grocery.recipeAmounts=recipeAmounts;grocery.recipeRequired=row.quantity;grocery.checked=false;touched.push(grocery);
  }
  // Then subtract what the pantry already holds, across both lists, counting stock once.
- const outcome=refreshRecipeLines(s);
+ const outcome=refreshRecipeLines(s,phoenixDate(),{frozen});
  for(const line of touched){
   const covered=outcome.covered.includes(line);
   if(created.includes(line)){if(covered)result.skipped++;else result.added++;}else{result.existing++;if(covered)result.skipped++;}
