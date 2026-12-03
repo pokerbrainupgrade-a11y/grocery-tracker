@@ -1,6 +1,7 @@
 import {item,CATEGORIES} from './model.js';
 import {validDate} from './planner-schema.js';
-import {ensurePlanner,planner,identity,categoryFor,isProtein,convert,phoenixDate} from './planner-engine.js';
+import {ensurePlanner,planner,identity,categoryFor,isProtein,phoenixDate} from './planner-engine.js';
+import {convert,knownUnit} from './units.js';
 import {parseRecipeIngredients} from './recipe-model.js';
 
 // Product identities are independent of the store where an item was purchased.
@@ -97,10 +98,9 @@ export function materializeInventory(s){
 }
 export function removeStock(s,row){updateStock(s,{...row,amount:0,mode:'remove'});}
 export function fraction(text){const t=text.trim();if(/^\d+(?:\.\d+)?$/.test(t))return Number(t);const m=t.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/);return m&&Number(m[3])?Number(m[1]||0)+Number(m[2])/Number(m[3]):null;}
-const quickUnits={eggs:'each',egg:'each',each:'each',count:'each',g:'g',grams:'g',kg:'kg',oz:'oz',lb:'lb',lbs:'lb',pounds:'lb',pound:'lb',cup:'cup',cups:'cup',gallon:'gallon',gallons:'gallon',liter:'l',liters:'l',ml:'ml',l:'l',can:'can',cans:'can',bag:'bag',bags:'bag',bottle:'bottle',bottles:'bottle',container:'container',containers:'container',case:'case',cases:'case',package:'pack',packages:'pack',pack:'pack',packs:'pack',roll:'roll',rolls:'roll',tsp:'tsp',tbsp:'tbsp'};
 export function parseInventoryBatch(text){
  return text.split('\n').map(x=>x.trim()).filter(Boolean).map(raw=>{
-  const m=raw.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s+(.+)$/),amount=m?fraction(m[1]):null,tail=m?m[2]:raw,token=tail.split(/\s+/)[0].toLowerCase(),known=quickUnits[token];
+  const m=raw.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s+(.+)$/),amount=m?fraction(m[1]):null,tail=m?m[2]:raw,words=tail.split(/\s+/),two=words.slice(0,2).join(' ').toLowerCase(),token=knownUnit(two)?two:words[0].toLowerCase(),known=knownUnit(token);
   const name=known&&!['egg','eggs'].includes(token)?tail.slice(token.length).trim():tail;
   return {name,amount,unit:known||'',category:categoryFor(name),designation:'Pantry',store:isProtein(name)?'Sprouts':'auto',issue:amount===null?'Enter a quantity':!known?'Confirm the unit':''};
  });

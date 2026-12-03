@@ -1,8 +1,10 @@
 import {add,norm} from './model.js';
+import {measure} from './units.js';
 import {PROTEINS,recipeProtein,validRecipeMetadata} from './recipe-metadata.js';
 
 export const RECIPE_KINDS=['Breakfast','Dinner','Side','Dessert','Drink','Other'];
-const units={cup:['volume',48],cups:['volume',48],pint:['volume',96],pints:['volume',96],tbsp:['volume',3],tsp:['volume',1],'fl oz':['volume',6],lb:['weight',16],lbs:['weight',16],oz:['weight',1],g:['weight',1/28.349523125],kg:['weight',1000/28.349523125]};
+// Units come from units.js; an unmeasurable unit ("to taste") is its own group.
+const dim=unit=>measure(unit)||[norm(unit),1];
 const cookingOnly=new Set(['water','filtered water','ice']);
 export const formatAmount=n=>String(Number(n.toFixed(4)));
 
@@ -25,7 +27,7 @@ export function recipeShoppingRows(recipe,multiplier=1){
  if(!Number.isFinite(multiplier)||multiplier<=0||multiplier>100)throw Error('Choose a valid batch size.');
  const groups=new Map();
  for(const row of parseRecipeIngredients(recipe.ingredients)){
-  const unit=norm(row.unit),measure=units[unit]||[unit,1],key=norm(row.name),amount=row.amount===null?null:row.amount*multiplier;
+  const measure=dim(row.unit),key=norm(row.name),amount=row.amount===null?null:row.amount*multiplier;
   if(amount>100000)throw Error('Ingredient amount is too large.');
   const old=groups.get(key);
   if(old){if(old.dimension!==measure[0])throw Error('Use compatible units for repeated ingredient '+row.name+'.');if(amount!==null)old.amount+=amount*measure[1]/old.factor;}
@@ -46,7 +48,7 @@ export function servingsMultiplier(recipe,servings){
 function combineRows(rows){
  const groups=new Map();
  for(const row of rows){
-  const key=norm(row.name),measure=units[norm(row.unit)]||[norm(row.unit),1];
+  const key=norm(row.name),measure=dim(row.unit);
   let group=groups.get(key);if(!group){group={name:row.name,components:[]};groups.set(key,group);}
   const old=group.components.find(c=>c.dimension===measure[0]);
   if(old){if(row.amount!==null)old.amount+=row.amount*measure[1]/old.factor;}

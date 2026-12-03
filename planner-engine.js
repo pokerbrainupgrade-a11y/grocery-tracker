@@ -3,6 +3,8 @@ import {parseRecipeIngredients} from './recipe-model.js';
 import {recipeProtein} from './recipe-metadata.js';
 import {FAMILY_RECIPES} from './family-recipes.js';
 import {plannerDefaults,validDate} from './planner-schema.js';
+import {measure,convert} from './units.js';
+export {measure,convert};
 
 export const identity=name=>name.trim().toLowerCase(); // No fuzzy matching, stemming or brand removal.
 export const planner=s=>s.planner||plannerDefaults();
@@ -33,17 +35,6 @@ export function budget(s,date,estimated=0,incomplete=false){
  return {weeklySpent,monthlySpent,weeklyRemaining,monthlyRemaining,allowance,estimated,excess,status,weeklyAfter:weeklyRemaining-estimated,monthlyAfter:monthlyRemaining-estimated};
 }
 
-// US customary volume, metric/avoirdupois weight, and explicitly identical count units.
-const units={g:['mass',1],gram:['mass',1],grams:['mass',1],kg:['mass',1000],oz:['mass',28.349523125],lb:['mass',453.59237],lbs:['mass',453.59237],ml:['volume',1],l:['volume',1000],tsp:['volume',4.92892159375],tbsp:['volume',14.78676478125],cup:['volume',236.5882365],cups:['volume',236.5882365],pint:['volume',473.176473],quart:['volume',946.352946],gallon:['volume',3785.411784],'fl oz':['volume',29.5735295625],each:['count',1],count:['count',1]};
-export function measure(unit){
- const plurals={gallons:'gallon',cans:'can',bags:'bag',bottles:'bottle',containers:'container',cases:'case',packs:'pack',packages:'pack',package:'pack',eggs:'each',egg:'each',rolls:'roll',pints:'pint',quarts:'quart',cloves:'clove',heads:'head'};const raw=identity(unit||''),u=plurals[raw]||raw;if(!u||u==='to taste'||u==='mixed measures')return null;
- if(units[u])return units[u];
- // A source explicitly defining a fillet/package weight supplies its conversion.
- const pack=u.match(/^.+\((\d+(?:\.\d+)?)\s*(oz|lb|g|kg|ml|fl oz)\)$/);
- if(pack)return [units[pack[2]][0],Number(pack[1])*units[pack[2]][1]];
- return ['count:'+u,1]; // clove never silently becomes a head, or a cup a pound.
-}
-export function convert(amount,from,to){const a=measure(from),b=measure(to);return a&&b&&a[0]===b[0]?amount*a[1]/b[1]:null;}
 export function isProtein(name,category=''){
  return category==='Meat & seafood'||/\b(chicken|beef|pork|lamb|bison|turkey|duck|venison|bacon|sausage|ham|steak|meat|poultry|seafood|fish|salmon|tuna|cod|shrimp|prawn|scallop|halibut|trout|tilapia|crab|lobster|sardine|anchov\w*|mussel|clam|oyster)(?:s|es)?\b/i.test(name);
 }
