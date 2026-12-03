@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {STARTER_RECIPES} from '../starter-recipes.js';
 import {KEY,seed,load,save,ensureStarterRecipes,add,pantryAdd,inferCategory} from '../model.js';
 import {parseRecipeIngredients,recipeShoppingRows,addRecipeIngredients,upsertRecipe} from '../recipe-model.js';
+import {updateStock} from '../inventory-model.js';
 const memory=()=>{const values=new Map();return {getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)}};
 const blank=()=>{const s=seed();s.lists={Costco:[],Sprouts:[]};s.store='Sprouts';return s;};
 const ids=()=>{let n=0;return ()=> 'test-'+n++;};
@@ -36,10 +37,16 @@ test('double batch adds only to selected store; second click is duplicate-safe',
  const potato=s.lists.Sprouts.find(i=>/potatoes/.test(i.name));assert.equal(potato.amount,3);potato.checked=true;
  const again=addRecipeIngredients(s,recipe,2,makeId);assert.equal(s.lists.Sprouts.length,6);assert.equal(again.added,0);assert.equal(again.existing,6);assert.equal(potato.checked,false);assert.equal(potato.amount,3);
 });
-test('Have items and water skip; existing shopping amounts and notes survive',()=>{
+// Rule change 2026-12-03 (contract §6.5): a legacy "Have" row with no confirmed quantity no longer skips the
+// ingredient; confirmed usable stock that covers the need does, and partial stock reduces the line.
+test('covered ingredients and water skip, partial stock reduces, and existing shopping amounts and notes survive',()=>{
  const s=blank(),makeId=ids(),r=find('smoothie');const existing=add(s,{name:'Organic banana',amount:4,unit:'each',notes:'Already edited',checked:true},makeId());
  const yogurt=add(s,{name:'Organic grass-fed plain Greek yogurt'},makeId());pantryAdd(s,yogurt,makeId());s.lists.Sprouts=s.lists.Sprouts.filter(i=>i.id!==yogurt.id);
- const result=addRecipeIngredients(s,r,1,makeId);assert.equal(result.skipped,1);assert.equal(result.cookingOnly,1);assert.equal(existing.amount,4);assert.equal(existing.notes,'Already edited');assert.equal(existing.checked,false);assert.ok(!s.lists.Sprouts.some(i=>i.name==='Filtered water'));
+ let result=addRecipeIngredients(s,r,1,makeId);assert.equal(result.skipped,0,'a Have row without a confirmed quantity is not counted');assert.equal(result.cookingOnly,1);assert.equal(existing.amount,4);assert.equal(existing.notes,'Already edited');assert.equal(existing.checked,false);assert.ok(!s.lists.Sprouts.some(i=>i.name==='Filtered water'));
+ const yogurtLine=s.lists.Sprouts.find(i=>/yogurt/.test(i.name));assert.equal(yogurtLine.quantity,'1 cup');assert.match(yogurtLine.recipeStock.flag,/Needs quantity.*not counted/);
+ updateStock(s,{name:'Organic grass-fed plain Greek yogurt',amount:2,unit:'cup',store:'Sprouts'});updateStock(s,{name:'Organic kale',amount:.5,unit:'cup',store:'Sprouts'});
+ result=addRecipeIngredients(s,r,1,makeId);assert.equal(result.skipped,1);assert.equal(result.reduced,1);assert.equal(s.lists.Sprouts.find(i=>/yogurt/.test(i.name)).amount,0,'covered recipe line kept at zero');assert.equal(s.lists.Sprouts.find(i=>/yogurt/.test(i.name)).recipeStock.buy,'0 cup');
+ const kale=s.lists.Sprouts.find(i=>i.name==='Organic kale');assert.equal(kale.quantity,'½ cup');assert.deepEqual(kale.recipeStock,{need:'1 cup',have:'½ cup (Organic kale)',buy:'½ cup',flag:'',counted:'Organic kale ½ cup'});
 });
 test('invalid quantities and incompatible repeated units do not mutate lists',()=>{
  const s=blank(),before=structuredClone(s);

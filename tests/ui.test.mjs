@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {seed,add,save,load,CATEGORIES} from '../model.js';
 import {addRecipeIngredients} from '../recipe-model.js';
+import {updateStock} from '../inventory-model.js';
 import {documentFixture} from './dom-fixture.mjs';
 import {CATEGORY_UI,categoryBadge,setupTabs,updateTabs} from '../ui.js';
 import {IDBFactory} from 'fake-indexeddb';
@@ -24,10 +25,13 @@ test('explicit recipe targets preserve store selection, separate quantities and 
  addRecipeIngredients(s,recipe,1,makeId,'Costco');assert.equal(s.lists.Costco[0].amount,7);assert.equal(s.lists.Costco[0].notes,'Keep this');assert.equal(s.lists.Costco[0].checked,false);
  const storage=memory();save(storage,s);assert.deepEqual(load(storage),s);
 });
-test('invalid store fails without mutation and pantry Have skips ingredients for either explicit destination',()=>{
+test('invalid store fails without mutation and confirmed pantry stock that covers an ingredient skips it for either explicit destination',()=>{
  const s=blank(),before=structuredClone(s);assert.throws(()=>addRecipeIngredients(s,recipe,1,makeId,'Unknown'));assert.deepEqual(s,before);
- s.pantry.push({name:'Carrots',stock:'have'});for(const store of ['Costco','Sprouts'])assert.equal(addRecipeIngredients(s,recipe,1,makeId,store).skipped,1);
- assert.ok(![...s.lists.Costco,...s.lists.Sprouts].some(i=>i.name==='Carrots'));
+ // Rule change 2026-12-03 (contract §6.5): usable stock covering the need skips the line; a bare legacy Have row does not.
+ s.pantry.push({...s.lists.Costco[0]||{id:'legacy',name:'Carrots',category:'Produce',quantity:'1 each',amount:1,unit:'each',price:null,checked:false,notes:'',favorite:false,priority:false,photo:'',barcode:'',priceDate:'',review:false},id:'legacy-carrots',name:'Carrots',store:'Costco',stock:'have',expiry:''});
+ assert.equal(addRecipeIngredients(s,recipe,1,makeId,'Costco').skipped,0);assert.ok(s.lists.Costco.some(i=>i.name==='Carrots'));s.lists.Costco=[];s.pantry=[];
+ updateStock(s,{name:'Carrots',amount:2,unit:'lb',store:'Sprouts'});assert.equal(addRecipeIngredients(s,recipe,1,makeId,'Costco').skipped,1);assert.equal(s.lists.Costco.find(i=>i.name==='Carrots').amount,0,'covered: kept at zero, off the list');
+ assert.equal(addRecipeIngredients(s,recipe,1,makeId,'Sprouts').skipped,0,'the 2 lb are already counted against the Costco line');assert.equal(s.lists.Sprouts.find(i=>i.name==='Carrots').amount,2);
 });
 
 test('tabs support click, keyboard wrap, Home/End, one selected tab and one visible panel',()=>{

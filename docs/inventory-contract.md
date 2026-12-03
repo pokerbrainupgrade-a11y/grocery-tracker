@@ -173,7 +173,9 @@ buy  = max(0, need − have)
   show *Needs quantity* or *Needs recount* do not count, and the line says so.
 - Stock is counted **once** across both store lists and across every line it covers. Planning a recipe never
   consumes stock. Manual lines keep their identity, quantity and store (rule D); hand-edited amounts are kept.
-- `buy = 0`: nothing is added, and a purely recipe-driven line already on a list is removed. Manual lines are untouched.
+- `buy = 0`: nothing is added to the shopping list. The line is kept at zero under **Covered by your pantry** so its
+  need still counts (a second recipe cannot reuse the same stock) and it returns to the list if stock drops. Manual
+  lines are untouched. Stock is allocated Costco list first, then Sprouts, each in the order lines were added.
 - Units that cannot compare: the full need is added and the line is flagged "Can't compare: you have 1 bag,
   recipe needs 2 cup. Set a package size." It is never treated as zero owned silently.
 - Each line notes "Recipe needs 2 lb · You have ½ lb (grass-fed ground beef) · Buying 1½ lb". When pantry

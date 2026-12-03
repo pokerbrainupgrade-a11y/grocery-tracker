@@ -1,5 +1,7 @@
 import {add,norm} from './model.js';
-import {measure,formatAmount} from './units.js';
+import {measure,formatAmount,formatQuantity} from './units.js';
+import {takeStock,inventoryStatus} from './inventory-model.js';
+import {phoenixDate} from './planner-engine.js';
 export {formatAmount};
 import {PROTEINS,recipeProtein,validRecipeMetadata} from './recipe-metadata.js';
 
@@ -45,30 +47,78 @@ export function servingsMultiplier(recipe,servings){
  if(!Number.isInteger(servings)||servings<1||servings>100)throw Error('Choose 1–100 servings.');
  return servings/base;
 }
+// One component per measurement dimension: [{amount, unit}], amounts null when a recipe gave none.
+function combineComponents(rows){
+ const components=[];
+ for(const row of rows){
+  const measure=dim(row.unit),old=components.find(c=>c.dimension===measure[0]);
+  if(old){if(row.amount!==null)old.amount=(old.amount??0)+row.amount*measure[1]/old.factor;}
+  else components.push({amount:row.amount,unit:row.unit,dimension:measure[0],factor:measure[1]});
+ }
+ if(components.some(c=>c.amount>100000))throw Error('Combined ingredient amount is too large.');
+ return components.map(({dimension,factor,...c})=>c);
+}
+// Turns components back into one shopping row: a single measure, or "mixed measures" with the text kept.
+function rowFromComponents(name,components){
+ const quantity=components.map(ingredientQuantity).join(' + ');
+ if(quantity.length>40)throw Error('Too many different measures for '+name+'. Add a smaller selection.');
+ const first=components[0];return {name,amount:components.length===1&&first.amount!==null?first.amount:1,unit:components.length===1?first.unit:'mixed measures',quantity};
+}
 function combineRows(rows){
  const groups=new Map();
- for(const row of rows){
-  const key=norm(row.name),measure=dim(row.unit);
-  let group=groups.get(key);if(!group){group={name:row.name,components:[]};groups.set(key,group);}
-  const old=group.components.find(c=>c.dimension===measure[0]);
-  if(old){if(row.amount!==null)old.amount+=row.amount*measure[1]/old.factor;}
-  else group.components.push({...row,dimension:measure[0],factor:measure[1]});
- }
- return [...groups.values()].map(group=>{
-  if(group.components.some(c=>c.amount>100000))throw Error('Combined ingredient amount is too large.');
-  const quantity=group.components.map(ingredientQuantity).join(' + ');
-  if(quantity.length>40)throw Error('Too many different measures for '+group.name+'. Add a smaller selection.');
-  const first=group.components[0];return {name:group.name,amount:group.components.length===1&&first.amount!==null?first.amount:1,unit:group.components.length===1?first.unit:'mixed measures',quantity};
- });
+ for(const row of rows){const key=norm(row.name);let group=groups.get(key);if(!group){group={name:row.name,rows:[]};groups.set(key,group);}group.rows.push(row);}
+ return [...groups.values()].map(group=>rowFromComponents(group.name,combineComponents(group.rows)));
 }
 function selectionRows(selections){
  if(!Array.isArray(selections)||!selections.length||selections.length>100)throw Error('Select 1–100 recipes.');
  return selections.map(({recipe,multiplier=1,key})=>({key:key||'recipe:'+(recipe.id||recipe.name),name:recipe.name,rows:recipeShoppingRows(recipe,multiplier)}));
 }
 export function recipeSelectionShoppingRows(selections){return combineRows(selectionRows(selections).flatMap(x=>x.rows));}
+
+// Rule changes 2026-12-03 (owner-approved, docs/inventory-contract.md §6.5):
+//   need = every recipe contribution on the line · have = usable matched stock in the need's unit · buy = max(0, need − have).
+// A line Q never edited by hand (its quantity is still what the recipe math wrote) follows the math; a hand-edited
+// or priced line keeps his number. A line the recipe buttons created is zeroed when fully covered and shown under
+// "Covered by your pantry" (its need still counts, so a second recipe cannot reuse the same stock); manual lines stay.
+const lineComponents=line=>combineComponents(Object.values(line.recipeAmounts).flat().map(r=>({...r,name:line.name})));
+export const ownsRecipeAmount=line=>line.price===null&&(line.quantity===line.recipeRequired||line.quantity===line.recipeStock?.buy);
+// A recipe-created line the pantry fully covers: kept for its need, shown apart, never bought.
+export const coveredLine=line=>line.recipeOrigin===true&&line.amount===0&&!!line.recipeStock;
+function stockForLine(s,line,used,date){
+ const components=lineComponents(line),need=components.map(ingredientQuantity).join(' + '),have=[],counted=[],flags=[],buy=[];let reduced=false,incomparable=false;
+ for(const c of components){
+  if(c.amount===null){buy.push(c);continue;}
+  const take=takeStock(s,line.name,c.amount,c.unit,used,date),remaining=Math.max(0,Number((c.amount-take.taken).toFixed(8)));
+  for(const part of take.counted){have.push(formatQuantity(part.converted,c.unit)+' ('+part.row.name+')');counted.push(part.row.name+' '+formatQuantity(part.amount,part.unit));}
+  for(const row of take.incompatible){incomparable=true;flags.push("Can't compare: you have "+formatQuantity(row.amount,row.unit)+' ('+row.name+'), recipe needs '+formatQuantity(c.amount,c.unit)+'. Set a package size.');}
+  for(const row of take.unusable)flags.push('Pantry '+row.name+' ('+inventoryStatus(s,row)+') is not counted until it is confirmed.');
+  if(take.taken>0)reduced=true;
+  if(remaining>1e-9||incomparable&&take.taken===0)buy.push({amount:remaining>1e-9?remaining:c.amount,unit:c.unit});
+ }
+ const covered=components.length>0&&components.every(c=>c.amount!==null)&&!buy.length;
+ return {components,covered,reduced,buy,recipeStock:{need,have:have.join(' + ')||'0',buy:covered?'0 '+components[0].unit:buy.map(ingredientQuantity).join(' + '),flag:[...new Set(flags)].join(' '),counted:counted.join(' · ')}};
+}
+// Recalculates every recipe-driven line on both lists against today's pantry. Stock is counted once:
+// Costco lines first, then Sprouts, each list in the order its lines were added, so the same pound of beef
+// never reduces two lines and a line Q already saw covered keeps its stock when a newer recipe arrives.
+export function refreshRecipeLines(s,date=phoenixDate()){
+ const used=new Map(),outcome={reduced:[],covered:[],flagged:[]};
+ for(const store of ['Costco','Sprouts']){
+  const lines=s.lists[store].filter(i=>i.recipeAmounts&&Object.keys(i.recipeAmounts).length&&!i.planner?.generated);
+  for(const line of lines){
+   const owns=ownsRecipeAmount(line),result=stockForLine(s,line,used,date);
+   line.recipeRequired=result.recipeStock.need;
+   if(result.covered)outcome.covered.push(line);else if(result.reduced)outcome.reduced.push(line);
+   if(result.recipeStock.flag)outcome.flagged.push(line);
+   if(owns){if(result.covered&&line.recipeOrigin){line.amount=0;line.unit=result.components[0].unit;line.quantity=result.recipeStock.buy;line.checked=false;}else if(!result.covered){const row=rowFromComponents(line.name,result.buy);line.amount=row.amount;line.unit=row.unit;line.quantity=row.quantity;}}
+   line.recipeStock=result.recipeStock;
+  }
+ }
+ return outcome;
+}
 export function addRecipeSelection(s,selections,makeId,store=s.store){
  if(!['Costco','Sprouts'].includes(store))throw Error('Choose Costco or Sprouts.');
- const groups=new Map(),result={added:0,existing:0,skipped:0,cookingOnly:0};
+ const groups=new Map(),result={added:0,existing:0,skipped:0,reduced:0,flagged:0,cookingOnly:0};
  for(const selection of selectionRows(selections))for(const row of selection.rows){
   const nameKey=norm(row.name);
   let group=groups.get(nameKey);if(!group){group={name:row.name,contributions:{}};groups.set(nameKey,group);}
@@ -79,20 +129,25 @@ export function addRecipeSelection(s,selections,makeId,store=s.store){
  const plans=[];
  for(const group of groups.values()){
   if(cookingOnly.has(norm(group.name))){result.cookingOnly++;continue;}
-  if(s.pantry.some(p=>norm(p.name)===norm(group.name)&&p.stock==='have')){result.skipped++;continue;}
   const existing=s.lists[store].find(i=>norm(i.name)===norm(group.name));
   const recipeAmounts={...(existing?.recipeAmounts||{}),...group.contributions};
   if(Object.keys(recipeAmounts).length>100)throw Error('Too many recipe requirements for '+group.name+'.');
   const row=combineRows(Object.values(recipeAmounts).flat().map(r=>({...r,name:group.name})))[0];
-  const ownsAmount=existing?.recipeRequired===existing?.quantity&&existing?.price===null;
-  plans.push({existing,ownsAmount,row,recipeAmounts});
+  plans.push({existing,row,recipeAmounts});
  }
- const target={...s,store};
- for(const {existing,ownsAmount,row,recipeAmounts}of plans){
+ const target={...s,store},touched=[],created=[];
+ for(const {existing,row,recipeAmounts}of plans){
   const grocery=existing||add(target,{...row,notes:('For '+selections.map(x=>x.recipe.name).join('; ')+'. Recipe measures; choose a suitable retail pack.').slice(0,1000)},makeId());
-  if(ownsAmount){grocery.amount=row.amount;grocery.unit=row.unit;grocery.quantity=row.quantity;}
-  grocery.recipeAmounts=recipeAmounts;grocery.recipeRequired=row.quantity;grocery.checked=false;
-  if(existing)result.existing++;else result.added++;
+  if(!existing){grocery.recipeOrigin=true;created.push(grocery);}
+  grocery.recipeAmounts=recipeAmounts;grocery.recipeRequired=row.quantity;grocery.checked=false;touched.push(grocery);
+ }
+ // Then subtract what the pantry already holds, across both lists, counting stock once.
+ const outcome=refreshRecipeLines(s);
+ for(const line of touched){
+  const covered=outcome.covered.includes(line);
+  if(created.includes(line)){if(covered)result.skipped++;else result.added++;}else{result.existing++;if(covered)result.skipped++;}
+  if(outcome.reduced.includes(line))result.reduced++;
+  if(outcome.flagged.includes(line))result.flagged++;
  }
  return result;
 }
