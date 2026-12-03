@@ -76,3 +76,23 @@ test('P2 · Details on a covered line opens with a minimum of 0 so notes save wi
   add(s,{name:'Milk',amount:1,unit:'each'},id());$('name').value='Milk';$('quantity').value='1';$('add-form').dispatch('submit');await app.flushStorage();$('items').querySelectorAll('button').find(b=>b.attrs['aria-label']==='Edit Milk').click();assert.equal($('edit-amount').min,'.01');
  }finally{restore();}
 });
+
+// Second Codex pass (base 4478ae8): four P2 findings on the P1 fix, pinned here.
+test('P2 pass 2 · the planner keeps unspecified amounts flagged, mixed measures flagged, and pack prices converted for recipe lines',()=>{
+ const s=blank();s.recipes=Array.from({length:5},(_,i)=>({id:'wk2-'+i,name:'Week dinner '+i,ingredients:'Oats | 1 | lb',baseServings:2,url:'',notes:'',kind:'Dinner'}));s.planner.settings.leftoverMeals=0;
+ s.planner.prices.push({id:'oats-price',name:'Oats',store:'Costco',size:1,unit:'lb',cents:300,updated:phoenixDate(),source:'verified'},{id:'cc-price',name:'Cream cheese',store:'Costco',size:8,unit:'oz',cents:200,updated:phoenixDate(),source:'verified'},{id:'rice-price',name:'Rice',store:'Costco',size:1,unit:'lb',cents:200,updated:phoenixDate(),source:'verified'});
+ addRecipeIngredients(s,recipe('Cheesecake','Cream cheese | 4 | pack\nSalt | taste | to taste'),1,id,'Costco');addRecipeIngredients(s,recipe('Rice pilaf','Rice | 2 | lb'),1,id,'Costco');addRecipeIngredients(s,recipe('Rice pudding','Rice | 3 | cup'),1,id,'Costco');
+ const plan=generateWeek(s,{week:'2026-12-07',tripDate:'2026-12-09',seed:'review2'});savePlan(s,plan);linkPlan(s,plan.id);
+ const e=estimatePlan(s,s.planner.plans[0]),rows=collectNeeds(s,s.planner.plans[0]).rows;
+ assert.equal(rows.filter(r=>r.name==='Salt').length,1,'an unspecified amount is still a requirement');assert.ok(e.issues.some(i=>/Missing quantity for Salt/.test(i)),e.issues.join(' '));assert.equal(e.complete,false);
+ const cheese=e.lines.find(l=>l.name==='Cream cheese');assert.equal(cheese.packages,4);assert.equal(cheese.cents,800,'4 packs × $2 through the saved package size');
+ assert.equal(rows.filter(r=>r.name==='Rice').length,1,'mixed measures stay one flagged row, never two rows sharing a ref');assert.ok(e.issues.some(i=>/Missing quantity for Rice/.test(i)));
+ const refs=rows.filter(r=>r.ref).map(r=>r.ref);assert.equal(new Set(refs).size,refs.length,'no duplicate manual refs');validate(s);
+});
+test('P2 pass 2 · a pre-release line with recipeStock but no recipeOrigin is adopted by its recipe note and recalculates; a manual line is not',()=>{
+ const s=blank();updateStock(s,{name:'Rice',amount:1,unit:'lb',store:'Costco'});addRecipeIngredients(s,recipe('Rice bowl','Rice | 2 | lb'),1,id,'Costco');
+ const rice=s.lists.Costco.find(i=>i.name==='Rice');assert.equal(rice.quantity,'1 lb');delete rice.recipeOrigin;validate(s);
+ updateStock(s,{name:'Rice',amount:0,unit:'lb',store:'Costco'});refreshRecipeLines(s);assert.equal(rice.quantity,'2 lb','stock gone: the need comes back');assert.equal(rice.recipeOrigin,true);
+ const m=blank();updateStock(m,{name:'Rice',amount:1,unit:'lb',store:'Costco'});m.store='Costco';const manual=add(m,{name:'Rice',amount:1,unit:'lb',notes:'My own note'},id());addRecipeIngredients(m,recipe('Rice bowl','Rice | 2 | lb'),1,id,'Costco');
+ assert.equal(manual.quantity,'1 lb');assert.equal(manual.recipeStock.buy,'1 lb','the coincidence case');updateStock(m,{name:'Rice',amount:0,unit:'lb',store:'Costco'});refreshRecipeLines(m);assert.equal(manual.quantity,'1 lb','a manual line never follows the math');assert.equal(manual.recipeOrigin,undefined);
+});

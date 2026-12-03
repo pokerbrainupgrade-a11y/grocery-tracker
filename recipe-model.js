@@ -87,7 +87,10 @@ const lineComponents=recipeLineComponents;
 // (recipeOrigin) and its quantity is still what the math last wrote. A manual line is never owned (contract
 // rule D). Lines from before 2026-12-03 have no recipeOrigin yet: they are adopted once if their quantity still
 // equals what the old buttons wrote (recipeRequired), then marked recipeOrigin.
-export const ownsRecipeAmount=line=>line.price===null&&(line.recipeStock?line.recipeOrigin===true&&line.quantity===line.recipeStock.buy:line.recipeRequired!==undefined&&line.quantity===line.recipeRequired);
+// A line that already carries recipeStock but no recipeOrigin came from a pre-release build of this sprint; it is
+// adopted when its quantity is still what the math wrote and its note is the one the recipe buttons write ("For …").
+const preRelease=line=>line.recipeStock&&line.recipeOrigin===undefined&&line.quantity===line.recipeStock.buy&&/^For /.test(line.notes||'');
+export const ownsRecipeAmount=line=>line.price===null&&(line.recipeStock?(line.recipeOrigin===true||preRelease(line))&&line.quantity===line.recipeStock.buy:line.recipeRequired!==undefined&&line.quantity===line.recipeRequired);
 // A recipe-created line the pantry fully covers: kept for its need, shown apart, never bought.
 export const coveredLine=line=>line.recipeOrigin===true&&line.amount===0&&!!line.recipeStock;
 function stockForLine(s,line,used,date){
@@ -113,7 +116,7 @@ export function refreshRecipeLines(s,date=phoenixDate(),{frozen=new Set()}={}){
   const lines=s.lists[store].filter(i=>i.recipeAmounts&&Object.keys(i.recipeAmounts).length&&!i.planner?.generated);
   for(const line of lines){
    const owns=!frozen.has(line)&&ownsRecipeAmount(line),result=stockForLine(s,line,used,date);
-   if(owns&&!line.recipeStock)line.recipeOrigin=true;
+   if(owns&&(!line.recipeStock||preRelease(line)))line.recipeOrigin=true;
    line.recipeRequired=result.recipeStock.need;
    if(result.covered)outcome.covered.push(line);else if(result.reduced)outcome.reduced.push(line);
    if(result.recipeStock.flag)outcome.flagged.push(line);
