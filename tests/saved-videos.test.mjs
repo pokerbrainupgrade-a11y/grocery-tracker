@@ -81,7 +81,7 @@ test('fluid ounces are volume in both quantity engines: 2 fl oz vodka is about 5
  assert.equal(cream.amount,3);assert.ok(Math.abs(convert(1,'fl oz','tsp')-6)<1e-9);assert.ok(Math.abs(convert(8,'fl oz','cup')-1)<1e-9);
  // Recipe engine: a cup-based heavy cream requirement and the martini's 3 fl oz become one quantity (1 cup + 3/8 cup).
  const sauce={name:'Cream sauce',ingredients:'Heavy cream | 1 | cup'};
- assert.deepEqual(recipeSelectionShoppingRows([{recipe:sauce},{recipe:martini}]).filter(x=>x.name==='Heavy cream'),[{name:'Heavy cream',amount:1.375,unit:'cup',quantity:'1.375 cup'}]);
+ assert.deepEqual(recipeSelectionShoppingRows([{recipe:sauce},{recipe:martini}]).filter(x=>x.name==='Heavy cream'),[{name:'Heavy cream',amount:1.375,unit:'cup',quantity:'1⅜ cup'}]);
  // Planner engine: one volume requirement, no "quantities stay separate" warning (3 fl oz + 8 fl oz).
  const e=estimate(seed(),[{...cream,source:'meal',recipeId:martini.id},{name:'Heavy cream',amount:1,unit:'cup',source:'meal',recipeId:'cream-sauce'}],'2026-11-30');
  assert.ok(!e.warnings.some(w=>w.includes('Heavy cream')),e.warnings.join(' '));

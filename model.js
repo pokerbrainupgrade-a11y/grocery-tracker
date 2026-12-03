@@ -7,12 +7,13 @@ import {FACEBOOK_RECIPES} from './facebook-recipes.js';
 import {validRecipeRequirements} from './recipe-requirements.js';
 import {validRecipeMetadata} from './recipe-metadata.js';
 import {validateFamilyChecklists} from './family-model.js';
+import {formatQuantity} from './units.js';
 export {RECEIPTS};
 export const KEY='grocery-tracker:v1';
 export const CATEGORIES=['Produce','Meat & seafood','Dairy & eggs','Bakery','Pantry','Frozen','Beverages','Household','Personal care','Pets','Clothing','Other'];
 export const norm=s=>s.trim().toLocaleLowerCase();
 const defaults=()=>({version:2,store:'Costco',lists:{Costco:[],Sprouts:[]},templates:[],catalog:[],pantry:[],recipes:[],familyChecklists:{},meals:[],trips:[],receiptBatches:[],budgets:{Costco:null,Sprouts:null},orders:{Costco:[...CATEGORIES],Sprouts:[...CATEGORIES]},categoryMemory:{},receipts:[]});
-export function item(input,id){return {id,name:input.name.trim(),category:input.category||'Other',quantity:input.quantity||`${input.amount||1} ${input.unit||'each'}`,amount:input.amount??1,unit:input.unit||'each',price:input.price??null,checked:input.checked??false,notes:input.notes||'',favorite:input.favorite??false,priority:input.priority??false,photo:input.photo||'',barcode:input.barcode||'',priceDate:input.priceDate||'',review:input.review??false,...(input.recipeAmounts?{recipeAmounts:structuredClone(input.recipeAmounts),recipeRequired:input.recipeRequired}: {})};}
+export function item(input,id){return {id,name:input.name.trim(),category:input.category||'Other',quantity:input.quantity||formatQuantity(input.amount||1,input.unit||'each'),amount:input.amount??1,unit:input.unit||'each',price:input.price??null,checked:input.checked??false,notes:input.notes||'',favorite:input.favorite??false,priority:input.priority??false,photo:input.photo||'',barcode:input.barcode||'',priceDate:input.priceDate||'',review:input.review??false,...(input.recipeAmounts?{recipeAmounts:structuredClone(input.recipeAmounts),recipeRequired:input.recipeRequired}: {})};}
 const productKey=(store,name)=>`${store}:${norm(name)}`;
 export function remember(s,i,store=s.store){const key=productKey(store,i.name),old=s.catalog.find(c=>c.key===key);const p={...structuredClone(i),key,store,checked:false};if(old)Object.assign(old,p);else s.catalog.push(p);s.categoryMemory[key]=i.category;}
 export function receiptProducts(receipts=RECEIPTS){const map=new Map();for(const receipt of [...receipts].sort((a,b)=>a.date.localeCompare(b.date)))for(const r of receipt.rows){const key=productKey(r.store,r.name);const old=map.get(key);map.set(key,{...r,key,frequency:(old?.frequency||0)+1,history:[...(old?.history||[]),{date:r.date,price:r.price,amount:r.amount,discount:r.discount}],priceDate:r.date,notes:`Receipt: ${r.raw}${r.sku?` · item ${r.sku}`:''}${r.review?' · Verify product name / section.':''}`});}return [...map.values()];}

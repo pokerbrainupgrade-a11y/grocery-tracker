@@ -29,7 +29,7 @@ test('dozen is twelve each, and the added count words and plurals are known unit
  for(const word of ['sprig','handful','mystery',''])assert.equal(knownUnit(word),null,word);
  assert.equal(measure('Cloves')[0],'count:clove');assert.equal(convert(1,'cloves','clove'),1);
  const rows=parseInventoryBatch('2 jars salsa\n1 box crackers\n3 cartons broth\n1 tub yogurt\n2 loaves bread\n1 bunch kale\n2 heads garlic\n4 cloves garlic\n6 pieces chicken\n8 slices cheese\n2 sticks butter\n1 dozen eggs\n12 eggs\n2 fl oz vanilla\n1 sprig thyme');
- assert.deepEqual(rows.map(r=>r.unit),['jar','box','carton','tub','loaf','bunch','head','clove','piece','slice','stick','dozen','each','fl oz','']);
+ assert.deepEqual(rows.map(r=>r.unit),['jar','box','carton','tub','loaf','bunch','head','clove','piece','slice','stick','each','each','fl oz','']);assert.equal(rows[11].amount,12,'1 dozen eggs is stored as 12 each');
  assert.deepEqual(rows.map(r=>r.name),['salsa','crackers','broth','yogurt','bread','kale','garlic','garlic','chicken','cheese','butter','eggs','eggs','vanilla','1 sprig thyme'.replace('1 ','')]);
  assert.deepEqual(rows.map(r=>r.issue),[...Array(14).fill(''),'Confirm the unit']);
  assert.equal(Object.keys(UNITS).length,15);assert.ok(Object.values(UNIT_WORDS).every(v=>UNITS[v]||COUNT_UNITS.includes(v)));assert.equal(unitWord(' Packages '),'pack');

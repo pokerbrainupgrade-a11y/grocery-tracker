@@ -3,7 +3,7 @@ import {parseRecipeIngredients} from './recipe-model.js';
 import {recipeProtein} from './recipe-metadata.js';
 import {FAMILY_RECIPES} from './family-recipes.js';
 import {plannerDefaults,validDate} from './planner-schema.js';
-import {measure,convert} from './units.js';
+import {measure,convert,formatAmount} from './units.js';
 export {measure,convert};
 
 export const identity=name=>name.trim().toLowerCase(); // No fuzzy matching, stemming or brand removal.
@@ -112,7 +112,7 @@ export function estimate(s,rows,date=phoenixDate(),initialIssues=[]){
   for(const stock of stocks)if(!requirements.has(measure(stock.unit)?.[0]))warnings.push('Pantry '+g.name+': unit '+stock.unit+' cannot cover these requirements.');
   // buy = recipe + legacy weekly + max(stock-target top-up, manual total) - usable owned.
   // A manual entry for a stock-target product is that top-up request, not an extra one.
-  const fmt=n=>Number(n.toFixed(4));
+  const fmt=formatAmount;
   for(const req of requirements.values()){
    const owned=stocks.reduce((n,i)=>n+(convert(i.amount,i.unit,req.unit)??0),0),replenish=req.minimum!==null&&owned-req.meal<req.minimum,desired=replenish?req.target:0;
    req.amount=Math.max(0,req.meal+req.legacy+Math.max(desired,req.manual)-owned);
@@ -138,7 +138,7 @@ export function estimate(s,rows,date=phoenixDate(),initialIssues=[]){
   if(!required.length&&!problems.length&&!override)option={store:option?.store||forced||g.rows.find(r=>r.store)?.store||'Sprouts',price:null,packages:0,subtotal:0,tax:0,cents:0,purchaseAmount:0,unit:requirements.values().next().value?.unit||'each'};
   if(option?.packages>100000)problems.push('More than 100000 packages would be needed for '+g.name+'. Correct the package size or requirement.');
   if(option?.price&&option.price.updated<addDays(date,-90))warnings.push('Stale price: '+g.name+' at '+option.store+' ('+option.price.updated+').');
-  const requiredText=required.map(r=>Number(r.amount.toFixed(4))+' '+r.unit).join(' + ')||(problems.length?'Quantity to confirm':'Available at home');
+  const requiredText=required.map(r=>fmt(r.amount)+' '+r.unit).join(' + ')||(problems.length?'Quantity to confirm':'Available at home');
   issues.push(...problems);
   lines.push({...g,category,calculation:calculations.join('; '),net:required,required:requiredText,problems,...(option||{store:forced||'Sprouts',price:null,packages:required.length===1?required[0].amount:0,subtotal:0,tax:0,cents:0,purchaseAmount:required.length===1?required[0].amount:0,unit:required.length===1?required[0].unit:'to confirm'})});
  }

@@ -1,12 +1,12 @@
 import {add,norm} from './model.js';
-import {measure} from './units.js';
+import {measure,formatAmount} from './units.js';
+export {formatAmount};
 import {PROTEINS,recipeProtein,validRecipeMetadata} from './recipe-metadata.js';
 
 export const RECIPE_KINDS=['Breakfast','Dinner','Side','Dessert','Drink','Other'];
 // Units come from units.js; an unmeasurable unit ("to taste") is its own group.
 const dim=unit=>measure(unit)||[norm(unit),1];
 const cookingOnly=new Set(['water','filtered water','ice']);
-export const formatAmount=n=>String(Number(n.toFixed(4)));
 
 export function parseRecipeIngredients(text){
  if(typeof text!=='string'||text.length>10000||!text.trim())throw Error('Add at least one ingredient.');

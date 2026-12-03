@@ -30,3 +30,34 @@ export function measure(unit){
 }
 export const dimension=unit=>measure(unit)?.[0]||null;
 export function convert(amount,from,to){const a=measure(from),b=measure(to);return a&&b&&a[0]===b[0]?amount*a[1]/b[1]:null;}
+
+// Partial amounts. Words and glyphs a person types; every entry is a written rule, nothing is guessed.
+export const FRACTION_WORDS={half:.5,'a half':.5,'one half':.5,quarter:.25,'a quarter':.25,'one quarter':.25,'three quarter':.75,'three quarters':.75,'three-quarter':.75,'three-quarters':.75,third:1/3,'a third':1/3,'one third':1/3,'two thirds':2/3,'two-thirds':2/3};
+export const FRACTION_GLYPHS={'⅛':.125,'¼':.25,'⅓':1/3,'⅜':.375,'½':.5,'⅝':.625,'⅔':2/3,'¾':.75,'⅞':.875};
+// Container units get the ¼ · ½ · ¾ chips in the Pantry form; "each" gets the +12 (dozen) shortcut.
+export const CONTAINER_UNITS=['bag','box','jar','container','carton','tub','bottle','pack','loaf'];
+export const isContainerUnit=unit=>CONTAINER_UNITS.includes(unitWord(unit));
+// "1/2", "1 1/2", "1.5", "half", "three quarters", "1½", "½", "2 and a half" → a number; anything else → null.
+export function parseAmount(text){
+ const t=String(text??'').trim().toLowerCase().replace(/\s+/g,' ');if(!t)return null;
+ if(FRACTION_WORDS[t]!==undefined)return FRACTION_WORDS[t];
+ let m=t.match(/^(\d+)?\s*([⅛¼⅓⅜½⅝⅔¾⅞])$/);if(m)return Number(m[1]||0)+FRACTION_GLYPHS[m[2]];
+ m=t.match(/^(?:(\d+) )?(\d+)\/(\d+)$/);if(m)return Number(m[3])?Number(m[1]||0)+Number(m[2])/Number(m[3]):null;
+ m=t.match(/^(\d+) and (.+)$/);if(m&&FRACTION_WORDS[m[2]]!==undefined)return Number(m[1])+FRACTION_WORDS[m[2]];
+ return /^\d+(?:\.\d+)?$/.test(t)?Number(t):null;
+}
+// Splits "1 1/2 bag rice" into {amount:1.5, rest:'bag rice'}; the longest leading amount wins.
+export function splitAmount(line){
+ const words=String(line||'').trim().split(/\s+/).filter(Boolean);
+ for(let n=Math.min(4,words.length-1);n>=1;n--){const amount=parseAmount(words.slice(0,n).join(' '));if(amount!==null)return {amount,rest:words.slice(n).join(' ')};}
+ return {amount:null,rest:words.join(' ')};
+}
+// Amounts a person reads: 1½ bag, ¼ bag, 2⅓ cup. Other decimals keep four places, as before.
+export function formatAmount(n){
+ if(typeof n!=='number'||!Number.isFinite(n))return String(n);
+ const sign=n<0?'-':'',abs=Math.abs(n),whole=Math.floor(abs+1e-9),rest=abs-whole;
+ if(rest<1e-9)return sign+String(whole);
+ for(const [glyph,value]of Object.entries(FRACTION_GLYPHS))if(Math.abs(rest-value)<1e-6)return sign+(whole||'')+glyph;
+ return sign+String(Number(abs.toFixed(4)));
+}
+export const formatQuantity=(amount,unit)=>formatAmount(amount)+' '+unit;

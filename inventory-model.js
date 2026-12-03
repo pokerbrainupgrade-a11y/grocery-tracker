@@ -1,7 +1,7 @@
 import {item,CATEGORIES} from './model.js';
 import {validDate} from './planner-schema.js';
 import {ensurePlanner,planner,identity,categoryFor,isProtein,phoenixDate} from './planner-engine.js';
-import {convert,knownUnit} from './units.js';
+import {convert,knownUnit,splitAmount,parseAmount,formatQuantity} from './units.js';
 import {parseRecipeIngredients} from './recipe-model.js';
 
 // Product identities are independent of the store where an item was purchased.
@@ -90,21 +90,23 @@ export function materializeInventory(s){
   const previous=s.pantry.find(i=>i.productId===productId||productKey(s,i.name)===productId);
   s.pantry=s.pantry.filter(i=>i.productId!==productId&&productKey(s,i.name)!==productId);
   if(base?.mode==='remove'&&!rest.length)continue;
-  const info=base||latest,row={...item({...previous,name:info.name,amount,unit,quantity:amount+' '+unit,category:info.category},previous?.id||'stock:'+productId),productId,inventoryManaged:true,inventoryConflict:conflict,inventoryConfirmed:!conflict&&(base?.confirmed??true),updatedAt:latest.at,store:info.store,stock:amount?'have':'out',expiry:info.expiry||''};
+  const info=base||latest,row={...item({...previous,name:info.name,amount,unit,quantity:formatQuantity(amount,unit),category:info.category},previous?.id||'stock:'+productId),productId,inventoryManaged:true,inventoryConflict:conflict,inventoryConfirmed:!conflict&&(base?.confirmed??true),updatedAt:latest.at,store:info.store,stock:amount?'have':'out',expiry:info.expiry||''};
   if(inventoryStatus(s,row)==='Low Stock')row.stock='low';s.pantry.push(row);
  }
  for(const e of events.filter(e=>e.kind==='preparation')){const plan=planner(s).plans.find(p=>p.id===e.week);const meal=plan?.meals[e.mealIndex];if(meal&&meal.recipeId===e.recipeId)meal.cooked=true;}
  return s;
 }
 export function removeStock(s,row){updateStock(s,{...row,amount:0,mode:'remove'});}
-export function fraction(text){const t=text.trim();if(/^\d+(?:\.\d+)?$/.test(t))return Number(t);const m=t.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/);return m&&Number(m[3])?Number(m[1]||0)+Number(m[2])/Number(m[3]):null;}
-export function parseInventoryBatch(text){
- return text.split('\n').map(x=>x.trim()).filter(Boolean).map(raw=>{
-  const m=raw.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s+(.+)$/),amount=m?fraction(m[1]):null,tail=m?m[2]:raw,words=tail.split(/\s+/),two=words.slice(0,2).join(' ').toLowerCase(),token=knownUnit(two)?two:words[0].toLowerCase(),known=knownUnit(token);
-  const name=known&&!['egg','eggs'].includes(token)?tail.slice(token.length).trim():tail;
-  return {name,amount,unit:known||'',category:categoryFor(name),designation:'Pantry',store:isProtein(name)?'Sprouts':'auto',issue:amount===null?'Enter a quantity':!known?'Confirm the unit':''};
- });
+export const fraction=parseAmount;
+// One typed line: "1/2 bag rice", "1 1/2 bag rice", "half bag rice", "three quarter bag", "18 eggs",
+// "1 dozen eggs" (→ 12 each), "1.5 dozen eggs" (→ 18 each). Unknown units are held, never guessed.
+export function parseInventoryLine(raw){
+ const {amount,rest}=splitAmount(raw),words=rest.split(/\s+/),two=words.slice(0,2).join(' ').toLowerCase(),token=knownUnit(two)?two:words[0].toLowerCase(),known=knownUnit(token);
+ const name=known&&!['egg','eggs'].includes(token)?rest.slice(token.length).trim():rest;
+ const dozen=known==='dozen'&&amount!==null;
+ return {name,amount:dozen?amount*12:amount,unit:dozen?'each':known||'',category:categoryFor(name),designation:'Pantry',store:isProtein(name)?'Sprouts':'auto',issue:amount===null?'Enter a quantity':!known?'Confirm the unit':''};
 }
+export function parseInventoryBatch(text){return text.split('\n').map(x=>x.trim()).filter(Boolean).map(parseInventoryLine);}
 export function saveInventoryBatch(s,rows){
  let saved=0;const pending=[];
  for(const row of rows){if(!row.name.trim()||row.amount===null||!Number.isFinite(row.amount)||row.amount<0||!row.unit.trim()){pending.push(row);continue;}
