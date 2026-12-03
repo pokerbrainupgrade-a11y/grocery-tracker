@@ -1,4 +1,4 @@
-import {productFor,productKey,essentialFor,availableStock} from './inventory-model.js';
+import {productFor,productKey,essentialFor,availableStock,productPackages} from './inventory-model.js';
 import {parseRecipeIngredients} from './recipe-model.js';
 import {recipeProtein} from './recipe-metadata.js';
 import {FAMILY_RECIPES} from './family-recipes.js';
@@ -109,12 +109,12 @@ export function estimate(s,rows,date=phoenixDate(),initialIssues=[]){
   }
   const stocks=s.pantry.filter(i=>productKey(s,i.name)===g.productId&&i.inventoryConfirmed===true&&!i.inventoryConflict&&i.stock!=='out'&&(!i.expiry||validDate(i.expiry)&&i.expiry>=date));
   if([...groups.values()].some(x=>x.productId===g.productId&&x.dimension!==g.dimension))warnings.push('Incompatible measurement dimensions for '+g.name+'; quantities stay separate.');
-  for(const stock of stocks)if(!requirements.has(measure(stock.unit)?.[0]))warnings.push('Pantry '+g.name+': unit '+stock.unit+' cannot cover these requirements.');
+  for(const stock of stocks)if(![...requirements.values()].some(req=>convert(1,stock.unit,req.unit,productPackages(s,stock.name))!==null))warnings.push('Pantry '+g.name+': unit '+stock.unit+' cannot cover these requirements. Set a package size.');
   // buy = recipe + legacy weekly + max(stock-target top-up, manual total) - usable owned.
   // A manual entry for a stock-target product is that top-up request, not an extra one.
   const fmt=formatAmount;
   for(const req of requirements.values()){
-   const owned=stocks.reduce((n,i)=>n+(convert(i.amount,i.unit,req.unit)??0),0),replenish=req.minimum!==null&&owned-req.meal<req.minimum,desired=replenish?req.target:0;
+   const owned=stocks.reduce((n,i)=>n+(convert(i.amount,i.unit,req.unit,productPackages(s,i.name))??0),0),replenish=req.minimum!==null&&owned-req.meal<req.minimum,desired=replenish?req.target:0;
    req.amount=Math.max(0,req.meal+req.legacy+Math.max(desired,req.manual)-owned);
    const parts=[];if(req.meal)parts.push(fmt(req.meal)+' recipe');if(req.legacy)parts.push(fmt(req.legacy)+' weekly essential');if(desired)parts.push(fmt(desired)+' stock target');else if(req.minimum!==null)parts.push('stock target met');if(req.manual)parts.push(fmt(req.manual)+' manual'+(desired?' (counts toward target)':''));
    calculations.push(`${parts.join(' + ')||'0'} − ${fmt(owned)} owned = ${fmt(req.amount)} ${req.unit} to buy`);
@@ -122,7 +122,7 @@ export function estimate(s,rows,date=phoenixDate(),initialIssues=[]){
   const required=[...requirements.values()].filter(r=>r.amount>1e-8);
   const options=[];
   for(const price of p.prices.filter(x=>productKey(s,x.name)===g.productId&&(!forced||x.store===forced))){
-   const amounts=required.map(r=>convert(r.amount,r.unit,price.unit));if(amounts.some(a=>a===null))continue;
+   const amounts=required.map(r=>convert(r.amount,r.unit,price.unit,productPackages(s,g.name)));if(amounts.some(a=>a===null))continue;
    const net=amounts.reduce((n,a)=>n+a,0),packages=Math.ceil(net/price.size-1e-9),subtotal=packages*price.cents;
    const taxable=rule?.taxable??['Household','Personal care','Clothing'].includes(category),tax=Math.round(subtotal*(taxable?p.settings.taxPercent:0)/100);
    options.push({store:price.store,price,packages,subtotal,tax,cents:subtotal+tax,purchaseAmount:packages*price.size,unit:price.unit});

@@ -1,13 +1,28 @@
 import {item,CATEGORIES} from './model.js';
 import {validDate} from './planner-schema.js';
 import {ensurePlanner,planner,identity,categoryFor,isProtein,phoenixDate} from './planner-engine.js';
-import {convert,knownUnit,splitAmount,parseAmount,formatQuantity} from './units.js';
+import {convert,knownUnit,splitAmount,parseAmount,formatQuantity,validPackageSize,MAX_PACKAGE_SIZES,unitWord,measure} from './units.js';
 import {parseRecipeIngredients} from './recipe-model.js';
 
 // Product identities are independent of the store where an item was purchased.
 // Only exact names and user-confirmed aliases match; no fuzzy food substitutions.
 export function productFor(s,name){return planner(s).products?.find(p=>identity(p.name)===identity(name)||p.aliases.some(a=>identity(a)===identity(name)))||{id:'product:'+identity(name),name:name.trim(),aliases:[],category:categoryFor(name),store:'auto'};}
 export const productKey=(s,name)=>productFor(s,name).id;
+// Package sizes belong to one product and convert only that product's amounts.
+export const productPackages=(s,name)=>productFor(s,name).packages||[];
+export const convertFor=(s,name,amount,from,to)=>convert(amount,from,to,productPackages(s,name));
+export function setPackageSize(s,id,{unit,amount,to}){
+ const p=ensurePlanner(s).products.find(p=>p.id===id);if(!p)throw Error('Choose an existing product.');
+ const entry={unit:unitWord(unit),amount:Number(amount),to:unitWord(to)};
+ if(!entry.unit||!entry.to)throw Error('Enter both units of the package size, such as 1 bag = 25 lb.');
+ if(!knownUnit(entry.unit)||!knownUnit(entry.to))throw Error('Use known units in the package size (bag, can, lb, oz, cup…).');
+ if(measure(entry.unit)[0]===measure(entry.to)[0])throw Error(entry.unit+' and '+entry.to+' already convert; a package size is not needed.');
+ if(!validPackageSize(entry))throw Error('Package size must be a positive amount up to 100000 with known units.');
+ const packages=(p.packages||[]).filter(k=>unitWord(k.unit)!==entry.unit);packages.push(entry);
+ if(packages.length>MAX_PACKAGE_SIZES)throw Error('Use at most '+MAX_PACKAGE_SIZES+' package sizes per product.');
+ p.packages=packages;return entry;
+}
+export function removePackageSize(s,id,unit){const p=ensurePlanner(s).products.find(p=>p.id===id);if(!p)throw Error('Choose an existing product.');p.packages=(p.packages||[]).filter(k=>unitWord(k.unit)!==unitWord(unit));if(!p.packages.length)delete p.packages;}
 export function ensureProduct(s,name,fields={}){
  if(typeof name!=='string'||!name.trim()||name.length>120)throw Error('Enter a product name of 1–120 characters.');
  const p=ensurePlanner(s);p.products||=[];const match=productFor(s,name),old=p.products.find(x=>x.id===match.id);
@@ -36,9 +51,9 @@ export function saveEssential(s,{name,unit='each',minimum=null,target=null,enabl
  if(old)Object.assign(old,rule);else p.essentials.push(rule);return rule;
 }
 export function availableStock(s,name,unit,date=phoenixDate()){
- return s.pantry.filter(i=>productKey(s,i.name)===productKey(s,name)&&i.inventoryConfirmed&&!i.inventoryConflict&&i.stock!=='out'&&(!i.expiry||validDate(i.expiry)&&i.expiry>=date)).reduce((n,i)=>n+(convert(i.amount,i.unit,unit)??0),0);
+ return s.pantry.filter(i=>productKey(s,i.name)===productKey(s,name)&&i.inventoryConfirmed&&!i.inventoryConflict&&i.stock!=='out'&&(!i.expiry||validDate(i.expiry)&&i.expiry>=date)).reduce((n,i)=>n+(convertFor(s,i.name,i.amount,i.unit,unit)??0),0);
 }
-export function inventoryStatus(s,row){const e=essentialFor(s,row.name);return row.inventoryConflict?'Needs recount':!row.inventoryConfirmed?'Needs quantity':row.amount===0?'Out of Stock':e?.minimum!=null&&convert(row.amount,row.unit,e.unit)!==null&&convert(row.amount,row.unit,e.unit)<e.minimum?'Low Stock':'In Stock';}
+export function inventoryStatus(s,row){const e=essentialFor(s,row.name);return row.inventoryConflict?'Needs recount':!row.inventoryConfirmed?'Needs quantity':row.amount===0?'Out of Stock':e?.minimum!=null&&convertFor(s,row.name,row.amount,row.unit,e.unit)!==null&&convertFor(s,row.name,row.amount,row.unit,e.unit)<e.minimum?'Low Stock':'In Stock';}
 
 // Immutable operations are device-local planner data. The existing
 // pantry array is the sole materialized stock view. Every count records the prior
@@ -48,7 +63,7 @@ function baseline(s,name){
  const p=ensurePlanner(s);p.inventoryEvents||=[];const product=ensureProduct(s,name);
  if(p.inventoryEvents.some(e=>e.lines.some(l=>l.productId===product.id)))return product;
  const old=s.pantry.filter(i=>productKey(s,i.name)===product.id);
- if(old.length){const first=old[0],compatible=old.every(i=>convert(i.amount,i.unit,first.unit)!==null),amount=compatible?old.reduce((n,i)=>n+(i.stock==='out'?0:convert(i.amount,i.unit,first.unit)),0):0;
+ if(old.length){const first=old[0],compatible=old.every(i=>convertFor(s,name,i.amount,i.unit,first.unit)!==null),amount=compatible?old.reduce((n,i)=>n+(i.stock==='out'?0:convertFor(s,name,i.amount,i.unit,first.unit)),0):0;
   p.inventoryEvents.push({id:'baseline:'+product.id,kind:'adjustment',at:0,date:phoenixDate(),lines:[{productId:product.id,name:product.name,unit:first.unit,amount,mode:'set',parents:[],confirmed:compatible&&old.every(i=>i.inventoryConfirmed===true&&i.expiry===first.expiry),store:first.store,category:first.category,expiry:first.expiry||''}]});
  }
  return product;
@@ -57,7 +72,7 @@ export function stockLine(s,{name,amount,unit,mode='delta',confirmed=true,store=
  if(!name.trim()||name.length>120||!Number.isFinite(amount)||Math.abs(amount)>100000||mode!=='delta'&&amount<0||!unit.trim()||unit.length>30||!['delta','set','remove'].includes(mode))throw Error('Enter a product, a quantity from 0–100000, and a unit.');
  if(!['Costco','Sprouts'].includes(store)||category&&!CATEGORIES.includes(category)||expiry&&!validDate(expiry))throw Error('Choose a valid store, category and expiry date.');
  const product=baseline(s,name);if(category)ensureProduct(s,name,{category});materializeInventory(s);const row=s.pantry.find(i=>productKey(s,i.name)===product.id);
- if(mode==='delta'&&row){if(row.inventoryConflict||!row.inventoryConfirmed||row.expiry&&row.expiry<phoenixDate())throw Error('Recount '+name+' before adjusting or receiving more.');const converted=convert(amount,unit,row.unit);if(converted===null)throw Error('Correct the unit for '+name+' before adding quantities.');amount=converted;unit=row.unit;expiry=row.expiry;}
+ if(mode==='delta'&&row){if(row.inventoryConflict||!row.inventoryConfirmed||row.expiry&&row.expiry<phoenixDate())throw Error('Recount '+name+' before adjusting or receiving more.');const converted=convertFor(s,name,amount,unit,row.unit);if(converted===null)throw Error('Correct the unit for '+name+' before adding quantities, or set a package size.');amount=converted;unit=row.unit;expiry=row.expiry;}
  return {productId:product.id,name:product.name,amount,unit,mode,confirmed,parents:stockParents(s,product.id),store:isProtein(product.name,category||product.category)?'Sprouts':store,category:category||product.category,expiry};
 }
 export function appendStockEvent(s,event){
@@ -85,7 +100,8 @@ export function materializeInventory(s){
   let conflict=!!base&&rest.some(r=>!r.parents.includes(base.id)||r.mode!=='delta');
   const latest=[...rows].sort((a,b)=>b.at-a.at||b.id.localeCompare(a.id))[0],unit=base?.unit||latest.unit;
   let amount=base?.amount||0;
-  for(const r of rest){if(r.mode!=='delta')continue;const delta=convert(r.amount,r.unit,unit);if(delta===null)conflict=true;else amount+=delta;}
+  const packages=planner(s).products?.find(p=>p.id===productId)?.packages||[];
+  for(const r of rest){if(r.mode!=='delta')continue;const delta=convert(r.amount,r.unit,unit,packages);if(delta===null)conflict=true;else amount+=delta;}
   if(amount< -1e-8||amount>100000)conflict=true;amount=Math.max(0,Math.min(100000,Number(amount.toFixed(8))));
   const previous=s.pantry.find(i=>i.productId===productId||productKey(s,i.name)===productId);
   s.pantry=s.pantry.filter(i=>i.productId!==productId&&productKey(s,i.name)!==productId);

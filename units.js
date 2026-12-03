@@ -29,7 +29,24 @@ export function measure(unit){
  return ['count:'+u,1];
 }
 export const dimension=unit=>measure(unit)?.[0]||null;
-export function convert(amount,from,to){const a=measure(from),b=measure(to);return a&&b&&a[0]===b[0]?amount*a[1]/b[1]:null;}
+// Package sizes a person entered for one product, such as {unit:'bag',amount:25,to:'lb'} ("1 bag = 25 lb").
+// They bridge that product's count unit to a weight, volume or another count unit. Nothing is ever guessed:
+// without a size, cups of rice and pounds of rice stay "can't compare". The one built-in bridge is dozen = 12 each.
+export function convert(amount,from,to,packages=[]){
+ const a=measure(from),b=measure(to);if(!a||!b)return null;
+ if(a[0]===b[0])return amount*a[1]/b[1];
+ for(const p of packages||[]){
+  const pu=measure(p.unit),tu=measure(p.to);if(!pu||!tu||!(p.amount>0))continue;
+  if(pu[0]===a[0]&&tu[0]===b[0])return amount*a[1]/pu[1]*p.amount*tu[1]/b[1];
+  if(tu[0]===a[0]&&pu[0]===b[0])return amount*a[1]/tu[1]/p.amount*pu[1]/b[1];
+ }
+ return null;
+}
+export const MAX_PACKAGE_SIZES=10;
+export function validPackageSize(p){
+ return !!p&&typeof p==='object'&&typeof p.unit==='string'&&p.unit.trim().length>0&&p.unit.length<=30&&typeof p.to==='string'&&p.to.trim().length>0&&p.to.length<=30&&typeof p.amount==='number'&&Number.isFinite(p.amount)&&p.amount>0&&p.amount<=100000&&measure(p.unit)!==null&&measure(p.to)!==null&&measure(p.unit)[0]!==measure(p.to)[0]&&!!knownUnit(p.unit)&&!!knownUnit(p.to);
+}
+export const packageText=p=>'1 '+unitWord(p.unit)+' = '+formatAmount(p.amount)+' '+unitWord(p.to);
 
 // Partial amounts. Words and glyphs a person types; every entry is a written rule, nothing is guessed.
 export const FRACTION_WORDS={half:.5,'a half':.5,'one half':.5,quarter:.25,'a quarter':.25,'one quarter':.25,'three quarter':.75,'three quarters':.75,'three-quarter':.75,'three-quarters':.75,third:1/3,'a third':1/3,'one third':1/3,'two thirds':2/3,'two-thirds':2/3};

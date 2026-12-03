@@ -3,6 +3,7 @@ export const plannerDefaults=()=>({
  settings:{mealType:'Dinner',eaters:2,leftoverMeals:2,essentialsReviewed:false,filters:{regular:true,aip:true,family:false},taxPercent:0},
  products:[],inventoryEvents:[],demands:[],shopping:{enabled:false,overrides:[]},prices:[],essentials:[],rules:[],measures:[],familyMeasures:[],plans:[],spending:[],activeWeek:null
 });
+import {validPackageSize,MAX_PACKAGE_SIZES,unitWord} from './units.js';
 const text=(x,n=250)=>typeof x==='string'&&x.length<=n;
 const positive=x=>typeof x==='number'&&Number.isFinite(x)&&x>0&&x<=100000;
 const cents=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000000;
@@ -19,7 +20,8 @@ export function validatePlanner(p){
  rows('prices',x=>named(x)&&store(x.store)&&positive(x.size)&&text(x.unit,30)&&x.unit.trim()&&cents(x.cents)&&validDate(x.updated)&&['manual','estimated','verified'].includes(x.source));
  rows('essentials',x=>named(x)&&text(x.unit,30)&&x.unit.trim()&&typeof x.enabled==='boolean'&&(x.productId?text(x.productId)&&[x.minimum,x.target].every(n=>n===null||typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=100000)&&(x.minimum===null||x.target===null||x.minimum<=x.target)&&typeof x.everyWeek==='boolean'&&['auto','Costco','Sprouts'].includes(x.store):positive(x.amount)));
  for(const kind of ['products','inventoryEvents','demands'])if(p[kind]!==undefined){if(!Array.isArray(p[kind])||p[kind].length>10000||new Set(p[kind].map(x=>x?.id)).size!==p[kind].length)fail();}
- if(p.products&&!p.products.every(x=>named(x)&&Array.isArray(x.aliases)&&x.aliases.length<=10&&x.aliases.every(a=>text(a,120)&&a.trim())&&text(x.category,40)&&['auto','Costco','Sprouts'].includes(x.store)))fail();
+ // packages is optional (older backups have none): each entry is one "1 unit = amount unit" rule with known units.
+ if(p.products&&!p.products.every(x=>named(x)&&Array.isArray(x.aliases)&&x.aliases.length<=10&&x.aliases.every(a=>text(a,120)&&a.trim())&&text(x.category,40)&&['auto','Costco','Sprouts'].includes(x.store)&&(x.packages===undefined||Array.isArray(x.packages)&&x.packages.length<=MAX_PACKAGE_SIZES&&x.packages.every(validPackageSize)&&new Set(x.packages.map(k=>unitWord(k.unit))).size===x.packages.length)))fail();
  if(p.demands&&!p.demands.every(x=>text(x.id)&&text(x.recipeId)&&Number.isFinite(x.multiplier)&&x.multiplier>0&&x.multiplier<=100))fail();
  if(p.shopping&&(!p.shopping||typeof p.shopping.enabled!=='boolean'||!Array.isArray(p.shopping.overrides)))fail();
  if(p.inventoryEvents&&!p.inventoryEvents.every(e=>e&&text(e.id)&&!!e.id&&['adjustment','purchase','preparation'].includes(e.kind)&&Number.isSafeInteger(e.at)&&e.at>=0&&validDate(e.date)&&Array.isArray(e.lines)&&e.lines.length<=500&&new Set(e.lines.map(l=>l.productId)).size===e.lines.length&&e.lines.every(l=>l&&text(l.productId)&&!!l.productId&&text(l.name,120)&&!!l.name.trim()&&Number.isFinite(l.amount)&&Math.abs(l.amount)<=100000&&['set','delta','remove'].includes(l.mode)&&(l.mode==='delta'||l.amount>=0)&&(l.mode!=='remove'||l.amount===0)&&text(l.unit,30)&&l.unit.trim()&&Array.isArray(l.parents)&&l.parents.length<=10000&&new Set(l.parents).size===l.parents.length&&l.parents.every(id=>text(id)&&!!id&&id!==e.id)&&typeof l.confirmed==='boolean'&&store(l.store)&&text(l.category,40)&&text(l.expiry,10)&&(!l.expiry||validDate(l.expiry)))&&(e.kind!=='purchase'||cents(e.cents)&&store(e.store)&&text(e.note,250)&&(e.week===null||validDate(e.week)))&&(e.kind!=='preparation'||validDate(e.week)&&Number.isInteger(e.mealIndex)&&e.mealIndex>=0&&e.mealIndex<5&&text(e.recipeId))))fail();

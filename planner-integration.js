@@ -1,7 +1,7 @@
 import {item} from './model.js';
-import {productKey,productFor,stockLine,appendStockEvent,updateStock,availableStock} from './inventory-model.js';
+import {productKey,productFor,stockLine,appendStockEvent,updateStock,availableStock,convertFor} from './inventory-model.js';
 import {validDate} from './planner-schema.js';
-import {planner,ensurePlanner,identity,estimatePlan,manualItems,manualRef,recipeNeeds,allRecipes,convert,phoenixDate,weekStart,spendingRecords} from './planner-engine.js';
+import {planner,ensurePlanner,identity,estimatePlan,manualItems,manualRef,recipeNeeds,allRecipes,phoenixDate,weekStart,spendingRecords} from './planner-engine.js';
 
 export function savePlan(s,plan){
  const p=ensurePlanner(s),index=p.plans.findIndex(x=>x.id===plan.id);
@@ -65,7 +65,7 @@ export function recordPurchase(s,{week,store,date=phoenixDate(),cents,note='',id
   }
  }
  // Repeated manual rows are additive; one event line records each product.
- const combined=new Map();for(const line of lines){const old=combined.get(line.productId);if(old){const amount=convert(line.amount,line.unit,old.unit);if(amount===null)throw Error('Correct incompatible purchase units for '+line.name+'.');old.amount+=amount;}else combined.set(line.productId,{...line});}
+ const combined=new Map();for(const line of lines){const old=combined.get(line.productId);if(old){const amount=convertFor(draft,line.name,line.amount,line.unit,old.unit);if(amount===null)throw Error('Correct incompatible purchase units for '+line.name+'.');old.amount+=amount;}else combined.set(line.productId,{...line});}
  for(const line of combined.values()){const total=(draft.pantry.find(i=>productKey(draft,i.name)===line.productId)?.amount||0)+line.amount;if(total>100000)throw Error('Inventory cannot exceed 100000.');}
  const event={id,kind:'purchase',at:Date.now(),date,store,cents,note,week:plan?.id||null,lines:[...combined.values()]};
  appendStockEvent(draft,event);
@@ -84,7 +84,7 @@ export function prepareMeal(s,week,index){
  for(const row of rows){
   if(row.amount===null)throw Error('Correct unspecified recipe quantities before preparing.');
   const productId=productKey(draft,row.name),old=quantities.get(productId);
-  if(old){const qty=convert(row.amount,row.unit,old.unit);if(qty===null)throw Error('Correct incompatible units for '+row.name+' before preparing.');old.amount+=qty;}
+  if(old){const qty=convertFor(draft,row.name,row.amount,row.unit,old.unit);if(qty===null)throw Error('Correct incompatible units for '+row.name+' before preparing.');old.amount+=qty;}
   else quantities.set(productId,{...row});
  }
  const lines=[];
