@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {IDBFactory} from 'fake-indexeddb';
-import {seed,validate,save,load,add,shareText,migrate} from '../model.js';
+import {seed,validate,save,load,add,shareText,migrate,ensureStarterRecipes} from '../model.js';
 import {ensurePlanner} from '../planner-engine.js';
 import {updateStock,setPackageSize,productFor,saveInventoryBatch,parseInventoryBatch} from '../inventory-model.js';
 import {addRecipeIngredients,addRecipeSelection,refreshRecipeLines,scheduleMeal,servingsMultiplier,coveredLine} from '../recipe-model.js';
@@ -108,7 +108,7 @@ test('the frozen backup\'s recipe lines recalculate cleanly and invalid stock no
  assert.equal([...s.lists.Costco,...s.lists.Sprouts].length,before,'legacy recipe lines are kept: they have no recipeOrigin marker');
  assert.ok([...s.lists.Costco,...s.lists.Sprouts].filter(i=>i.recipeAmounts).every(i=>i.recipeStock));assert.ok(outcome.reduced.length>=1,'the ½ lb grass-fed beef reduces the chili beef line');
  const chiliBeef=s.lists.Sprouts.find(i=>/ground beef/i.test(i.name)&&i.recipeAmounts);assert.ok(chiliBeef.recipeStock.have.includes('Grass-fed ground beef'));
- const storage=memory();save(storage,s);assert.deepEqual(load(storage),s);
+ ensureStarterRecipes(s);const storage=memory();save(storage,s);assert.deepEqual(load(storage),s);
  for(const bad of [{need:'x'},{need:'a',have:'b',buy:'c',flag:'d',counted:5},'note',[]]){const copy=structuredClone(s);copy.lists.Sprouts.find(i=>i.recipeAmounts).recipeStock=bad;assert.throws(()=>validate(copy),JSON.stringify(bad));}
  const copy=structuredClone(s);copy.lists.Sprouts[0].recipeOrigin='yes';assert.throws(()=>validate(copy));
 });

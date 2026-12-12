@@ -9,7 +9,7 @@ const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.PAGES_URL||'http://127.0.0.1:8791/grocery-tracker/';
 assert.ok(base.endsWith('/grocery-tracker/'),'PAGES_URL must end with /grocery-tracker/');
 const basePath=new URL(base).pathname,out=process.env.PAGES_OUT||'local-playwright-results/pages';
-const CACHE='grocery-v9-pantry-math';
+const CACHE='grocery-v10-enchiladas';
 const NOT_HOUSEHOLD_MEALS=['fb-20261130-baby-first-food-bowl','fb-20261130-ginger-turmeric-shot','fb-20261130-husky-dog-treats','fb-20261130-onion-celery-garlic-broth','fb-20261130-onion-honey-citrus-syrup','fb-20261130-onion-honey-tea','fb-20261130-watermelon-dog-treats'];
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({headless:true,...process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}});
@@ -48,15 +48,15 @@ try{
  assert.equal(manifest.display,'standalone');assert.ok(manifest.name&&manifest.short_name);
  for(const icon of manifest.icons){const r=await page.request.get(resolve(icon.src));assert.equal(r.status(),200,icon.src);assert.match(r.headers()['content-type'],/^image\/png/);}
  check(3,`Manifest ${manifestUrl} (HTTP 200, ${mres.headers()['content-type']}): id, start_url and scope all resolve to ${base}; ${manifest.icons.length} icons load as PNG`);
- // 4. Meals shows 116 recipes over 10 pages.
+ // 4. Meals shows 118 recipes over 10 pages.
  await page.locator('#tab-meals').click();
- assert.match(await page.locator('#recipe-count').textContent(),/^116 of 116 recipes/);assert.match(await page.locator('#recipe-page').textContent(),/Page 1 of 10/);
+ assert.match(await page.locator('#recipe-count').textContent(),/^118 of 118 recipes/);assert.match(await page.locator('#recipe-page').textContent(),/Page 1 of 10/);
  const pages=await walkPages(page);assert.deepEqual(pages,[12,12,12,12,12,12,12,12,12,8]);
- check(4,`Meals: 116 of 116 recipes over 10 pages (${pages.join('/')})`);
+ check(4,`Meals: 118 of 118 recipes over 10 pages (${pages.join('/')})`);
  // 5. Saved Videos shows 84.
- await page.locator('#recipe-collection').selectOption('Saved Videos');assert.match(await page.locator('#recipe-count').textContent(),/^84 of 116 recipes/);
+ await page.locator('#recipe-collection').selectOption('Saved Videos');assert.match(await page.locator('#recipe-count').textContent(),/^84 of 118 recipes/);
  const saved=await walkPages(page);assert.equal(saved.reduce((a,b)=>a+b,0),84);
- check(5,`Saved Videos: 84 of 116 recipes (${saved.join('/')})`);
+ check(5,`Saved Videos: 84 of 118 recipes (${saved.join('/')})`);
  // 6. Cannoli Espresso Martini shows "2 fl oz — Vodka".
  await page.locator('#recipe-collection').selectOption('all');const martini='Cannoli Espresso Martini';await openByName(page,martini);
  const dialog=page.locator('#recipe-dialog-content');const rows=(await dialog.locator('.recipe-ingredients li').allTextContents()).map(t=>t.trim());
@@ -84,17 +84,17 @@ try{
  // 10. Backup export then import validates.
  await page.locator('details.help').evaluate(e=>e.open=true);
  const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#export').click()]);const file=`${out}/backup-export.json`;await download.saveAs(file);
- const exported=JSON.parse(await readFile(file,'utf8'));const validated=migrate(structuredClone(exported));assert.equal(validated.recipes.length,116);
+ const exported=JSON.parse(await readFile(file,'utf8'));const validated=migrate(structuredClone(exported));assert.equal(validated.recipes.length,118);
  await page.locator('#import').setInputFiles(file);await page.locator('#status').filter({hasText:'Backup restored on this device.'}).waitFor();
- const restored=await state(page);assert.equal(restored.recipes.length,116);assert.equal(new Set(restored.recipes.map(r=>r.id)).size,116);assert.equal(restored.lists.Costco.length,twice.length);
- check(10,`Backup export passes migrate()/validate() with ${validated.recipes.length} recipes; import shows "Backup restored on this device.", 116 unique recipes, Costco ${restored.lists.Costco.length} rows kept`);
+ const restored=await state(page);assert.equal(restored.recipes.length,118);assert.equal(new Set(restored.recipes.map(r=>r.id)).size,118);assert.equal(restored.lists.Costco.length,twice.length);
+ check(10,`Backup export passes migrate()/validate() with ${validated.recipes.length} recipes; import shows "Backup restored on this device.", 118 unique recipes, Costco ${restored.lists.Costco.length} rows kept`);
  // 11. Offline reload works from the service-worker cache.
  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);const online=await state(page);
  await context.setOffline(true);await page.reload();await page.locator('#tab-meals').click();
- assert.match(await page.locator('#recipe-count').textContent(),/^116 of 116 recipes/);assert.deepEqual(await state(page),online);
+ assert.match(await page.locator('#recipe-count').textContent(),/^118 of 118 recipes/);assert.deepEqual(await state(page),online);
  await page.locator('#tab-family').click();assert.equal(await page.locator('#family-recipes .family-card').count(),6);
  await shot(page,'11-offline');await context.setOffline(false);
- check(11,'Offline reload (network off): app opens from the service worker, Meals shows 116 of 116, Family 6 cards, saved state identical');
+ check(11,'Offline reload (network off): app opens from the service worker, Meals shows 118 of 118, Family 6 cards, saved state identical');
  assert.deepEqual(report.errors,[],'console/page errors during the run');assert.deepEqual(report.outsideRequests,[],'requests outside the subfolder');
  await context.close();
  report.result='PASS';

@@ -63,7 +63,7 @@ test('actual gallery store buttons, recipe details, scaling, meal calendar, relo
  try{
   let doc=await boot('one');doc.getElementById('tab-meals').click();
   const cards=()=>doc.getElementById('recipes').children,detail=()=>doc.getElementById('recipe-dialog-content'),open=id=>cards().find(c=>c.dataset.recipeId===id).querySelector('.recipe-image-button').click(),close=()=>doc.getElementById('recipe-dialog-close').click();
-  assert.equal(cards().length,12);assert.match(doc.getElementById('recipe-count').textContent,/116 of 116/);assert.equal(doc.getElementById('recipe-selection').hidden,true);
+  assert.equal(cards().length,12);assert.match(doc.getElementById('recipe-count').textContent,/118 of 118/);assert.equal(doc.getElementById('recipe-selection').hidden,true);
   open(s.recipes[0].id);assert.equal(doc.getElementById('recipe-dialog').open,true);assert.equal(doc.getElementById('recipe-dialog-title').textContent,s.recipes[0].name);
   const batch=detail().querySelector('input[type="number"]');batch.value='8';batch.dispatch('input');detail().querySelector('.store-add.sprouts').click();
   let after=await state();assert.equal(after.store,'Costco');assert.equal(after.lists.Costco.length,0);assert.ok(after.lists.Sprouts.length>0);const sproutsCount=after.lists.Sprouts.length;
@@ -84,7 +84,7 @@ test('actual gallery store buttons, recipe details, scaling, meal calendar, relo
   const beforeAipCostco=structuredClone((await state()).lists.Costco);doc.getElementById('selected-sprouts').click();assert.deepEqual((await state()).lists.Costco,beforeAipCostco);
   const afterAipSprouts=structuredClone((await state()).lists.Sprouts);doc.getElementById('selected-sprouts').click();assert.deepEqual((await state()).lists.Sprouts,afterAipSprouts);
   doc.getElementById('selected-costco').click();assert.deepEqual((await state()).lists.Sprouts,afterAipSprouts);
-  collection.value='Healthy Meals';collection.dispatch('input');assert.equal(cards().length,10);assert.match(doc.getElementById('selection-count').textContent,/2 selected/);after=await state();
+  collection.value='Healthy Meals';collection.dispatch('input');assert.equal(cards().length,12);assert.match(doc.getElementById('selection-count').textContent,/2 selected/);after=await state();
   const familyBefore=structuredClone(after.lists);doc.getElementById('tab-family').click();assert.equal(doc.getElementById('pane-family').hidden,false);assert.equal(doc.getElementById('family-recipes').querySelectorAll('button').length,0);
   const tick=doc.getElementById('family-recipes').querySelector('input');tick.checked=true;tick.dispatch('change');assert.deepEqual((await state()).lists,familyBefore);
   const saved=await state();doc=await boot('reload');assert.deepEqual(await state(),saved);assert.equal(doc.getElementById('family-recipes').querySelector('input').checked,true);
