@@ -14,10 +14,10 @@ let counter=0;const id=()=>`collection-${counter++}`;
 const aip=slug=>AIP_RECIPES.find(r=>r.id.endsWith(slug));
 const healthy=slug=>HEALTHY_RECIPES.find(r=>r.id.endsWith(slug));
 
-test('twenty original recipe cards retain source metadata, ingredients and numbered instructions',()=>{
- assert.equal(HEALTHY_RECIPES.length,10);assert.equal(AIP_RECIPES.length,10);
- assert.equal(new Set([...HEALTHY_RECIPES,...AIP_RECIPES].map(r=>r.id)).size,20);
- const healthyCounts=[[13,5],[11,5],[9,5],[13,6],[8,6],[11,6],[13,7],[11,7],[13,7],[13,6]];
+test('twenty-two original recipe cards retain source metadata, ingredients and numbered instructions',()=>{
+ assert.equal(HEALTHY_RECIPES.length,12);assert.equal(AIP_RECIPES.length,10);
+ assert.equal(new Set([...HEALTHY_RECIPES,...AIP_RECIPES].map(r=>r.id)).size,22);
+ const healthyCounts=[[13,5],[11,5],[9,5],[13,6],[8,6],[11,6],[13,7],[11,7],[13,7],[13,6],[14,8],[20,9]];
  const aipCounts=[[11,7],[13,6],[10,7],[13,8],[11,6],[10,8],[11,7],[9,7],[11,7],[11,8]];
  for(const [recipes,counts,collection]of [[HEALTHY_RECIPES,healthyCounts,'Healthy Meals'],[AIP_RECIPES,aipCounts,'AIP Meals']])recipes.forEach((r,index)=>{
   assert.equal(r.collection,collection);assert.equal(r.originalIngredients.split('\n').length,counts[index][0],r.name);
@@ -36,7 +36,7 @@ test('AIP upgrade is additive and preserves Healthy, custom edits, family and gr
  setFamilyChecked(s,FAMILY_RECIPES[0].id,0,true);
  add(s,{name:'Keep my grocery amount',amount:7,unit:'pack',notes:'Unchanged'},id());
  const before=structuredClone(s),family=JSON.stringify(FAMILY_RECIPES);storage.setItem(KEY,JSON.stringify(s));const upgraded=load(storage);
- assert.equal(upgraded.recipes.length,116);assert.deepEqual(upgraded.recipes.filter(r=>r.collection!=='AIP Meals'),before.recipes);
+ assert.equal(upgraded.recipes.length,118);assert.deepEqual(upgraded.recipes.filter(r=>r.collection!=='AIP Meals'),before.recipes);
  for(const key of ['lists','catalog','pantry','templates','familyChecklists','meals','receipts'])assert.deepEqual(upgraded[key],before[key]);
  assert.equal(JSON.stringify(FAMILY_RECIPES),family);assert.equal(ensureStarterRecipes(upgraded),0);save(storage,upgraded);assert.deepEqual(load(storage),upgraded);
 });
@@ -53,7 +53,7 @@ test('protein and collection filters combine and soup uses its primary protein',
  assert.equal(recipeProtein(aip('carnitas')),'Pork');assert.equal(recipeProtein(aip('coconut-soup')),'Chicken');
  for(const protein of ['Pork','Lamb','Bison','Turkey','Seafood','Chicken','Beef'])assert.ok(AIP_RECIPES.some(r=>matchesRecipe(r,{protein})));
  assert.equal(seed().recipes.filter(r=>matchesRecipe(r,{collection:'AIP Meals'})).length,10);
- assert.equal(seed().recipes.filter(r=>matchesRecipe(r,{collection:'Healthy Meals',protein:'Beef'})).length,4);
+ assert.equal(seed().recipes.filter(r=>matchesRecipe(r,{collection:'Healthy Meals',protein:'Beef'})).length,5);
  assert.equal(matchesRecipe(aip('carnitas'),{collection:'Healthy Meals',protein:'Pork'}),false);
 });
 test('separate additions total shared ingredients, repeat is idempotent, resizing replaces contributions',()=>{

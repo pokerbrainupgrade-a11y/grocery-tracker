@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {migrate,validate,save,load,KEY} from '../model.js';
+import {migrate,validate,save,load,KEY,ensureStarterRecipes} from '../model.js';
 import {ensurePlanner} from '../planner-engine.js';
 import {initializeInventory,productFor,availableStock,updateStock,setPackageSize,setCountsAs,setNoMatch,saveInventoryBatch,parseInventoryBatch} from '../inventory-model.js';
 import {addRecipeIngredients,coveredLine} from '../recipe-model.js';
@@ -11,6 +11,7 @@ import {addRecipeIngredients,coveredLine} from '../recipe-model.js';
 // legacy "have" pantry rows, inventory rows with events, an alias, an essential, prices, a purchase,
 // recipe-driven list lines with recipeAmounts, manual lines, a template, a meal and budgets.
 // Failure it catches: a later validate() or import change that rejects or alters a real existing backup.
+// The fixture predates recipes seeded later; load() adds those, so round trips seed them first.
 const fixture=async()=>JSON.parse(await readFile(new URL('./fixtures/backup-2026-12-03-main.json',import.meta.url),'utf8'));
 const memory=()=>{const values=new Map();return {getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)};};
 
@@ -23,7 +24,7 @@ test('a backup exported from today\'s main still validates, imports and round-tr
  // Import baselines legacy "have" rows into inventory history (today's behaviour): same rows, same amounts, legacy row now Needs quantity.
  assert.deepEqual(s.pantry.map(p=>[p.name,p.amount,p.unit]).sort(),before.pantry.map(p=>[p.name,p.amount,p.unit]).sort());
  assert.equal(s.pantry.find(p=>p.name==='Kinder seasoning').inventoryConfirmed,false);assert.equal(s.planner.inventoryEvents.length,before.planner.inventoryEvents.length+1);
- const storage=memory();save(storage,s);assert.deepEqual(load(storage),s);
+ ensureStarterRecipes(s);const storage=memory();save(storage,s);assert.deepEqual(load(storage),s);
  assert.equal(storage.getItem(KEY).length>1000,true);
 });
 
@@ -52,5 +53,5 @@ test('export → import round trip keeps package sizes, counts-as and don’t-ma
  assert.equal(imported.pantry.find(p=>p.name==='oats').amount,1.5);assert.equal(imported.pantry.find(p=>p.name==='salsa').amount,.5);assert.equal(imported.pantry.find(p=>p.name==='Butter').quantity,'¾ lb');
  const beef=imported.lists.Sprouts.find(i=>i.name==='Lean ground beef'&&i.recipeStock),rice=imported.lists.Sprouts.find(i=>i.name==='Rice'&&i.recipeStock),butter=imported.lists.Sprouts.find(i=>i.name==='Butter');
  assert.equal(beef.recipeStock.have,'½ lb (Grass-fed ground beef)');assert.ok(coveredLine(rice));assert.equal(rice.recipeStock.have,'2 lb (Rice)');assert.equal(butter.recipeStock.buy,'0 oz');assert.ok(coveredLine(butter));
- const storage=memory();save(storage,imported);assert.deepEqual(load(storage),imported);
+ ensureStarterRecipes(imported);const storage=memory();save(storage,imported);assert.deepEqual(load(storage),imported);
 });
