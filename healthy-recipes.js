@@ -150,5 +150,35 @@ export const HEALTHY_RECIPES=[
     "originalIngredients": "1.25 lb grass-fed, grass-finished flank steak\n5 oz organic arugula\n2 organic avocados\n1 organic cucumber\n1 cup organic cherry tomatoes\n1/4 organic red onion, thinly sliced\n1/3 cup kalamata olives\n1/4 cup crumbled feta\n3 tbsp extra-virgin olive oil\n1 organic lemon, juiced\n1 tsp Dijon mustard\n1 garlic clove, minced\nSea salt and black pepper",
     "ingredients": "Grass-fed, grass-finished flank steak | 1.25 | lb\nOrganic arugula | 5 | oz\nOrganic avocados | 2 | each\nOrganic cucumber | 1 | each\nOrganic cherry tomatoes | 1 | cup\nOrganic red onion | 0.25 | each\nKalamata olives | 0.3333333333333333 | cup\nCrumbled feta | 0.25 | cup\nExtra-virgin olive oil | 3 | tbsp\nOrganic lemon | 1 | each\nDijon mustard | 1 | tsp\nGarlic | 1 | clove\nSea salt | taste | to taste\nBlack pepper | taste | to taste",
     "notes": "1. Season flank steak with salt and pepper.\n2. Grill or pan-sear to desired doneness. For food safety, cook whole-cut steak to 145°F with a 3-minute rest.\n3. Let steak rest, then slice thinly against the grain.\n4. Combine arugula, cucumber, tomatoes, onion, olives, feta, and avocado.\n5. Whisk olive oil, lemon juice, Dijon, and garlic for dressing.\n6. Arrange steak over salad and drizzle with dressing."
+  },
+  {
+    "id": "healthy-20261212-siete-enchiladas",
+    "name": "Ancestral Blend Beef Enchiladas with Siete Red Sauce",
+    "recipeCategory": "Beef",
+    "protein": "Beef",
+    "style": "Ancestral",
+    "minutes": 40,
+    "baseServings": 4,
+    "collection": "Healthy Meals",
+    "kind": "Dinner",
+    "url": "",
+    "originalIngredients": "1 lb Force of Nature Grass-Fed Beef Ancestral Blend (bison blend also works)\n2 jars (15 oz each) Siete Red Enchilada Sauce\n8 Siete Almond Flour Tortillas (1 pack)\n1 tbsp avocado oil\n1/2 organic yellow onion, diced\n1 organic red bell pepper, diced\n2 cups organic baby spinach\n2 garlic cloves, minced\n1 tsp ground cumin\n1 cup shredded grass-fed Monterey Jack\n1 avocado, sliced\n1/4 cup fresh cilantro\n1/2 cup plain organic Greek yogurt\nSea salt and black pepper",
+    "ingredients": "Force of Nature Ancestral Blend grass-fed ground beef | 16 | oz\nSiete Red Enchilada Sauce | 2 | jar (15 oz)\nSiete Almond Flour Tortillas | 8 | each\nAvocado oil | 1 | tbsp\nOrganic yellow onion | 0.5 | each\nOrganic red bell pepper | 1 | each\nOrganic baby spinach | 2 | cup\nGarlic | 2 | clove\nGround cumin | 1 | tsp\nShredded grass-fed Monterey Jack | 1 | cup\nAvocado | 1 | each\nFresh cilantro | 0.25 | cup\nPlain organic Greek yogurt | 0.5 | cup\nSea salt | taste | to taste\nBlack pepper | taste | to taste",
+    "notes": "1. Preheat oven to 375°F.\n2. Heat avocado oil in a large skillet over medium heat. Cook onion and bell pepper 4–5 minutes until soft.\n3. Add the Ancestral Blend and garlic. Brown, breaking it up, until it reaches 160°F internally. Season with cumin, salt and pepper.\n4. Stir in spinach until wilted, then 1/2 cup of the enchilada sauce.\n5. Spread 1/2 cup sauce in a 9x13 baking dish. Warm tortillas in a dry skillet 10–15 seconds per side so they roll without cracking.\n6. Fill each tortilla with about 1/2 cup filling, roll, and set seam-side down in the dish.\n7. Pour the remaining sauce over, top with cheese, and bake 18–20 minutes until bubbling.\n8. Finish with avocado, cilantro and Greek yogurt."
+  },
+  {
+    "id": "healthy-20261212-scratch-enchiladas",
+    "name": "Bison Ancestral Blend Enchiladas with Scratch Red Chile Sauce",
+    "recipeCategory": "Bison",
+    "protein": "Bison",
+    "style": "Ancestral",
+    "minutes": 55,
+    "baseServings": 6,
+    "collection": "Healthy Meals",
+    "kind": "Dinner",
+    "url": "",
+    "originalIngredients": "2 packages (14 oz each) Force of Nature Grass-Fed Bison Ancestral Blend (or 2 lb beef blend)\n2 tbsp avocado oil\n1 organic yellow onion, diced\n1 organic poblano pepper, diced\n1 medium organic zucchini, diced\n5 garlic cloves, minced\n1 can (15 oz) organic black beans, drained and rinsed\n1 can (6 oz) organic tomato paste\n2 1/2 cups organic beef or bison bone broth\n4 tbsp chili powder\n2 tsp ground cumin\n1 tsp dried oregano\n1 tsp smoked paprika\n1 tsp apple cider vinegar\n12 organic corn tortillas\n1 1/2 cups shredded grass-fed Monterey Jack\n1 avocado, sliced\n1/4 cup fresh cilantro\n1 organic lime, cut into wedges\nSea salt and black pepper",
+    "ingredients": "Force of Nature Ancestral Blend grass-fed ground bison | 28 | oz\nAvocado oil | 2 | tbsp\nOrganic yellow onion | 1 | each\nOrganic poblano pepper | 1 | each\nMedium organic zucchini | 1 | each\nGarlic | 5 | clove\nOrganic black beans | 1 | can (15 oz)\nOrganic tomato paste | 1 | can (6 oz)\nOrganic beef or bison bone broth | 2.5 | cup\nChili powder | 4 | tbsp\nGround cumin | 2 | tsp\nDried oregano | 1 | tsp\nSmoked paprika | 1 | tsp\nApple cider vinegar | 1 | tsp\nOrganic corn tortillas | 12 | each\nShredded grass-fed Monterey Jack | 1.5 | cup\nAvocado | 1 | each\nFresh cilantro | 0.25 | cup\nOrganic lime | 1 | each\nSea salt | taste | to taste\nBlack pepper | taste | to taste",
+    "notes": "1. Make the sauce: warm 1 tbsp avocado oil in a saucepan over medium heat. Add 3 garlic cloves, 3 tbsp chili powder, 1 tsp cumin, the oregano and the smoked paprika; stir 30 seconds until fragrant.\n2. Whisk in the tomato paste, then the bone broth. Simmer 12–15 minutes until it coats a spoon. Stir in the vinegar and season with salt.\n3. Preheat oven to 375°F.\n4. Heat the remaining 1 tbsp avocado oil in a large skillet over medium heat. Cook onion, poblano and zucchini 5 minutes.\n5. Add the Ancestral Blend and the remaining garlic. Brown, breaking it up, until it reaches 160°F internally; bison is lean, so pull it as soon as it gets there. Season with the remaining chili powder and cumin, salt and pepper.\n6. Stir in the black beans and 1/2 cup of the sauce.\n7. Spread 1/2 cup sauce in a 9x13 baking dish. Warm tortillas in a dry skillet so they roll without cracking. Fill each with about 1/3 cup filling, roll, and set seam-side down.\n8. Pour the remaining sauce over, top with cheese, and bake 20 minutes until bubbling.\n9. Finish with avocado, cilantro and lime wedges."
   }
 ];
