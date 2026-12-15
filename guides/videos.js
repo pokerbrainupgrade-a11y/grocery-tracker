@@ -230,5 +230,216 @@ export const VIDEO_GUIDES={
   ],
   before:[7],
   notes:[6]
+ },
+ 'fb-20261130-chicken-sausage-gumbo':{
+  source:'28zqzclkemz',
+  description:'Smoked sausage and shredded chicken simmered with celery, bell pepper, stock and Cajun seasoning until rich and thick.',
+  equipment:[
+   {id:'e-pot',name:'Large pot',basis:'stated'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For chopping the celery and pepper and cubing the sausage.'},
+   {id:'e-spoon',name:'Long wooden spoon',basis:'implied',tip:'The recipe says to keep stirring while it simmers.'}
+  ],
+  steps:[
+   {id:'chop',title:'Chop the vegetables',text:'Chop the celery and the bell pepper.',uses:[{row:2},{row:3}],original:[1]},
+   {id:'cube',title:'Cube the sausage',text:'Cut the smoked sausage into bite-size cubes. Set it aside; it goes in after the vegetables.',uses:[{row:0}],original:[2]},
+   {id:'veg',title:'Cook celery and pepper',text:'Put the celery and bell pepper in the large pot over the heat. Cook them, stirring now and then.',uses:[{row:2,words:'All, chopped'},{row:3,words:'All, chopped'}],tip:'The video summary gives no heat level or time for this step. Check the video if you are unsure how long they cook.',original:[1]},
+   {id:'add',title:'Add meat, stock and spices',text:'Add the sausage cubes, the shredded chicken, the chicken stock and the Cajun seasoning to the pot. Stir to mix.',uses:[{row:0,words:'All, cubed'},{row:1},{row:4},{row:5}],original:[2]},
+   {id:'simmer',title:'Simmer until thick',text:'Let the gumbo simmer, stirring often, until it is rich and thick.',uses:[],tip:'Stirring keeps the bottom from catching and burning as it thickens.',original:[3]}
+  ],
+  notes:[5,7,8]
+ },
+ 'fb-20261130-loaded-steak-bowl':{
+  source:'2d2kce1maev',
+  description:'A bowl of purple sweet potato, sliced grilled steak, a runny-yolk fried egg, avocado, pickled red onions and greens.',
+  equipment:[
+   {id:'e-grill',name:'Grill',basis:'stated'},
+   {id:'e-pan',name:'Frying pan',basis:'implied',tip:'For frying the egg.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For slicing the steak and the avocado.'},
+   {id:'e-bowl',name:'Serving bowl',basis:'stated'}
+  ],
+  steps:[
+   {id:'potato',title:'Cook the sweet potatoes',text:'Cook the purple sweet potatoes. They are the base of the bowl.',uses:[{row:0}],tip:'The video summary does not say how the sweet potatoes are cut or cooked. Check the video for the method.',original:[1]},
+   {id:'grill',title:'Grill the steak',text:'Grill the steak.',uses:[{row:1}],tip:'The summary gives no grill time or doneness. Check the video for how the creator cooks it.',original:[2]},
+   {id:'slice',title:'Slice the steak',text:'Slice the grilled steak against the grain.',uses:[{row:1,words:'All, grilled'}],tip:'The grain is the lines running through the meat. Cutting across them gives tender slices.',original:[2]},
+   {id:'egg',title:'Fry the egg',text:'Fry an egg in the frying pan until the white is set and the yolk is still runny.',uses:[{row:2}],tip:'The white should be firm and the yolk still soft and shiny.',original:[3]},
+   {id:'avocado',title:'Slice the avocado',text:'Slice the avocado.',uses:[{row:3}],original:[4]},
+   {id:'build',title:'Build the bowl',text:'Put the sweet potato in the bowl. Add the steak, the fried egg, the avocado, the pickled red onions and the mixed greens.',uses:[{row:0,words:'All, cooked'},{row:1,words:'All, sliced'},{row:2,words:'All, fried'},{row:3,words:'All, sliced'},{row:4},{row:5}],original:[4]}
+  ],
+  notes:[7]
+ },
+ 'fb-20261130-cookoff-chili':{
+  source:'1yvfsnqdmv5',
+  description:'A large-batch chili of ground beef and hot breakfast sausage simmered with chili beans, seasoning and pepper sauce until thick.',
+  equipment:[
+   {id:'e-pot',name:'Large stock pot',basis:'stated'},
+   {id:'e-spoon',name:'Wooden spoon',basis:'implied',tip:'For breaking up the meat as it browns and stirring the chili.'}
+  ],
+  steps:[
+   {id:'brown',title:'Brown the meats',text:'Put the ground beef and the hot breakfast sausage in the large stock pot. Cook, breaking the meat up with the spoon, until it is browned all over.',uses:[{row:0},{row:1}],original:[1]},
+   {id:'add',title:'Add beans and seasoning',text:'Stir in the chili beans, the Southern seasoning and the pepper sauce.',uses:[{row:2},{row:3},{row:4}],tip:'The creator uses his own seasoning and pepper sauce, and the summary gives no amounts. Check the video before you add them.',original:[2]},
+   {id:'simmer',title:'Simmer until thick',text:'Let the chili simmer, stirring now and then, until it is thick.',uses:[],tip:'Stir from the bottom so the chili does not stick and scorch as it thickens.',original:[3]}
+  ],
+  notes:[6,7]
+ },
+ 'fb-20261130-sunday-dinner-pork-cabbage':{
+  source:'swm3dqc51a',
+  description:'Flour-coated fried pork served with a simmered cabbage and bean stew and dinner rolls.',
+  equipment:[
+   {id:'e-dish',name:'Shallow dish',basis:'implied',tip:'For coating the pork in flour.'},
+   {id:'e-skillet',name:'Large skillet',basis:'implied',tip:'For frying the pork.'},
+   {id:'e-pot',name:'Pot',basis:'implied',tip:'For simmering the cabbage and bean stew.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For chopping the cabbage.'}
+  ],
+  steps:[
+   {id:'coat',title:'Coat the pork in flour',text:'Put the flour in a shallow dish. Turn each piece of pork in the flour until it is coated all over.',uses:[{row:1},{row:0}],original:[1]},
+   {id:'fry',title:'Fry the pork',text:'Heat the frying oil in the skillet. Fry the floured pork in the hot oil.',uses:[{row:2},{row:0,words:'All, floured'}],tip:'Lay each piece in the pan moving away from you so hot oil does not splash toward you. The video summary gives no time or oil temperature.',original:[1]},
+   {id:'chop',title:'Chop the cabbage',text:'Chop the cabbage.',uses:[{row:3}],original:[2]},
+   {id:'stew',title:'Simmer the stew',text:'Put the cabbage and the beans in the pot and simmer them together into a stew.',uses:[{row:3,words:'All, chopped'},{row:4}],tip:'The video summary does not say what liquid the stew cooks in or for how long. Check the video.',original:[2]},
+   {id:'serve',title:'Serve with rolls',text:'Serve the fried pork and the cabbage and bean stew with the dinner rolls.',uses:[{row:5}],original:[3]}
+  ],
+  notes:[6,7]
+ },
+ 'fb-20261130-michelin-french-toast':{
+  source:'21lf5av7vh2',
+  description:'Thick brioche soaked in an egg and sugar custard, pan-cooked until golden and topped with figs flambéed in cognac.',
+  equipment:[
+   {id:'e-dish',name:'Shallow dish and whisk',basis:'implied',tip:'For mixing the custard and soaking the brioche.'},
+   {id:'e-pan',name:'Frying pan',basis:'stated'},
+   {id:'e-pan2',name:'Small pan for the figs',basis:'implied',tip:'The figs are flambéed separately from the toast.'},
+   {id:'e-lighter',name:'Long lighter or long match',basis:'implied',tip:'Flambé means lighting the cognac; a long lighter keeps your hand away from the flame.'},
+   {id:'e-spatula',name:'Spatula',basis:'implied',tip:'For turning the soaked brioche without tearing it.'}
+  ],
+  steps:[
+   {id:'custard',title:'Mix the custard',text:'In the shallow dish, whisk the eggs, the sugar and the custard base (milk or cream) together until smooth.',uses:[{row:1},{row:2},{row:3}],original:[1]},
+   {id:'soak',title:'Soak the brioche',text:'Lay the thick slices of brioche in the custard and let them soak, turning them once so both sides take it in.',uses:[{row:0}],tip:'Soaked brioche is soft. Lift it with the spatula so it does not tear.',original:[1]},
+   {id:'cook',title:'Cook until golden',text:'Heat the frying pan. Cook the soaked brioche, turning once, until golden on both sides.',uses:[{row:0,words:'All, soaked'}],tip:'The summary does not name a fat for the pan or a heat level. Check the video.',original:[2]},
+   {id:'flambe',title:'Flambé the figs',text:'Put the figs in the small pan over the heat. Add the cognac, then carefully light it with the long lighter and let the flames die down on their own.',uses:[{row:4},{row:5}],tip:'Pour the cognac from a cup, never straight from the bottle. Keep your face back, and keep a lid nearby to cover the pan if the flames get too high.',original:[3]},
+   {id:'serve',title:'Top and serve',text:'Serve the French toast with the flambéed figs spooned on top.',uses:[{row:4,words:'All, flambéed'}],original:[3]}
+  ],
+  before:[7],
+  notes:[6]
+ },
+ 'fb-20261130-spicy-dill-pickle-egg-salad':{
+  source:'1tqnf7y8z3o',
+  description:'Chopped hard-boiled eggs with chopped Wickles spicy dill pickles folded in, served as a sandwich filling.',
+  equipment:[
+   {id:'e-pot',name:'Saucepan',basis:'implied',tip:'For hard-boiling the eggs.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For chopping the eggs and the pickles.'},
+   {id:'e-bowl',name:'Mixing bowl',basis:'implied'}
+  ],
+  steps:[
+   {id:'boil',title:'Hard-boil the eggs',text:'Put the eggs in the saucepan and cover them with cold water. Bring to a boil and cook until the yolks are firm all the way through.',uses:[{row:0}],tip:'Cool the eggs in cold water before you peel them; the shells come off more easily.',original:[1]},
+   {id:'chop-eggs',title:'Peel and chop the eggs',text:'Peel the cooled eggs and chop them. Put them in the mixing bowl.',uses:[{row:0,words:'All, hard-boiled'}],original:[1]},
+   {id:'chop-pickles',title:'Chop the pickles',text:'Chop the Wickles Dirty Dill Baby Dills.',uses:[{row:1}],original:[2]},
+   {id:'fold',title:'Fold in the pickles',text:'Add the chopped pickles to the eggs and fold them in gently.',uses:[{row:1,words:'All, chopped'}],original:[2]},
+   {id:'serve',title:'Serve as a sandwich',text:'Serve the egg salad as a sandwich filling.',uses:[],original:[3]}
+  ],
+  before:[7],
+  notes:[6]
+ },
+ 'fb-20261130-bacon-wrapped-date-dip':{
+  source:'423mz05c01',
+  description:'Bacon-wrapped dates mixed into a creamy dip and served with bread for dipping.',
+  equipment:[
+   {id:'e-pan',name:'Frying pan',basis:'stated'},
+   {id:'e-bowl',name:'Serving bowl',basis:'implied',tip:'For the dip.'}
+  ],
+  conflicts:[{text:'The video summary crisps the bacon before wrapping the dates. Crisp bacon can be hard to wrap, so check the video for how the creator does it.'}],
+  steps:[
+   {id:'crisp',title:'Crisp the bacon',text:'Cook the bacon in the pan until crisp.',uses:[{row:0}],tip:'Set it on paper towels afterwards so the extra fat drains off.',original:[1]},
+   {id:'wrap',title:'Wrap the dates',text:'Wrap the dates in the bacon.',uses:[{row:1},{row:0,words:'All, crisped'}],original:[2]},
+   {id:'mix',title:'Mix into the dip',text:'Put the creamy dip base in the serving bowl and stir in the bacon-wrapped dates.',uses:[{row:2}],original:[2]},
+   {id:'serve',title:'Serve with bread',text:'Serve the dip with the bread for dipping.',uses:[{row:3}],original:[3]}
+  ],
+  notes:[6]
+ },
+ 'fb-20261130-pan-fried-garlic-focaccia':{
+  source:'sexq4hgx3v',
+  description:'Focaccia dough cooked low and slow in an oiled pan, no oven, then topped with garlic confit, vegan butter, vegan parmesan and parsley.',
+  equipment:[
+   {id:'e-pan',name:'Frying pan',basis:'stated'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For chopping the parsley.'}
+  ],
+  steps:[
+   {id:'oil',title:'Oil the pan',text:'Coat the bottom of the pan with olive oil.',uses:[{row:1}],original:[1]},
+   {id:'dough',title:'Add the dough',text:'Press the focaccia dough into the oiled pan.',uses:[{row:0}],original:[1]},
+   {id:'cook',title:'Cook low and slow',text:'Cook the dough over low heat, slowly, until it is golden and airy.',uses:[],tip:'Low heat lets the inside cook through before the bottom burns. The summary gives no time and does not say whether the bread is flipped; check the video.',original:[1]},
+   {id:'parsley',title:'Chop the parsley',text:'Chop the fresh parsley.',uses:[{row:5}],original:[2]},
+   {id:'finish',title:'Add the toppings',text:'Top the warm focaccia with the garlic confit, the vegan butter, the vegan parmesan and the chopped parsley.',uses:[{row:2},{row:3},{row:4},{row:5,words:'All, chopped'}],original:[2]}
+  ],
+  before:[6],
+  notes:[5]
+ },
+ 'fb-20261130-cranberry-jalapeno-dip':{
+  source:'1cw6q14lp3u',
+  description:'Boar\'s Head cheese spread on a board, topped with cranberries and jalapeños pulsed in a food processor.',
+  equipment:[
+   {id:'e-processor',name:'Food processor',basis:'stated'},
+   {id:'e-board',name:'Serving board',basis:'stated'},
+   {id:'e-knife',name:'Cutting board and knife',basis:'implied',tip:'For cutting the stems off the jalapeños.'}
+  ],
+  steps:[
+   {id:'trim',title:'Trim the jalapeños',text:'Cut the stems off the jalapeños.',uses:[{row:1}],tip:'Wash your hands after handling jalapeños, and do not touch your eyes; the juice stings.',original:[1]},
+   {id:'pulse',title:'Pulse the topping',text:'Put the cranberries and the jalapeños in the food processor. Pulse in short bursts until chopped.',uses:[{row:0},{row:1,words:'All, trimmed'}],original:[1]},
+   {id:'spread',title:'Spread the cheese',text:'Spread the Boar\'s Head cheese spread over the serving board as the base.',uses:[{row:2}],original:[2]},
+   {id:'top',title:'Add the topping',text:'Spoon the cranberry-jalapeño mixture over the cheese.',uses:[],original:[3]}
+  ],
+  before:[7],
+  notes:[6]
+ },
+ 'fb-20261130-crab-cream-cheese-pockets':{
+  source:'z2s0v5km48',
+  description:'Crab and cream cheese folded into triangle pastry pockets and cooked in boiling water.',
+  equipment:[
+   {id:'e-bowl',name:'Mixing bowl',basis:'implied',tip:'For mixing the filling.'},
+   {id:'e-pot',name:'Large pot',basis:'implied',tip:'For the boiling water.'},
+   {id:'e-spoon',name:'Slotted spoon',basis:'implied',tip:'For lowering the pockets into the water and lifting them out.'}
+  ],
+  steps:[
+   {id:'mix',title:'Mix the filling',text:'In the bowl, mix the crab meat and the cream cheese until evenly combined.',uses:[{row:0},{row:1}],tip:'Soft cream cheese mixes in much more easily than cold.',original:[1]},
+   {id:'fill',title:'Fill the pockets',text:'Spoon a little filling onto each wrapper. Fold it into a triangle and press the edges to seal.',uses:[{row:2}],tip:'Wet the edges with a fingertip of water so they stick and do not open in the pot.',original:[2]},
+   {id:'water',title:'Boil the water',text:'Bring a large pot of water to a boil.',uses:[],original:[3]},
+   {id:'cook',title:'Cook the pockets',text:'Lower the pockets into the boiling water with the slotted spoon and cook them. Lift them out with the slotted spoon.',uses:[],tip:'The video summary gives no cooking time. Check the video for how long they cook.',original:[3]}
+  ],
+  before:[7],
+  notes:[6]
+ },
+ 'fb-20261130-gluten-free-star-bread':{
+  source:'2246vj49lvs',
+  description:'Gluten-free yeast dough layered with butter and cinnamon sugar, twisted into a star, baked and dusted with powdered sugar.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'implied',tip:'The recipe says to bake. The video summary gives no temperature or time.'},
+   {id:'e-bowl',name:'Small bowl',basis:'implied',tip:'For mixing the cinnamon sugar.'},
+   {id:'e-pin',name:'Rolling pin',basis:'implied',tip:'For rolling the dough into rounds.'},
+   {id:'e-knife',name:'Sharp knife',basis:'implied',tip:'For cutting the layered dough.'},
+   {id:'e-sheet',name:'Baking sheet',basis:'implied'},
+   {id:'e-sieve',name:'Small sieve',basis:'implied',tip:'For dusting the powdered sugar evenly.'}
+  ],
+  steps:[
+   {id:'cinsugar',title:'Mix the cinnamon sugar',text:'Stir the cinnamon and the sugar together in the small bowl.',uses:[{row:2},{row:3}],original:[1]},
+   {id:'roll',title:'Roll out the rounds',text:'Divide the gluten-free yeast dough and roll each piece into a round.',uses:[{row:0}],tip:'The summary does not say how many rounds; the full recipe is linked in the creator\'s first comment.',original:[1]},
+   {id:'layer',title:'Layer the rounds',text:'Stack the rounds, spreading butter and sprinkling cinnamon sugar between the layers.',uses:[{row:1},{row:2,words:'All, as cinnamon sugar'},{row:3,words:'All, as cinnamon sugar'}],original:[1]},
+   {id:'shape',title:'Cut and twist the star',text:'Cut the layered dough and twist the pieces into a star shape.',uses:[],tip:'The video shows the cutting and twisting pattern. Watch it before you start this step, and shape the star on the baking sheet so you do not have to move it.',original:[2]},
+   {id:'bake',title:'Bake the star bread',text:'Bake the star bread.',uses:[],tip:'The video summary gives no oven temperature or baking time. Use the full recipe linked in the creator\'s first comment.',original:[2]},
+   {id:'dust',title:'Dust with powdered sugar',text:'Dust the star bread with powdered sugar.',uses:[{row:4}],original:[3]}
+  ],
+  before:[7],
+  notes:[6]
+ },
+ 'fb-20261130-worlds-best-cinnamon-rolls':{
+  source:'5lizn8bxee',
+  description:'Cinnamon rolls finished with a frosting of butter, sugar, egg and milk spread over them while warm.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'implied',tip:'The rolls are baked. The temperature is in the linked recipe, not the video summary.'},
+   {id:'e-bowl',name:'Mixing bowl and whisk or mixer',basis:'implied',tip:'For beating the frosting smooth.'},
+   {id:'e-spatula',name:'Spatula or butter knife',basis:'implied',tip:'For spreading the frosting.'}
+  ],
+  steps:[
+   {id:'rolls',title:'Make and bake the rolls',text:'Make and bake the cinnamon rolls from the linked recipe. The video describes only the frosting.',uses:[],tip:'The recipe link is in the video comments.',original:[1]},
+   {id:'frosting',title:'Mix the frosting',text:'In the mixing bowl, beat the butter, sugar, egg and milk together until smooth.',uses:[{row:0},{row:1},{row:2},{row:3}],original:[2]},
+   {id:'spread',title:'Frost the warm rolls',text:'Spread the frosting over the rolls while they are still warm.',uses:[],original:[3]}
+  ],
+  before:[7],
+  notes:[6]
  }
 };
