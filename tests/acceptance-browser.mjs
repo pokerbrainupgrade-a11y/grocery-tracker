@@ -316,6 +316,57 @@ await check(20,'Cooking works offline after the recipe has been opened once onli
  const at=await stepAt(page);await page.locator('.cook-step-text button.cook-term').first().click();await page.locator('#cook-sheet[open]').waitFor();await page.getByRole('button',{name:'Back to the step'}).click();
  await context.setOffline(false);await context.close();return 'offline reload, opened the card, ran to step '+at.i+' of '+at.of+' with a timer and a term sheet';
 });
+
+// The site's own modules, loaded inside the page, so checks 21–22 read exactly what the served site ships.
+const siteData=async page=>{const d=await page.evaluate(async()=>{
+ const mods=await Promise.all(['starter','healthy','aip','facebook','family'].map(n=>import('./'+n+'-recipes.js')));
+ const g=await import('./guide-model.js'),p=await import('./photo-credits.js');
+ const family=new Set(Object.values(mods[4]).filter(Array.isArray).flat().map(r=>r.id));
+ const recipes=mods.flatMap(m=>Object.values(m).filter(Array.isArray).flat().filter(r=>r&&r.id)).map(r=>{const guide=g.guideFor(r);return {id:r.id,name:r.name,family:family.has(r.id),kind:guide.kind,steps:g.applyChoices(guide,g.defaultChoices(guide)).steps.length};});
+ const credit=e=>p.creditLine(e),entries=[...Object.entries(p.HERO_PHOTOS).map(([k,e])=>({kind:'hero',key:k,file:e.file,credit:credit(e),shows:e.shows,how:e.kind})),...Object.entries(p.TECHNIQUE_PHOTOS).map(([k,e])=>({kind:'technique',key:k,file:e.file,credit:credit(e),shows:e.shows,how:e.kind}))];
+ return {recipes,entries,steps:p.STEP_PHOTOS,terms:p.TERM_PHOTOS};
+});for(const r of d.recipes)if(r.family)FAMILY.add(r.name);return d;};
+
+await check(21,'All 124 recipes open with an authored guide and the four data checks pass',async()=>{
+ const {dataProblems}=await import('./guide-checks.mjs'),{GUIDES}=await import('../guides/index.js');
+ const {context,page}=await fresh({width:1280}),{recipes}=await siteData(page);
+ assert.equal(recipes.length,124,'recipe count');
+ const notAuthored=recipes.filter(r=>r.kind!=='authored').map(r=>r.id);assert.deepEqual(notAuthored,[],'served guides that are not authored');
+ const mods=await Promise.all(['starter','healthy','aip','facebook','family'].map(n=>import('../'+n+'-recipes.js'))),local=mods.flatMap(m=>Object.values(m).filter(Array.isArray).flat().filter(r=>r&&r.id));
+ const problems=local.flatMap(r=>dataProblems(r,GUIDES[r.id]).map(p=>r.id+': '+p));assert.deepEqual(problems,[],'data checks');
+ const wrong=[];
+ for(const r of recipes){await openCard(page,r.name);await toSteps(page);const {of}=await stepAt(page);if(of!==r.steps)wrong.push(r.name+' shows '+of+' steps, guide has '+r.steps);await closeCard(page);}
+ assert.deepEqual(wrong,[],'step counts on screen');
+ await context.close();return recipes.length+' served recipes use their authored guide; each card opened and showed the authored step count; hash, shares, numbers, timers and coverage checks: 0 problems';
+});
+
+await check(22,'Every large photo has passed the accuracy check, loads, and has a credit; none is mismatched',async()=>{
+ const reviewed=JSON.parse(await readFile(new URL('./fixtures/photo-review.json',import.meta.url),'utf8'));
+ const {context,page}=await fresh({width:1280}),{recipes,entries,steps,terms}=await siteData(page);
+ const unreviewed=entries.filter(e=>!reviewed[e.kind]?.[e.key]).map(e=>e.kind+' '+e.key);assert.deepEqual(unreviewed,[],'photos without a recorded accuracy check');
+ const loads=await page.evaluate(files=>Promise.all(files.map(f=>new Promise(ok=>{const i=new Image();i.onload=()=>ok({f,w:i.naturalWidth,h:i.naturalHeight});i.onerror=()=>ok({f,w:0,h:0});i.src=f;}))),entries.map(e=>e.file));
+ const broken=loads.filter(l=>!l.w).map(l=>l.f);assert.deepEqual(broken,[],'photos that do not load');
+ const sizes=loads.filter((l,i)=>entries[i].kind==='hero'?l.w!==1200||l.h!==900:l.w!==900||l.h!==675).map(l=>l.f+' '+l.w+'×'+l.h);assert.deepEqual(sizes,[],'photo sizes');
+ const noCredit=entries.filter(e=>!e.credit||!e.shows||!['stock','generated'].includes(e.how)).map(e=>e.key);assert.deepEqual(noCredit,[],'entries without credit, description or kind');
+ const slugs=new Set(entries.filter(e=>e.kind==='technique').map(e=>e.key)),dangling=[...Object.entries(steps),...Object.entries(terms)].filter(([,s])=>!slugs.has(s)).map(([k])=>k);assert.deepEqual(dangling,[],'step or term pointing at no photo');
+ const mismatched=[];let shown=0;
+ for(const e of entries.filter(e=>e.kind==='hero')){
+  const r=recipes.find(x=>x.id===e.key);if(!r){mismatched.push(e.key+' is no recipe');continue;}
+  let img,cap;
+  if(r.family){await openCard(page,r.name);img=page.locator('#cook-body .cook-photo:not(.cook-photo-card) img').first();cap=page.locator('#cook-body .cook-photo .cook-credit').first();}
+  else{await page.locator('#tab-meals').click();await page.locator('#recipe-search').fill(r.name);await page.getByRole('button',{name:'View recipe '+r.name,exact:true}).first().click();img=page.locator('#recipe-dialog-content img.recipe-photo-img');cap=page.locator('#recipe-dialog-content .photo-credit');}
+  await img.waitFor();await page.waitForFunction(el=>el.complete&&el.naturalWidth>0,await img.elementHandle());
+  const src=await img.getAttribute('src'),text=(await cap.textContent()).trim();
+  if(!src.endsWith(e.file.split('/').pop()))mismatched.push(r.name+' shows '+src);
+  if(!text.startsWith(e.credit.replace(/\.$/,'')))mismatched.push(r.name+' credit "'+text+'" ≠ "'+e.credit+'"');
+  if(r.family)await closeCard(page);else{await page.locator('#recipe-dialog-close').click();await settle(page);}
+  shown++;
+ }
+ assert.deepEqual(mismatched,[],'hero photos on screen');
+ await context.close();
+ const hero=entries.filter(e=>e.kind==='hero'),gen=hero.filter(e=>e.how==='generated').length;
+ return entries.length+' photos load at full size with credits ('+hero.length+' heroes, '+(entries.length-hero.length)+' technique); every one is in the accuracy review; '+shown+' heroes opened on their own recipe with their own credit; '+Object.keys(steps).length+' steps and '+Object.keys(terms).length+' terms point at real photos; '+gen+' generated, '+(124-hero.length)+' recipes without a photo';
+});
 }finally{
  const passed=results.filter(r=>r.pass).length;
  const report={url:base,syntheticDataOnly:true,date:new Date().toISOString(),passed,total:results.length,results,errors};
