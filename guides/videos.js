@@ -1149,5 +1149,256 @@ export const VIDEO_GUIDES={
    {id:'butter',title:'Whip the cinnamon butter',text:'Whip softened butter with cinnamon and vanilla extract until fluffy. Serve it with the warm rolls.',uses:[{row:4,words:'Softened, for the spread'},{row:7},{row:8}],original:[4]}
   ],
   notes:[7]
+ },
+ 'fb-20261130-tangzhong-cinnamon-rolls':{
+  source:'1aevf1qvyhf',
+  description:'Cinnamon rolls made with a cooked flour-and-milk tangzhong, a muscovado-cinnamon filling and cream cheese icing.',
+  equipment:[
+   {id:'e-saucepan',name:'Small saucepan',basis:'implied',tip:'For cooking the tangzhong.'},
+   {id:'e-bowl',name:'Large mixing bowl or stand mixer',basis:'implied',tip:'For mixing and kneading the dough.'},
+   {id:'e-pin',name:'Rolling pin',basis:'implied',tip:'The recipe rolls the dough out.'},
+   {id:'e-knife',name:'Sharp knife',basis:'implied',tip:'For cutting the rolls.'},
+   {id:'e-pan',name:'Baking pan',basis:'implied',tip:'The rolls proof and bake in it.'},
+   {id:'e-oven',name:'Oven',basis:'stated'}
+  ],
+  steps:[
+   {id:'tangzhong',title:'Cook the tangzhong',text:'In a small saucepan, cook bread flour and milk together, stirring all the time, until it turns into a thick paste. This paste is the tangzhong.',uses:[{row:0},{row:1}],tip:'Let the tangzhong cool a little before it goes into the dough, so it does not harm the yeast.',original:[1]},
+   {id:'dough',title:'Mix the dough',text:'Put the tangzhong in a large bowl with more bread flour, milk, egg, sugar, salt and instant yeast. Mix into a dough.',uses:[{row:0},{row:1},{row:2},{row:4},{row:5},{row:6}],original:[2]},
+   {id:'butter',title:'Work in the butter',text:'Add soft butter a chunk at a time, mixing until each chunk disappears. Keep going until the dough is smooth.',uses:[{row:3}],original:[2]},
+   {id:'proof',title:'Let the dough rise',text:'Cover the bowl and let the dough rise until it has doubled in size. If the dough is too soft to roll, chill it until firmer.',uses:[],original:[3]},
+   {id:'roll',title:'Roll out the dough',text:'Roll the dough out on a floured counter into an even sheet.',uses:[],original:[4]},
+   {id:'fill',title:'Spread the filling',text:'Spread soft butter over the dough, all the way to the edges. Sprinkle the dark muscovado sugar and cinnamon over it, edge to edge.',uses:[{row:3},{row:7},{row:8}],original:[4]},
+   {id:'cut',title:'Roll up and cut',text:'Roll the dough up tightly into a log and cut it into 12 rolls. Set them cut-side up in the baking pan.',uses:[],original:[4]},
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven to 180°C (170°C fan). It warms up while the rolls rise.',uses:[],original:[5]},
+   {id:'proof2',title:'Let the rolls rise',text:'Cover the pan and let the rolls rise until they look puffy.',uses:[],original:[5]},
+   {id:'bake',title:'Bake the rolls',text:'Bake at 180°C (170°C fan) for 25–30 minutes.',uses:[],timers:[{id:'t0',label:'25–30 minutes',min:1500,max:1800}],original:[5]},
+   {id:'icing',title:'Make the icing',text:'Beat room-temperature cream cheese with powdered sugar until smooth to make the icing.',uses:[{row:9},{row:10}],tip:'Cold cream cheese makes lumpy icing. Take it out of the fridge ahead of time.',original:[6]},
+   {id:'top',title:'Ice the rolls',text:'Spread the cream cheese icing over the rolls.',uses:[],original:[6]}
+  ],
+  notes:[9]
+ },
+ 'fb-20261130-brown-butter-oatmeal-cream-pies':{
+  source:'dndcmuuaw3',
+  description:'Brown butter banana oatmeal cookies sandwiched with vanilla buttercream.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'stated'},
+   {id:'e-saucepan',name:'Light-colored saucepan',basis:'implied',tip:'For browning the butter; a light pan lets you see the color change.'},
+   {id:'e-bowl',name:'Mixing bowls',basis:'implied',tip:'One for the cookie dough, one for the buttercream.'},
+   {id:'e-sheet',name:'Baking sheet',basis:'implied'}
+  ],
+  steps:[
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven to 350°F.',uses:[],temp:{f:350,for:'oven'},original:[2]},
+   {id:'brown',title:'Brown the butter',text:'Melt the butter in a saucepan and keep cooking it, swirling the pan, until it turns golden brown and smells nutty. Pour it into a mixing bowl.',uses:[{row:0}],tip:'Brown butter goes from brown to burnt quickly. Take it off the heat as soon as it smells nutty.',original:[1]},
+   {id:'mash',title:'Mash the banana',text:'Mash the banana with a fork until mostly smooth.',uses:[{row:3}],original:[1]},
+   {id:'dough',title:'Mix the cookie dough',text:'Mix the brown butter with the brown sugar. Stir in the rolled oats, mashed banana, cinnamon and vanilla bean paste to make the cookie dough.',uses:[{row:1},{row:2},{row:3},{row:4},{row:5}],original:[1]},
+   {id:'shape',title:'Scoop the cookies',text:'Scoop the dough into even mounds on the baking sheet, leaving space between them.',uses:[],tip:'Keep the mounds the same size so the cookies pair up into sandwiches.',original:[1]},
+   {id:'bake',title:'Bake the cookies',text:'Bake 12–13 minutes at 350°F.',uses:[],temp:{f:350,for:'oven'},timers:[{id:'t0',label:'12–13 minutes',min:720,max:780}],original:[2]},
+   {id:'buttercream',title:'Make the buttercream',text:'Make the vanilla buttercream with the powdered sugar. The written recipe does not list what else goes in it; check the video.',uses:[{row:6}],original:[3]},
+   {id:'sandwich',title:'Sandwich the cookies',text:'Spread buttercream on the flat side of one cookie and press a second cookie on top. Repeat with the rest.',uses:[],tip:'Let the cookies cool completely first, or the buttercream melts.',original:[3]}
+  ],
+  notes:[6]
+ },
+ 'fb-20261130-pineapple-yogurt-ice-cream':{
+  source:'2e0h3uc9jqg',
+  description:'Frozen pineapple blended with Greek yogurt, honey and vanilla, frozen briefly and scooped like ice cream.',
+  equipment:[
+   {id:'e-blender',name:'Blender',basis:'stated'},
+   {id:'e-container',name:'Freezer-safe container',basis:'implied',tip:'The blended mix firms up in the freezer before scooping.'},
+   {id:'e-scoop',name:'Ice cream scoop or spoon',basis:'implied'}
+  ],
+  steps:[
+   {id:'blend',title:'Blend everything',text:'Put the frozen pineapple, Greek yogurt, a little honey and a splash of vanilla in a blender. Blend until smooth.',uses:[{row:0},{row:1},{row:2},{row:3}],tip:'If the blender stalls, stop and push the fruit down with a spatula, then blend again.',original:[1]},
+   {id:'freeze',title:'Freeze briefly',text:'Spread it in a freezer-safe container and freeze briefly, until firm enough to scoop.',uses:[],original:[2]},
+   {id:'scoop',title:'Scoop and serve',text:'Scoop into bowls and serve.',uses:[],original:[2]}
+  ],
+  notes:[5]
+ },
+ 'fb-20261130-double-decker-oreo-cheesecake':{
+  source:'1ov67663nhf',
+  description:'Two Oreo cheesecakes on Oreo crumb crusts, baked in a water bath and stacked with chocolate ganache between them.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'stated'},
+   {id:'e-pans',name:'Two cake pans',basis:'implied',tip:'The recipe makes two crusts. Check the video for the pan size.'},
+   {id:'e-roasting',name:'Large roasting pan',basis:'implied',tip:'The cheesecakes bake standing in a water bath inside it.'},
+   {id:'e-bowl',name:'Large mixing bowl',basis:'implied'},
+   {id:'e-mixer',name:'Mixer',basis:'implied',tip:'For beating the sugar, crème and cream cheese smooth.'},
+   {id:'e-bag',name:'Zip-top bag and rolling pin',basis:'implied',tip:'For crushing the cookies.'}
+  ],
+  steps:[
+   {id:'soften',title:'Soften the cream cheese',text:'Soften the cream cheese ({0}): set the sealed packs in a bowl of warm water.',uses:[{row:2,share:1}],original:[1]},
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven to 315°F.',uses:[],temp:{f:315,for:'oven'},original:[5]},
+   {id:'creme',title:'Separate the crème',text:'Twist apart {0} Oreo cookies. Scrape the crème filling into a large mixing bowl and save it; it goes into the filling.',uses:[{row:0,amount:40,unit:'each'}],original:[2]},
+   {id:'crust',title:'Make two crusts',text:'Crush the scraped cookie halves into fine crumbs. Melt the butter and mix it into the crumbs. Press half of the crumbs into the bottom of each pan.',uses:[{row:1}],original:[2]},
+   {id:'cream',title:'Cream sugar and crème',text:'Beat the sugar with the saved Oreo crème until smooth.',uses:[{row:3}],original:[3]},
+   {id:'cheese',title:'Beat in the cream cheese',text:'Unwrap the softened cream cheese, add it and beat until smooth.',uses:[{row:2,words:'All, softened'}],original:[3]},
+   {id:'eggs',title:'Add the eggs',text:'Add the eggs one at a time, mixing after each one.',uses:[{row:7}],original:[3]},
+   {id:'finish',title:'Mix in the rest',text:'Mix in the vanilla, the sour cream and the heavy cream.',uses:[{row:4},{row:5},{row:6}],tip:'Keep some heavy cream back. The ganache at the end uses it too.',original:[3]},
+   {id:'fold',title:'Fold in crushed cookies',text:'Crush the rest of the Oreo cookies and fold them gently into the filling.',uses:[{row:0,words:'The rest, crushed'}],original:[4]},
+   {id:'divide',title:'Fill the crusts',text:'Divide the filling between the two crusts and smooth the tops.',uses:[],original:[4]},
+   {id:'bath',title:'Set up the water bath',text:'Set both pans in the large roasting pan. Pour hot water into the roasting pan around them.',uses:[],tip:'If your pans have removable bottoms, wrap the outsides in foil first so water cannot seep in.',original:[5]},
+   {id:'bake',title:'Bake the cheesecakes',text:'Bake at 315°F in the water bath for 30–40 minutes.',uses:[],temp:{f:315,for:'oven'},timers:[{id:'t0',label:'30–40 minutes',min:1800,max:2400}],tip:'The water bath bakes the cheesecake gently, so it is less likely to crack.',original:[5]},
+   {id:'ganache',title:'Make the ganache',text:'Heat the heavy cream until hot and pour it over the chocolate chips in a bowl. Let it sit, then stir until smooth.',uses:[{row:6},{row:8}],original:[6]},
+   {id:'stack',title:'Stack the layers',text:'Spread ganache over one cheesecake layer and set the second layer on top.',uses:[],tip:'Let the cheesecakes cool and set before stacking. The recipe does not say for how long; check the video.',original:[6]}
+  ],
+  notes:[9,10]
+ },
+ 'fb-20261130-seven-layer-devils-food-cake':{
+  source:'1iu51tczk4j',
+  description:'Seven layers of devil’s food cake soaked in ginger-vermouth syrup, stacked with chocolate frosting and glazed.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'stated'},
+   {id:'e-pans',name:'9-inch cake pans',basis:'stated'},
+   {id:'e-saucepans',name:'Saucepans',basis:'implied',tip:'For scalding the milk, the syrup and the glaze.'},
+   {id:'e-sieve',name:'Fine sieve',basis:'implied',tip:'For straining the frosting and sifting the dry ingredients.'},
+   {id:'e-bowls',name:'Large mixing bowls',basis:'implied'},
+   {id:'e-acetate',name:'Acetate strip',basis:'stated',tip:'Wraps around the stacked cake to keep the layers straight while it chills.'},
+   {id:'e-thermometer',name:'Thermometer',basis:'implied',tip:'The glaze is heated to a stated temperature.'},
+   {id:'e-grater',name:'Grater',basis:'implied',tip:'For the grated chocolate on top.'}
+  ],
+  steps:[
+   {id:'bloom',title:'Bloom the gelatin',text:'The day before, bloom the gelatin for the frosting.',uses:[{row:4}],tip:'Blooming means letting gelatin soak in a little cold liquid until it swells, so it melts smoothly later. The video shows how.',original:[1]},
+   {id:'scald',title:'Scald the milk',text:'Heat the whole milk until it steams and small bubbles form at the edge. Do not let it boil.',uses:[{row:2}],original:[1]},
+   {id:'melt',title:'Make the frosting',text:'Melt the three chocolates with the butter, the scalded milk, the heavy cream and the bloomed gelatin, stirring until smooth.',uses:[{row:0},{row:1},{row:2,words:'Scalded'},{row:3},{row:4,words:'Bloomed'}],tip:'Keep some chocolate, heavy cream and gelatin back. The glaze and topping use them too.',original:[1]},
+   {id:'chill-frosting',title:'Strain and chill overnight',text:'Strain the frosting through a fine sieve into a container. Cover and chill it overnight.',uses:[],original:[1]},
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven. The written recipe does not state the temperature; check the video.',uses:[],original:[3]},
+   {id:'sift',title:'Sift the dry ingredients',text:'Sift the flour, brown cocoa powder, black cocoa powder, baking soda, baking powder and sugar into a large bowl.',uses:[{row:5},{row:6},{row:7},{row:8},{row:9},{row:10}],tip:'Salt is on the ingredient list, but the written method does not say where it goes. Check the video.',original:[2]},
+   {id:'wet',title:'Fold in the wet ingredients',text:'Fold in the buttermilk, oil and eggs until just combined.',uses:[{row:11},{row:12},{row:13}],original:[2]},
+   {id:'coffee',title:'Finish with coffee',text:'Dissolve the instant coffee in boiling water and stir it into the batter.',uses:[{row:14}],original:[2]},
+   {id:'bake',title:'Bake the layers',text:'Pour the batter into the 9-inch pans and bake the layers about 20 minutes.',uses:[],timers:[{id:'t0',label:'About 20 minutes',min:1200,max:1200}],tip:'If you have fewer pans than layers, bake in batches.',original:[3]},
+   {id:'unmold',title:'Rest and unmold',text:'Let the layers rest in their pans, then turn them out.',uses:[],original:[3]},
+   {id:'syrup',title:'Make the soaking syrup',text:'Slice the fresh ginger. Heat it with sugar and the dry vermouth until the sugar dissolves, to make a syrup.',uses:[{row:15},{row:10},{row:16}],original:[4]},
+   {id:'soak',title:'Score and soak the layers',text:'Score the top of each layer lightly with a knife, then spoon or brush the syrup over it so it soaks in.',uses:[],original:[4]},
+   {id:'stack',title:'Stack the 7 layers',text:'Stack the 7 layers with frosting between them, with a strip of acetate wrapped around the outside to hold the stack straight.',uses:[],original:[5]},
+   {id:'chill',title:'Chill the cake',text:'Chill the stacked cake.',uses:[],original:[5]},
+   {id:'glaze',title:'Heat the glaze',text:'Heat heavy cream, water, gelatin, sugar and cocoa powder together to about 110°F.',uses:[{row:3},{row:4},{row:10}],tip:'Check with a thermometer. The written recipe says only "cocoa" here, not which of the two; check the video.',original:[6]},
+   {id:'pour',title:'Glaze the cake',text:'Pour the glaze over the chilled cake.',uses:[],original:[6]},
+   {id:'grate',title:'Top with grated chocolate',text:'Grate chocolate over the top to finish.',uses:[{row:0}],original:[6]}
+  ],
+  notes:[9]
+ },
+ 'fb-20261130-whipped-vanilla-ganache':{
+  source:'2bfnqky5sd1',
+  description:'A white chocolate ganache infused with vanilla, chilled, then whipped and piped.',
+  equipment:[
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For chopping the chocolate and splitting the vanilla pod.'},
+   {id:'e-saucepan',name:'Small saucepan',basis:'implied',tip:'For heating the cream.'},
+   {id:'e-bowl',name:'Heatproof bowl',basis:'implied',tip:'The hot cream is poured over the chocolate in it.'},
+   {id:'e-mixer',name:'Whisk or electric mixer',basis:'implied',tip:'For whipping the chilled ganache.'},
+   {id:'e-bag',name:'Piping bag',basis:'implied',tip:'The recipe pipes the finished ganache.'}
+  ],
+  steps:[
+   {id:'chop',title:'Chop the white chocolate',text:'Chop the white chocolate finely and put it in a heatproof bowl.',uses:[{row:1}],original:[2]},
+   {id:'scrape',title:'Scrape the vanilla pod',text:'Split the vanilla pod ({0}) lengthwise and scrape out the seeds with the back of the knife.',uses:[{row:2,share:1}],original:[1]},
+   {id:'infuse',title:'Infuse the cream',text:'Heat {0} of the heavy cream with the vanilla seeds and pod. Take it off the heat and let it infuse 10–15 minutes.',uses:[{row:0,words:'200 ml'},{row:2,words:'Seeds and pod'}],timers:[{id:'t0',label:'10–15 minutes',min:600,max:900}],tip:'200 ml is the one cream amount the recipe states, so it stays the same when you change servings. Infuse means letting the vanilla flavor soak into the warm cream.',original:[1]},
+   {id:'pour',title:'Pour over the chocolate',text:'Lift out the vanilla pod. Heat the cream again, then pour it over the chopped white chocolate.',uses:[{row:1,words:'All, chopped'}],original:[2]},
+   {id:'stir',title:'Rest, then stir smooth',text:'Let it rest without stirring, then stir until smooth.',uses:[],original:[2]},
+   {id:'add',title:'Add vanilla and cold cream',text:'Stir in the vanilla extract and the rest of the heavy cream, cold.',uses:[{row:3},{row:0,words:'The rest, cold'}],original:[3]},
+   {id:'chill',title:'Chill the ganache',text:'Cover and chill at least 4 hours.',uses:[],timers:[{id:'t0',label:'4 hours',min:14400,max:14400}],original:[4]},
+   {id:'whip',title:'Whip to soft peaks',text:'Whip the cold ganache to soft-medium peaks.',uses:[],tip:'Stop when the peaks hold their shape but the tips bend over. Whipped too far, it turns grainy.',original:[4]},
+   {id:'pipe',title:'Pipe the ganache',text:'Spoon the whipped ganache into a piping bag and pipe.',uses:[],original:[4]}
+  ],
+  notes:[7,8]
+ },
+ 'fb-20261130-disney-dole-whip':{
+  source:'18ama65ca8v',
+  description:'A copycat Disney Dole Whip of frozen pineapple, vanilla ice cream and pineapple juice, blended and piped into a glass.',
+  equipment:[
+   {id:'e-blender',name:'Blender',basis:'stated'},
+   {id:'e-bag',name:'Piping bag',basis:'implied',tip:'The recipe pipes the Dole Whip into the glass.'},
+   {id:'e-glass',name:'Serving glass',basis:'stated'}
+  ],
+  steps:[
+   {id:'blend',title:'Blend until smooth',text:'Put the frozen pineapple chunks, vanilla ice cream and pineapple juice in a blender. Blend until smooth and thick.',uses:[{row:0},{row:1},{row:2}],tip:'Add the juice a little at a time. Too much makes it runny instead of thick enough to pipe.',original:[1]},
+   {id:'pipe',title:'Pipe into a glass',text:'Spoon it into a piping bag and pipe it into a glass.',uses:[],original:[2]}
+  ],
+  notes:[5]
+ },
+ 'fb-20261130-smores-cookie-dough-bars':{
+  source:'1zeb7yzuy94',
+  description:'Chocolate chip and digestive cookie dough bars layered with milk chocolate and marshmallow fluff, baked in an 8x8-inch tin.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'stated'},
+   {id:'e-tin',name:'8x8-inch tin',basis:'stated'},
+   {id:'e-whisk',name:'Whisk or electric mixer',basis:'stated'},
+   {id:'e-bowl',name:'Large mixing bowl',basis:'implied'}
+  ],
+  steps:[
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven to 150°C fan (about 325°F).',uses:[],temp:{f:325,for:'oven'},tip:'Lining the tin with baking paper makes the bars easy to lift out.',original:[4]},
+   {id:'cream',title:'Whisk butter and sugars',text:'Whisk {0} softened butter, {1} light brown sugar and {2} granulated sugar together until light and fluffy.',uses:[{row:0,share:1},{row:1,share:1},{row:2,share:1}],original:[1]},
+   {id:'dough',title:'Finish the cookie dough',text:'Mix in the flour and egg to finish the cookie dough. They are not on the ingredient list; their amounts are in the video.',uses:[],original:[1]},
+   {id:'break',title:'Break the digestives',text:'Break the digestive biscuits into pieces.',uses:[{row:4}],original:[2]},
+   {id:'fold',title:'Fold in chips and biscuits',text:'Fold the chocolate chips and broken digestives into the dough.',uses:[{row:3},{row:4,words:'Broken'}],original:[2]},
+   {id:'layer',title:'Layer the bars',text:'Layer the cookie dough, the milk chocolate bars and the marshmallow fluff in the 8x8-inch tin.',uses:[{row:5},{row:6}],tip:'The video shows how much dough goes in each layer.',original:[3]},
+   {id:'bake',title:'Bake the bars',text:'Bake 35–45 minutes at 150°C fan (about 325°F).',uses:[],temp:{f:325,for:'oven'},timers:[{id:'t0',label:'35–45 minutes',min:2100,max:2700}],tip:'Let the bars cool in the tin before cutting so the layers set.',original:[4]}
+  ],
+  notes:[7,8]
+ },
+ 'fb-20261130-grinchmas-rice-krispies':{
+  source:'fgozcp2f34',
+  description:'Neon green Rice Krispies treats shaped into hearts and decorated with red heart sprinkles.',
+  equipment:[
+   {id:'e-microwave',name:'Microwave',basis:'stated'},
+   {id:'e-bowl',name:'Large microwave-safe bowl',basis:'implied',tip:'The marshmallows and butter melt in it.'},
+   {id:'e-spatula',name:'Spatula',basis:'implied',tip:'For stirring and folding.'}
+  ],
+  steps:[
+   {id:'melt',title:'Melt marshmallows and butter',text:'Put the mini marshmallows and butter in a large microwave-safe bowl. Microwave in 30-second bursts, stirring between each, until melted.',uses:[{row:0},{row:2}],timers:[{id:'t0',label:'30 seconds',min:30,max:30}],original:[1]},
+   {id:'color',title:'Stir in vanilla and green',text:'Stir in the vanilla and the neon green gel food coloring until the color is even.',uses:[{row:3},{row:4}],original:[2]},
+   {id:'fold',title:'Fold in the cereal',text:'Fold in the Rice Krispies cereal until it is all coated.',uses:[{row:1}],original:[3]},
+   {id:'shape',title:'Shape into hearts',text:'Shape the mixture into hearts.',uses:[],tip:'Greased hands or a greased heart cookie cutter keep the mixture from sticking.',original:[3]},
+   {id:'decorate',title:'Add the sprinkles',text:'Decorate the hearts with the red heart sprinkles.',uses:[{row:5}],tip:'Press the sprinkles on before the treats set, so they stick.',original:[4]}
+  ],
+  notes:[7]
+ },
+ 'fb-20261130-maple-honey-marshmallows':{
+  source:'2cy8l78p7ul',
+  description:'Homemade marshmallows whipped from gelatin and a maple syrup and honey syrup, set and cut.',
+  equipment:[
+   {id:'e-mixer',name:'Stand mixer',basis:'stated'},
+   {id:'e-saucepan',name:'Saucepan',basis:'implied',tip:'For cooking the maple syrup and honey.'},
+   {id:'e-thermometer',name:'Candy thermometer',basis:'implied',tip:'The syrup is cooked to a stated temperature.'},
+   {id:'e-tray',name:'Tray',basis:'stated'},
+   {id:'e-knife',name:'Knife',basis:'implied',tip:'For cutting the set marshmallow.'}
+  ],
+  steps:[
+   {id:'bloom',title:'Bloom the gelatin',text:'Sprinkle the gelatin over water in the stand mixer bowl and let it sit to bloom.',uses:[{row:0},{row:5}],tip:'Blooming means letting gelatin soak until it swells, so it melts smoothly when the hot syrup goes in.',original:[1]},
+   {id:'tray',title:'Dust the tray',text:'Dust a tray with tapioca starch now, so it is ready when the marshmallow is whipped.',uses:[{row:4}],original:[4]},
+   {id:'syrup',title:'Cook the syrup',text:'Cook the maple syrup and honey in a saucepan until it reaches 240°F on a candy thermometer.',uses:[{row:1},{row:2}],tip:'Hot sugar syrup burns badly. Keep children and pets away from the stove.',original:[2]},
+   {id:'whip',title:'Whip until thick',text:'With the mixer running, pour the hot syrup into the gelatin. Whip until thick, adding the vanilla.',uses:[{row:3}],tip:'Pour the syrup down the side of the bowl so it does not splash off the whisk.',original:[3]},
+   {id:'spread',title:'Spread on the tray',text:'Spread the marshmallow over the starch-dusted tray.',uses:[],original:[4]},
+   {id:'set',title:'Let it set',text:'Let it set 4 hours at room temperature.',uses:[],timers:[{id:'t0',label:'4 hours',min:14400,max:14400}],original:[4]},
+   {id:'cut',title:'Cut the marshmallows',text:'Cut the set marshmallow into pieces.',uses:[{row:4}],tip:'Dust the knife and the cut sides with more tapioca starch so they do not stick.',original:[4]}
+  ],
+  notes:[7]
+ },
+ 'fb-20261130-maple-olive-oil-caramel':{
+  source:'2b9caayvcrs',
+  description:'A no-cook caramel-style sauce of maple syrup, olive oil and salt, poured over vanilla ice cream.',
+  equipment:[
+   {id:'e-whisk',name:'Whisk',basis:'stated'},
+   {id:'e-bowl',name:'Small bowl',basis:'implied',tip:'For whisking the sauce.'}
+  ],
+  steps:[
+   {id:'whisk',title:'Whisk the caramel',text:'Whisk the maple syrup, extra-virgin olive oil and salt together in a small bowl until blended.',uses:[{row:0},{row:1},{row:2}],original:[1]},
+   {id:'pour',title:'Pour over ice cream',text:'Scoop the vanilla ice cream into bowls and pour the caramel over it.',uses:[{row:3}],original:[2]}
+  ],
+  notes:[5]
+ },
+ 'fb-20261130-collagen-macadamia-bars':{
+  source:'17jcb8mhx5l',
+  description:'No-bake bars of macadamias, dried blueberries, bone broth protein and coconut butter, pressed and chilled.',
+  equipment:[
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For chopping the nuts and cutting the bars.'},
+   {id:'e-bowl',name:'Mixing bowl',basis:'stated'},
+   {id:'e-dish',name:'Glass dish',basis:'stated'}
+  ],
+  steps:[
+   {id:'chop',title:'Chop the macadamias',text:'Chop the macadamia nuts.',uses:[{row:0}],original:[1]},
+   {id:'mix',title:'Mix everything',text:'Put the chopped macadamias, dried blueberries, vanilla bone broth protein powder, coconut butter, sea salt, honey, vanilla extract and water in a bowl. Mix well.',uses:[{row:0,words:'Chopped'},{row:1},{row:2},{row:3},{row:4},{row:5},{row:6},{row:7}],tip:'Coconut butter mixes in more easily when it is soft.',original:[2]},
+   {id:'press',title:'Press into the dish',text:'Press the mixture firmly into a glass dish in an even layer.',uses:[],original:[3]},
+   {id:'chill',title:'Chill until firm',text:'Chill 1–2 hours.',uses:[],timers:[{id:'t0',label:'1–2 hours',min:3600,max:7200}],original:[3]},
+   {id:'cut',title:'Cut into bars',text:'Cut into bars.',uses:[],original:[4]}
+  ],
+  notes:[7,8]
  }
 };
