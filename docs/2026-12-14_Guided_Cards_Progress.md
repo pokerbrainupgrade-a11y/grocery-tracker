@@ -12,13 +12,13 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 
 | Field | Value |
 |---|---|
-| Stage | 6 photos: stock done (76 heroes, 63 technique); generated heroes in progress |
+| Stage | 6 done (124 heroes: 76 stock, 48 generated; 63 technique) → Release B |
 | Last commit | see `git log -1` on `guided-cards` |
 | Tests | 150 of 150 (`npm test`) |
 | Recipes with authored guides | 124 of 124 |
-| Photos | 76 hero (stock) · 63 technique (stock) · 48 recipes awaiting generated images |
+| Photos | 124 hero (76 stock · 48 generated) · 63 technique (stock) · 0 missing · 21 MB |
 | Blockers | none |
-| Next action | Merge the generated batch (scratch `stage6/generated.json`, review on a contact sheet first); checks 21–22 in `tests/acceptance-browser.mjs`; cache bump; Release B |
+| Next action | Release B: full local run 1–22, fast-forward `main`, push, watch deploy, live checks 1–22 and live walkthrough, verification record |
 
 ## Stage log
 
@@ -153,7 +153,7 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 - All 124 (Release A: Siete enchiladas, carnitas, Quincy cookies; Stage 5: the other 121).
 
 ## Photos done
-_none yet_
+- All 124 recipes have a hero (76 stock, 48 generated with Gemini and labelled); 63 technique photos serve 139 steps and 34 terms. Review record: `tests/fixtures/photo-review.json`.
 
 ### Stage 6 — photos — 2026-12-14
 - Pilot proved the routes: web-fetch for photo pages, curl from the image CDNs, the Commons API with a generic
@@ -167,3 +167,10 @@ _none yet_
 - Totals after stock: 76 hero, 63 technique (139 steps and 34 glossary terms point at them), about 12 MB.
 - 48 recipes had no accurate stock photo; these go to generation (Gemini in Q's Chrome), labelled
   "AI-generated image (Gemini)".
+- Generation: 48 images in Q's Gemini (Chrome), one regenerate (tomato soup had a cream swirl), no hard stop.
+  Each was viewed on a contact sheet beside its recipe; prompts are recorded in the review record. Generated
+  images share the source `https://gemini.google.com/` (the chat URL is private), so the same-source test now
+  applies to stock photos; identical files are still caught by the byte check.
+- Checks 21 and 22 added and proved failing (a broken guide hash; a photo missing from the review record).
+  Local run with stock photos only: 22 of 22.
+- Cache bumped to `grocery-v12-guided-photos`.
