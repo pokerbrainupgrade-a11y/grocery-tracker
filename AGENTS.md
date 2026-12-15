@@ -12,3 +12,10 @@ repo `pokerbrainupgrade-a11y/personal-grocery-tracker`; never push them here.
 
 The dated `*_Verification_*.md` files at the root and in `docs/` are verify records; `VERIFICATION.md` is the
 checklist. Venture PERS.
+
+Guided cooking: one hand-written guide per recipe in `guides/*.js`, used only while its `source` hash matches the
+recipe. Never edit the source recipe files (`*-recipes.js`, Family photos) to fit a guide, never add amounts,
+times, temperatures or substitutions the recipe does not state (added help is a `tip`, shown as "Kitchen note"),
+and keep Family ingredients out of lists, pantry and the planner. Photos: free stock first, generated last and
+labelled; look at each one beside its recipe and record it in `tests/fixtures/photo-review.json`; never add
+photos to the service worker's install list. How to add a guide is in README "Guided cooking".

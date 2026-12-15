@@ -78,3 +78,42 @@ Meals adds an 84-recipe Saved Videos collection, extracted on November 30, 2026 
 Nothing is invented. An amount the video did not state is stored as `| taste | to taste` and shows as “amount not specified”; adding the recipe puts the ingredient on the list without a quantity. Each record carries `sourceCompleteness`: Full (12, amounts and method), Ingredients (49, no amounts) or Partial (23, some ingredients only). Check the video before shopping for anything not Full. Placeholder servings and minutes are named in each record's notes.
 
 `recipe-art.js` has no cells for these IDs, so Saved Videos cards use the neutral photo fallback; no art is added. Devices that already have data receive the new recipes on their next load, matched by ID or name, so edits are kept and nothing duplicates. Saved Videos shipped with service-worker cache `grocery-v8-saved-videos`; the Pantry Math sprint (2026-12-03) ships `grocery-v9-pantry-math`; the current name is in `sw.js`. See `2026-11-30_Saved_Videos_Recipes_Verification_v1.md`.
+
+## Guided cooking (2026-12-14)
+
+Every recipe, Family cards included, opens a cooking card from **Start cooking**: an overview, an optional
+"Choose how much" step (servings and recipe variations), ingredient and equipment checklists, then one step at
+a time with timers, temperatures, a "Kitchen note" where help was added, an "Original wording" toggle and tappable
+cooking terms. Progress, checks and timers are saved per recipe on the device, survive a reload and are part of
+the backup. Cooking never changes stock, lists or the planner; Family ingredients never enter them.
+
+**Guides.** `guides/*.js` hold one hand-written guide per recipe (124), joined in `guides/index.js`.
+`guide-model.js` uses a guide only when its `source` hash matches the recipe's ingredients and notes
+(`sourceHash`) and `validGuide` passes; otherwise the card falls back to the automatic parser, and an edited
+recipe says "Built from your edited version". The source recipe files are never edited to fit a guide.
+
+**Adding a guide for a new recipe.** Read the recipe, then add an entry to the right `guides/*.js` file:
+1. `source`: run `node --input-type=module -e "import('./guide-model.js').then(g=>import('./<file>-recipes.js').then(m=>console.log(g.sourceHash(Object.values(m).flat().find(r=>r.id==='<id>')))))"`.
+2. Write `steps` from the recipe's own lines: each step's `uses` places ingredient rows (`share` fractions that
+   sum to 1 across steps, or an `amount` plus a "rest" `words` use), `original` lists the source lines it
+   covers, and timers and temperatures must appear in the step text. Add nothing the recipe does not say:
+   added help goes in `tip` (shown as "Kitchen note").
+3. `npm test`: `tests/guide-data.test.mjs` checks the hash, that every ingredient is placed once, that every
+   number is in the source, that timers match their labels and that every source line is covered.
+
+**Photos.** `photo-credits.js` lists each photo: file, what it shows (the alt text), source page,
+photographer, site, license, date and `stock` or `generated`. Heroes are `recipe-photos/hero/<recipe-id>.jpg`
+(1200×900, ≤140 KB); technique photos are `recipe-photos/technique/<slug>.jpg` (900×675, ≤90 KB) and are
+mapped to steps (`STEP_PHOTOS`) and glossary terms (`TERM_PHOTOS`). Sources, in order: free Pexels, Unsplash
+(not Unsplash+) and Pixabay photos; Wikimedia Commons public domain, CC0 or CC BY; generated images (Gemini,
+then ChatGPT), labelled "AI-generated image" under the photo. Every photo is looked at beside its recipe before
+it is accepted and listed in `tests/fixtures/photo-review.json`; a missing photo beats a wrong one, and recipes
+without one keep the atlas art or the neutral fallback. Photos are not in the install list: each is saved the
+first time it is viewed, and Start cooking preloads the recipe's photos.
+
+**Service worker.** Network first, falling back to the cache when offline, so a deploy reaches the next load.
+The cache name is in `sw.js`.
+
+**Checks.** `npm test` for the data and model rules; `tests/acceptance-browser.mjs` runs the sprint's 22
+browser checks against a served build or the live site (`PAGES_URL`); see
+`docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md` §9 and the dated verification record in `docs/`.
