@@ -25,7 +25,7 @@ test('every entry is used in a recipe step or found by searching its name',()=>{
  const used=new Set();
  for(const r of ALL){const g=guideFor(r);for(const s of g.steps)for(const id of linked(resolveStep(r,s,1).plain))used.add(id);}
  for(const t of TERMS)assert.ok(used.has(t.id)||searchTerms(t.term).some(x=>x.id===t.id),t.id);
- assert.ok(used.size>=60,'terms used across the 124 recipes: '+used.size);
+ assert.ok(used.size>=60,'terms used across the 125 recipes: '+used.size);
  assert.equal(searchTerms('').length,TERMS.length);assert.ok(searchTerms('simm').some(t=>t.id==='simmer'));assert.deepEqual(searchTerms('Dutch').map(t=>t.id),['dutch-oven']);
 });
 

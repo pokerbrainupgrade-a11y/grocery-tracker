@@ -1630,5 +1630,28 @@ export const VIDEO_GUIDES={
    {id:'fill',title:'Fill the ice cube trays',text:'Pour the blended watermelon into ice cube trays and add plain Greek yogurt.',uses:[{row:0},{row:1}],tip:'The recipe does not say whether to swirl the yogurt in or layer it. Check the video.',original:[2]},
    {id:'freeze',title:'Freeze the treats',text:'Freeze until solid.',uses:[],original:[3]}
   ]
+ },
+ 'fb-20261215-japanese-lemon-bread':{
+  source:'iet8qpywb0',
+  description:'Chef Kaito\'s soft lemon loaf of whole boiled lemons, eggs, almond flour and honey, baked in a lined loaf pan.',
+  equipment:[
+   {id:'e-pot',name:'Pot',basis:'implied',tip:'For boiling the lemons.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For opening the lemons to take out the seeds.'},
+   {id:'e-blender',name:'Blender',basis:'stated'},
+   {id:'e-bowl',name:'Mixing bowl',basis:'stated'},
+   {id:'e-pan',name:'Loaf pan, lined',basis:'stated',tip:'The video does not give a pan size. Parchment paper works as the liner.'},
+   {id:'e-oven',name:'Oven',basis:'stated'}
+  ],
+  steps:[
+   {id:'boil',title:'Boil the lemons',text:'Put the whole lemons ({0}), skin and all, in a pot of water and boil for 1 hour.',uses:[{row:0,share:1}],timers:[{id:'t0',label:'1 hour',min:3600,max:3600}],tip:'Keep the lemons covered with water. Add more hot water if it boils down.',original:[1,11]},
+   {id:'seed',title:'Remove the seeds',text:'Cut the boiled lemons open, take out the seeds and put the lemons in a blender.',uses:[{row:0,words:'All, boiled'}],tip:'Let them cool until you can handle them safely.',original:[2]},
+   {id:'blend',title:'Blend to a paste',text:'Blend until the lemons form a thick yellow paste.',uses:[],tip:'If the lemons are still hot, leave the lid vented so steam can escape.',original:[3]},
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven to 350°F.',uses:[],temp:{f:350,for:'oven'},original:[7]},
+   {id:'mix',title:'Mix in eggs and flour',text:'Pour the paste into a bowl. Add {0} eggs and {1} almond flour, and gently mix together.',uses:[{row:1,share:1},{row:2,share:1}],tip:'Make sure the paste is no longer hot before the eggs go in, so they do not start to cook.',original:[4]},
+   {id:'finish',title:'Add the rest',text:'Add {0} vanilla extract, {1} honey and {2} baking powder. Mix until combined.',uses:[{row:4,share:1},{row:3,share:1},{row:5,share:1}],original:[5]},
+   {id:'pan',title:'Fill the loaf pan',text:'Pour the batter into a lined loaf pan.',uses:[],original:[6]},
+   {id:'bake',title:'Bake the loaf',text:'Bake at 350°F for 55 minutes.',uses:[],temp:{f:350,for:'oven'},timers:[{id:'t0',label:'55 minutes',min:3300,max:3300}],tip:'The video gives no doneness cue. A toothpick in the center should come out without wet batter.',original:[7]}
+  ],
+  notes:[10,11,12,13]
  }
 };

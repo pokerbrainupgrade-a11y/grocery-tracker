@@ -12,8 +12,8 @@ const REGULAR=[...STARTER_RECIPES,...HEALTHY_RECIPES,...AIP_RECIPES,...FACEBOOK_
 const byId=id=>ALL.find(r=>r.id===id);
 
 // Failure caught: a recipe the card cannot open, or a guide whose steps lack what the card reads.
-test('all 124 recipes return a guide of the same shape from the built-in parser',()=>{
- assert.equal(ALL.length,124);
+test('all 125 recipes return a guide of the same shape from the built-in parser',()=>{
+ assert.equal(ALL.length,125);
  for(const r of ALL){
   const g=parseGuide(r);
   assert.equal(g.source,sourceHash(r),r.id);assert.ok(g.steps.length>0,r.id+' has steps');assert.ok(Array.isArray(g.equipment)&&Array.isArray(g.before)&&Array.isArray(g.notes),r.id);

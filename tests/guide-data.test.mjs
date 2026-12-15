@@ -71,8 +71,8 @@ test('every guide file is cached for offline use',async()=>{
 });
 
 // Failure caught: a recipe falling back to its parser-built guide, by a missing guide or a source edit (check 21).
-test('all 124 recipes open with a hand-written guide',()=>{
- assert.equal(ALL.length,124);
+test('all 125 recipes open with a hand-written guide',()=>{
+ assert.equal(ALL.length,125);
  const missing=ALL.filter(r=>guideFor(r).kind!=='authored').map(r=>r.id);
  assert.deepEqual(missing,[]);
 });

@@ -327,10 +327,10 @@ const siteData=async page=>{const d=await page.evaluate(async()=>{
  return {recipes,entries,steps:p.STEP_PHOTOS,terms:p.TERM_PHOTOS};
 });for(const r of d.recipes)if(r.family)FAMILY.add(r.name);return d;};
 
-await check(21,'All 124 recipes open with an authored guide and the four data checks pass',async()=>{
+await check(21,'All 125 recipes open with an authored guide and the four data checks pass',async()=>{
  const {dataProblems}=await import('./guide-checks.mjs'),{GUIDES}=await import('../guides/index.js');
  const {context,page}=await fresh({width:1280}),{recipes}=await siteData(page);
- assert.equal(recipes.length,124,'recipe count');
+ assert.equal(recipes.length,125,'recipe count');
  const notAuthored=recipes.filter(r=>r.kind!=='authored').map(r=>r.id);assert.deepEqual(notAuthored,[],'served guides that are not authored');
  const mods=await Promise.all(['starter','healthy','aip','facebook','family'].map(n=>import('../'+n+'-recipes.js'))),local=mods.flatMap(m=>Object.values(m).filter(Array.isArray).flat().filter(r=>r&&r.id));
  const problems=local.flatMap(r=>dataProblems(r,GUIDES[r.id]).map(p=>r.id+': '+p));assert.deepEqual(problems,[],'data checks');
@@ -365,7 +365,7 @@ await check(22,'Every large photo has passed the accuracy check, loads, and has 
  assert.deepEqual(mismatched,[],'hero photos on screen');
  await context.close();
  const hero=entries.filter(e=>e.kind==='hero'),gen=hero.filter(e=>e.how==='generated').length;
- return entries.length+' photos load at full size with credits ('+hero.length+' heroes, '+(entries.length-hero.length)+' technique); every one is in the accuracy review; '+shown+' heroes opened on their own recipe with their own credit; '+Object.keys(steps).length+' steps and '+Object.keys(terms).length+' terms point at real photos; '+gen+' generated, '+(124-hero.length)+' recipes without a photo';
+ return entries.length+' photos load at full size with credits ('+hero.length+' heroes, '+(entries.length-hero.length)+' technique); every one is in the accuracy review; '+shown+' heroes opened on their own recipe with their own credit; '+Object.keys(steps).length+' steps and '+Object.keys(terms).length+' terms point at real photos; '+gen+' generated, '+(125-hero.length)+' recipes without a photo';
 });
 }finally{
  const passed=results.filter(r=>r.pass).length;
