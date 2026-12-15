@@ -24,7 +24,9 @@ export function mountCook({doc=document,getState,save,findRecipe,media,copyText,
 
  // ---------- Derived values ----------
  const facts=()=>{const f=overviewFacts(recipe,guide),t=chosenTime(guide,session?.choices);return t?{...f,timeText:t}:f;};
- const sourceBox=(label,nums,cls='cook-source-box')=>{const box=el('div',undefined,cls),lines=sourceLines(recipe);box.append(el('p',label,'cook-label'));for(const n of nums)box.append(el('p',lines[n-1].trim()));return box;};
+ // Import placeholders ("Servings not stated; set to 4 as a placeholder.") are already said in the overview facts.
+ const PLACEHOLDER=/^(Servings|Time) not stated\b/i;
+ const sourceBox=(label,nums,cls='cook-source-box')=>{const lines=sourceLines(recipe),shown=nums.map(n=>lines[n-1].trim()).filter(l=>l&&!PLACEHOLDER.test(l));if(!shown.length)return '';const box=el('div',undefined,cls);box.append(el('p',label,'cook-label'));for(const l of shown)box.append(el('p',l));return box;};
  const scalable=()=>checklist(recipe,guide,1).some(r=>r.amount!==null);
  const usesBatch=()=>isFamily(recipe)||!facts().servingsStated;
  const multiplier=()=>usesBatch()?(session.batch??1):(session.servings??facts().baseServings)/facts().baseServings;

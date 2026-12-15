@@ -159,7 +159,7 @@ h3.cook-heading{font-size:clamp(22px,5.4vw,28px);margin:4px 0 12px}
 .cook-facts{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:0 0 16px;font-size:16px}.cook-facts li{display:inline-flex;align-items:center;gap:6px}.cook-facts .icon{width:20px;height:20px;color:var(--accent)}
 .cook-note,.cook-warning{margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px;line-height:1.55}
 .cook-warning{background:var(--dairy-soft);border:1px solid var(--dairy)}.cook-warning p{margin:0 0 10px}.cook-warning button{min-height:48px}
-.cook-note a{color:var(--accent);font-weight:700}
+.cook-note a{display:inline-flex;align-items:center;min-height:48px;color:var(--accent);font-weight:700}
 .cook-label{margin:0 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--accent)}
 .cook-kitchen-note{margin:16px 0;padding:12px 16px;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;background:var(--soft);font-size:16px;line-height:1.55}.cook-kitchen-note p:not(.cook-label){margin:0 0 6px}
 .cook-source-box{margin:16px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font-size:16px;line-height:1.55}.cook-source-box p:not(.cook-label){margin:0 0 6px;white-space:pre-wrap}
