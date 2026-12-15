@@ -637,5 +637,273 @@ export const VIDEO_GUIDES={
    {id:'eat',title:'Eat at night',text:'Eat it at night.',uses:[],original:[3]}
   ],
   notes:[5,7,8]
+ },
+ 'fb-20261130-cheesy-chicken-patties':{
+  source:'1q3qnw28fi7',
+  description:'Small chicken patties of cubed chicken, egg, mayonnaise and mozzarella, fried in olive oil over low heat.',
+  equipment:[
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For cubing the chicken and slicing the green onions.'},
+   {id:'e-bowl',name:'Mixing bowl',basis:'implied',tip:'For mixing the patty mixture.'},
+   {id:'e-skillet',name:'Large skillet',basis:'implied',tip:'The patties fry in olive oil.'},
+   {id:'e-spatula',name:'Spatula and a spoon',basis:'implied',tip:'The spoon drops the mixture into the pan; the spatula flips the patties.'}
+  ],
+  steps:[
+   {id:'cube',title:'Cube the chicken',text:'Cut the chicken breast into small cubes.',uses:[{row:0}],tip:'Keep the cubes small and about the same size so they cook through at the same time.',original:[1]},
+   {id:'mix',title:'Mix the chicken',text:'In a bowl, mix the cubed chicken with the eggs, salt, hot paprika, black pepper and mayonnaise.',uses:[{row:0,words:'All, cubed'},{row:1},{row:7},{row:5},{row:8},{row:2}],original:[2]},
+   {id:'cheese',title:'Stir in cheese and onions',text:'Slice the green onions. Stir the grated mozzarella, green onions and garlic powder into the chicken mixture.',uses:[{row:3},{row:4},{row:6}],original:[3]},
+   {id:'fry',title:'Fry the patties',text:'Heat olive oil in the skillet over low heat. Drop in spoonfuls of the mixture and fry, flipping each patty once, until the chicken is cooked through.',uses:[{row:9}],tip:'Low heat lets the chicken cook through before the outside burns. Cut one patty open to check: the chicken should be white all the way through.',original:[4]}
+  ],
+  notes:[7]
+ },
+ 'fb-20261130-stuffed-fried-catfish':{
+  source:'qjy1wnkb3e',
+  description:'Catfish fillets sandwiched around a crab, spinach and cheese stuffing, deep-fried, with twice-baked stuffed potatoes and corn.',
+  equipment:[
+   {id:'e-bowls',name:'Mixing bowls',basis:'implied',tip:'One for the stuffing, one for the potato filling.'},
+   {id:'e-toothpicks',name:'Toothpicks',basis:'stated'},
+   {id:'e-dishes',name:'Two shallow dishes',basis:'implied',tip:'One for the egg-and-buttermilk wash, one for the fish fry.'},
+   {id:'e-pot',name:'Deep, heavy pot',basis:'implied',tip:'The fish is deep-fried, so it needs a pot deep enough to hold plenty of oil.'},
+   {id:'e-slotted',name:'Slotted spoon or spider',basis:'implied',tip:'For lowering the fish into the oil and lifting it out.'},
+   {id:'e-oven',name:'Oven',basis:'stated'},
+   {id:'e-sheet',name:'Baking sheet',basis:'implied',tip:'To hold the potatoes in the oven.'}
+  ],
+  steps:[
+   {id:'stuffing',title:'Mix the stuffing',text:'In a bowl, mix the spinach, cream cheese, crab meat, sun-dried tomatoes, Parmesan and mozzarella until even.',uses:[{row:1},{row:2},{row:3},{row:4},{row:5},{row:6}],tip:'The potato side bakes twice and takes the longest. Read to the end first; you can start baking the potatoes before you make the stuffing.',original:[1]},
+   {id:'stuff',title:'Stuff the fillets',text:'Spread stuffing over one catfish fillet. Lay a second fillet on top and pin the two together with toothpicks. Repeat with the rest of the fillets.',uses:[{row:0}],original:[2]},
+   {id:'wash',title:'Make the egg wash',text:'In a shallow dish, whisk the eggs and buttermilk together. The recipe seasons this wash but does not say with what.',uses:[{row:7},{row:8}],original:[3]},
+   {id:'coat',title:'Coat the fish',text:'Dip each stuffed fillet into the egg wash and let the extra drip off. Then press it into the seasoned fish fry until it is coated all over.',uses:[{row:0,words:'All, stuffed'},{row:9}],original:[3]},
+   {id:'fry',title:'Deep-fry the fish',text:'Heat the frying oil in the deep pot. Lower the fish in gently and deep-fry until golden. Lift it out with the slotted spoon.',uses:[{row:10}],tip:'Fry one or two at a time so the oil stays hot. Pull out the toothpicks before serving.',original:[4]},
+   {id:'bake',title:'Bake the potatoes',text:'Set the russet potatoes on the baking sheet and bake them until soft all the way through.',uses:[{row:11}],tip:'The recipe gives no oven temperature or time; check the video. A knife slides in easily when they are done.',original:[5]},
+   {id:'scoop',title:'Scoop out the potatoes',text:'Cut each baked potato open and scoop the inside into a bowl. Keep the skins whole; they get filled again.',uses:[{row:11,words:'All, baked'}],original:[5]},
+   {id:'filling',title:'Mix the potato filling',text:'Mix the scooped potato with the butter, sour cream, bacon and the three-cheese blend.',uses:[{row:12},{row:13},{row:14},{row:15}],tip:'The bacon goes in cooked. If yours is raw, cook it crisp and crumble it first.',original:[5]},
+   {id:'refill',title:'Refill and bake again',text:'Spoon the filling back into the potato skins and bake them again.',uses:[],tip:'The recipe gives no time for this bake. They are ready when the filling is hot and the cheese has melted.',original:[5]},
+   {id:'serve',title:'Serve with corn',text:'Serve the catfish with the stuffed potatoes and the sweet corn on the cob.',uses:[{row:16}],tip:'The recipe does not say how to cook the corn.',original:[5]}
+  ],
+  notes:[7,9,10]
+ },
+ 'fb-20261130-spaghetti-mini-meatballs':{
+  source:'1yjxgucei2g',
+  description:'Thick spaghetti in a slow-simmered soffritto tomato sauce, layered with tiny boiled beef meatballs and pecorino.',
+  equipment:[
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For chopping the onion, carrot, celery and parsley.'},
+   {id:'e-pot',name:'Large pot with a lid',basis:'implied',tip:'The sauce simmers covered for about an hour.'},
+   {id:'e-bowl',name:'Mixing bowl',basis:'implied',tip:'For mixing the meatballs.'},
+   {id:'e-water',name:'Second large pot',basis:'implied',tip:'For boiling the meatballs and the spaghetti.'},
+   {id:'e-small',name:'Small pot',basis:'stated'},
+   {id:'e-slotted',name:'Slotted spoon',basis:'implied',tip:'For lifting the meatballs out of the water.'},
+   {id:'e-colander',name:'Colander',basis:'implied',tip:'For draining the spaghetti.'}
+  ],
+  steps:[
+   {id:'chop',title:'Chop the soffritto',text:'Finely chop the onion, carrot and celery. Together they make the soffritto, the flavor base of the sauce.',uses:[{row:4},{row:5},{row:6}],original:[1]},
+   {id:'saute',title:'Sauté the soffritto',text:'Heat a little olive oil in the large pot. Add the chopped vegetables and sauté about 10 minutes, stirring now and then.',uses:[{row:9},{row:4,words:'All, chopped'},{row:5,words:'All, chopped'},{row:6,words:'All, chopped'}],timers:[{id:'t0',label:'About 10 minutes',min:600,max:600}],tip:'The vegetables should turn soft, not dark brown.',original:[1]},
+   {id:'sauce',title:'Simmer the sauce',text:'Add the tomato sauce, salt and pepper. Cover and simmer on low for about 1 hour.',uses:[{row:7},{row:10},{row:11}],timers:[{id:'t0',label:'About 1 hour',min:3600,max:3600}],tip:'Make the meatballs while the sauce simmers.',original:[2]},
+   {id:'mix',title:'Mix the meatballs',text:'Chop the parsley. In a bowl, mix the ground beef with salt, pepper, pecorino, the parsley and the egg.',uses:[{row:0},{row:10},{row:11},{row:1},{row:2},{row:3}],original:[3]},
+   {id:'roll',title:'Roll tiny meatballs',text:'Rub a little olive oil on your palms and roll the mixture into tiny meatballs.',uses:[{row:9},{row:0,words:'All, mixed'}],tip:'Oiled hands stop the meat from sticking. Keep the meatballs the same small size so they cook evenly.',original:[3]},
+   {id:'boil',title:'Boil the meatballs',text:'Bring a pot of salted water to a boil. Drop in the meatballs and boil about 1 minute.',uses:[{row:10}],timers:[{id:'t0',label:'About 1 minute',min:60,max:60}],original:[4]},
+   {id:'hold',title:'Hold them in sauce',text:'Lift the meatballs out with the slotted spoon and put them in a small pot with some of the sauce.',uses:[],original:[4]},
+   {id:'pasta',title:'Boil the spaghetti',text:'Boil the thick spaghetti in salted water until cooked. Scoop out some of the pasta water before you drain it.',uses:[{row:8},{row:10}],tip:'The saved pasta water helps the sauce cling to the spaghetti in the next step.',original:[5]},
+   {id:'toss',title:'Toss with the sauce',text:'Toss the drained spaghetti with the sauce and a little of the saved pasta water.',uses:[],original:[5]},
+   {id:'layer',title:'Layer and serve',text:'Make a layer of pasta, then cheese, then meatballs. Repeat the layers, and finish with more meatballs and cheese on top.',uses:[{row:1}],original:[6]}
+  ],
+  notes:[8,10]
+ },
+ 'fb-20261130-italian-meatballs':{
+  source:'233syjf2w19',
+  description:'Pork and veal meatballs with soaked bread and parsley, baked or shallow-fried, then finished in a slow-simmered tomato sauce.',
+  equipment:[
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For the soffritto vegetables, garlic and parsley.'},
+   {id:'e-pot',name:'Large pot or deep pan with a lid',basis:'implied',tip:'The sauce simmers covered, and the meatballs finish in it.'},
+   {id:'e-bowls',name:'Two bowls',basis:'implied',tip:'One for soaking the bread, one for mixing the meat.'},
+   {id:'e-oven',name:'Oven',basis:'stated'},
+   {id:'e-sheet',name:'Baking sheet',basis:'implied',tip:'For baking the meatballs.'},
+   {id:'e-pan',name:'Frying pan',basis:'implied',tip:'Only if you shallow-fry the meatballs instead of baking them.'}
+  ],
+  variations:[{id:'cook',label:'Cook the meatballs',options:[
+   {id:'bake',label:'Bake · 20 minutes at 180°C (356°F)'},
+   {id:'fry',label:'Shallow-fry',overrides:{skip:['preheat'],steps:{bake:{title:'Shallow-fry the meatballs',text:'Heat a shallow layer of oil in the frying pan. Fry the meatballs, turning them so they brown on all sides. The recipe gives no time for frying.',temp:undefined,timers:undefined,tip:'Fry in batches so the pan is not crowded.'}}}}
+  ]}],
+  conflicts:[{text:'Step 3 mixes the soffritto vegetables into the meatballs, but step 1 adds the tomatoes to the soffritto. This guide sets some of the cooked vegetables aside before the tomatoes go in.'}],
+  steps:[
+   {id:'chop',title:'Chop the soffritto',text:'Finely chop the onion, carrot and celery for the soffritto.',uses:[{row:8},{row:9},{row:10}],original:[1]},
+   {id:'soffritto',title:'Cook the soffritto',text:'Cook the chopped vegetables gently in the large pot, stirring, without letting them burn.',uses:[{row:8,words:'All, chopped'},{row:9,words:'All, chopped'},{row:10,words:'All, chopped'}],tip:'Keep the heat low. Burnt soffritto makes the whole sauce bitter.',original:[1]},
+   {id:'save',title:'Save some for the meatballs',text:'Spoon some of the cooked vegetables into a bowl and set them aside. They go into the meatballs later.',uses:[],original:[1,3]},
+   {id:'sauce',title:'Simmer the sauce',text:'Add the passata and olive oil to the pot. Cover and simmer on medium-low for 1 hour, stirring every 15 minutes.',uses:[{row:11},{row:12}],timers:[{id:'t0',label:'1 hour',min:3600,max:3600}],tip:'Make the meatballs while the sauce simmers.',original:[1]},
+   {id:'soak',title:'Soak the bread',text:'Soak the bread slices in warm water, then squeeze out the water.',uses:[{row:2}],original:[2]},
+   {id:'mix',title:'Mix the meatballs',text:'Crush the garlic and chop the parsley. In a large bowl, mix the ground pork and veal with the squeezed bread, the saved soffritto vegetables, cheese, breadcrumbs, salt, eggs, the garlic and plenty of parsley.',uses:[{row:0},{row:1},{row:2,words:'All, soaked'},{row:3},{row:4},{row:14},{row:5},{row:6},{row:7}],original:[3]},
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven to 180°C (356°F).',uses:[],temp:{f:356,for:'oven'},original:[5]},
+   {id:'roll',title:'Roll the meatballs',text:'Wet your hands and roll the mixture into about 40 meatballs.',uses:[{row:0,words:'All, mixed'}],tip:'Wet hands keep the soft mixture from sticking to you.',original:[4]},
+   {id:'bake',title:'Bake the meatballs',text:'Spread the meatballs on the baking sheet and bake 20 minutes.',uses:[],temp:{f:356,for:'oven'},timers:[{id:'t0',label:'20 minutes',min:1200,max:1200}],original:[5]},
+   {id:'finish',title:'Finish in the sauce',text:'Add the meatballs and basil to the sauce. Cook 30–40 minutes. Swirl the pan to move them instead of stirring.',uses:[{row:13}],timers:[{id:'t0',label:'30–40 minutes',min:1800,max:2400}],tip:'A spoon can break soft meatballs apart; swirling keeps them whole.',original:[6]}
+  ],
+  notes:[8,10,11]
+ },
+ 'fb-20261130-ramen-steak-skillet':{
+  source:'tb1u8o3ooi',
+  description:'Ramen noodles browned in a skillet, then cooked down with water, leftover steak, parsley and hot sauce and topped with cheese.',
+  equipment:[
+   {id:'e-skillet',name:'Large skillet',basis:'implied',tip:'The noodles brown and cook in one pan.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For cutting up the steak and chopping the parsley.'}
+  ],
+  variations:[{id:'protein',label:'Ramen and meat',options:[
+   {id:'steak',label:'Leftover steak'},
+   {id:'chicken',label:'Chicken ramen with chicken breast',overrides:{hideRows:[1],steps:{
+    break:{text:'Use chicken-flavored ramen. Take out the seasoning packets and set them aside. Break up the noodles.'},
+    add:{title:'Add chicken and seasoning',text:'Add water, the cut-up chicken breast, parsley, the seasoning packets and hot sauce.',uses:[{row:2},{row:0,words:'Seasoning packets'},{row:3}],original:[2,4]}
+   }}},
+   {id:'shrimp',label:'Shrimp instead of steak',overrides:{hideRows:[1],steps:{
+    add:{title:'Add shrimp and seasoning',text:'Add water, the shrimp, parsley, the seasoning packets and hot sauce.',uses:[{row:2},{row:0,words:'Seasoning packets'},{row:3}],original:[2,4]}
+   }}}
+  ]}],
+  steps:[
+   {id:'break',title:'Break up the ramen',text:'Take out the seasoning packets and set them aside. Break up the noodles.',uses:[{row:0}],original:[1]},
+   {id:'brown',title:'Brown the noodles',text:'Heat a little cooking grease in the skillet on high heat. Add the broken noodles and brown them, stirring.',uses:[{row:5},{row:0,words:'All, broken up'}],tip:'Keep the noodles moving so they toast evenly and do not burn.',original:[1]},
+   {id:'add',title:'Add steak and seasoning',text:'Add water, the leftover steak, parsley, the seasoning packets and hot sauce.',uses:[{row:1},{row:2},{row:0,words:'Seasoning packets'},{row:3}],tip:'The recipe does not say how much water. Check the video.',original:[2]},
+   {id:'cook',title:'Cook off the water',text:'Cook, stirring now and then, until no water is left.',uses:[],original:[3]},
+   {id:'top',title:'Top with cheese',text:'Sprinkle the shredded cheese over the top and serve.',uses:[{row:4}],original:[3]}
+  ],
+  notes:[6]
+ },
+ 'fb-20261130-salmon-penne-mascarpone':{
+  source:'2fgr1kqsgtp',
+  description:'Penne in a lemon, caper and mascarpone sauce, topped with salmon cooked gently with garlic, chili and parsley.',
+  equipment:[
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For the garlic, parsley and chili.'},
+   {id:'e-zester',name:'Zester or fine grater',basis:'implied',tip:'The sauce uses lemon zest.'},
+   {id:'e-pan',name:'Large pan',basis:'implied',tip:'The salmon, sauce and pasta all come together in it.'},
+   {id:'e-pot',name:'Large pot',basis:'implied',tip:'For boiling the penne.'},
+   {id:'e-colander',name:'Colander',basis:'implied',tip:'For draining the penne.'}
+  ],
+  steps:[
+   {id:'prep',title:'Prep the flavorings',text:'Crush the garlic. Chop the parsley and the chili. Zest the lemon before you cut it, and keep the zest for the sauce.',uses:[{row:7},{row:5},{row:6},{row:3}],original:[1,3]},
+   {id:'water',title:'Start the pasta water',text:'Bring a large pot of salted water to a boil for the penne.',uses:[{row:9}],original:[2]},
+   {id:'salmon',title:'Cook the salmon',text:'Warm olive oil with the crushed garlic in the large pan. Add the salmon with the chili, capers, some of the parsley and the lemon. Cook gently 5–7 minutes.',uses:[{row:8},{row:7,words:'All, crushed'},{row:0},{row:6,words:'All, chopped'},{row:4},{row:5,words:'Some, chopped'},{row:3,words:'Some'}],timers:[{id:'t0',label:'5–7 minutes',min:300,max:420}],tip:'Keep the heat gentle so the salmon stays moist. It is done when it flakes apart easily.',original:[1]},
+   {id:'penne',title:'Boil the penne',text:'Boil the penne for 11 minutes. Scoop out some of the starchy pasta water, then drain.',uses:[{row:1}],timers:[{id:'t0',label:'11 minutes',min:660,max:660}],original:[2]},
+   {id:'sauce',title:'Finish the sauce',text:'Add the lemon zest and lemon juice to the pan, then some of the starchy pasta water and the mascarpone. Stir into a creamy sauce.',uses:[{row:3,words:'Zest and juice'},{row:2}],original:[3]},
+   {id:'toss',title:'Toss the pasta',text:'Add the drained penne to the pan and toss until it is coated in the sauce.',uses:[],original:[4]},
+   {id:'plate',title:'Plate with salmon on top',text:'Plate the pasta, set the salmon on top and finish with the rest of the parsley.',uses:[{row:5,words:'The rest'}],original:[4]}
+  ],
+  notes:[6,8]
+ },
+ 'fb-20261130-fettuccine-alfredo-roman':{
+  source:'1155bvx9i9u',
+  description:'Fresh egg fettuccine tossed in a sauce of butter, aged Parmigiano and pasta water, the Roman way with no cream.',
+  equipment:[
+   {id:'e-surface',name:'Clean work surface',basis:'implied',tip:'The dough is mixed and kneaded by hand.'},
+   {id:'e-machine',name:'Pasta machine',basis:'stated'},
+   {id:'e-pot',name:'Large pot',basis:'implied',tip:'For boiling the fettuccine; the sauce bowl sits on top of it.'},
+   {id:'e-bowl',name:'Heatproof bowl that fits over the pot',basis:'stated',tip:'The sauce is made in a hot bowl over the pot.'},
+   {id:'e-tongs',name:'Tongs',basis:'implied',tip:'For lifting the pasta into the bowl and tossing it.'}
+  ],
+  steps:[
+   {id:'dough',title:'Mix the pasta dough',text:'Mix the 00 flour and eggs by hand into a fresh pasta dough.',uses:[{row:0},{row:1}],tip:'Knead until the dough is smooth and no longer sticky.',original:[1]},
+   {id:'rest',title:'Rest the dough',text:'Cover the dough and let it rest.',uses:[],tip:'The recipe does not say how long. Check the video.',original:[1]},
+   {id:'roll',title:'Roll the dough thin',text:'Roll the dough thin through the pasta machine.',uses:[],original:[2]},
+   {id:'cut',title:'Cut the fettuccine',text:'Cut the thin sheets into fettuccine.',uses:[],original:[2]},
+   {id:'cook',title:'Cook the fettuccine',text:'Bring the large pot of water to a boil. Cook the fettuccine under 3 minutes.',uses:[],timers:[{id:'t0',label:'Under 3 minutes',min:180,max:180}],tip:'Fresh pasta cooks fast. Stay by the pot.',original:[3]},
+   {id:'sauce',title:'Make the cream sauce',text:'Set the heatproof bowl over the pot so it gets hot. Stir the butter, Parmigiano and some starchy pasta water in the bowl into a creamy sauce.',uses:[{row:2},{row:3}],tip:'The heat from the pot keeps the butter and cheese melting into a smooth sauce.',original:[4]},
+   {id:'toss',title:'Toss the pasta',text:'Lift the fettuccine into the bowl and toss until every strand is coated. No cream, no parsley.',uses:[],original:[4]}
+  ],
+  before:[9],
+  notes:[6,8]
+ },
+ 'fb-20261130-roasted-tomato-pepper-soup':{
+  source:'1qvv0v4d5wj',
+  description:'Tomatoes, red peppers, onion and garlic roasted with spices, blended into a creamy soup, served with grilled cheese.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'stated'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For cutting up the vegetables.'},
+   {id:'e-tray',name:'Large baking tray',basis:'implied',tip:'To roast the vegetables in one layer.'},
+   {id:'e-pot',name:'Large pot',basis:'implied',tip:'For simmering the soup.'},
+   {id:'e-blender',name:'Blender or stick blender',basis:'stated'},
+   {id:'e-skillet',name:'Skillet',basis:'implied',tip:'For the grilled cheese.'}
+  ],
+  steps:[
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven to 200°C (392°F).',uses:[],temp:{f:392,for:'oven'},original:[1]},
+   {id:'prep',title:'Cut up the vegetables',text:'Cut the tomatoes ({0}) and red bell peppers ({1}) into large pieces, pulling out the pepper seeds. Cut the onion into chunks and peel the garlic.',uses:[{row:0,share:1},{row:1,share:1},{row:2},{row:3}],original:[1]},
+   {id:'season',title:'Oil and spice the tray',text:'Spread the vegetables on the baking tray. Drizzle with olive oil and sprinkle with the oregano, paprika and chilli flakes if you are using them. Toss to coat.',uses:[{row:0,words:'All, cut up'},{row:1,words:'All, cut up'},{row:2,words:'All, cut up'},{row:3,words:'All, peeled'},{row:4},{row:10},{row:11},{row:12}],original:[1]},
+   {id:'roast',title:'Roast the vegetables',text:'Roast 45–60 minutes.',uses:[],temp:{f:392,for:'oven'},timers:[{id:'t0',label:'45–60 minutes',min:2700,max:3600}],tip:'They are ready when soft and browned at the edges.',original:[1]},
+   {id:'simmer',title:'Simmer the soup',text:'Tip the roasted vegetables into the large pot. Add the tomato purée and vegetable stock and bring to a simmer.',uses:[{row:5},{row:7}],tip:'The recipe gives no simmer time.',original:[2]},
+   {id:'blend',title:'Blend with basil',text:'Add the basil and blend the soup until smooth.',uses:[{row:9}],tip:'Hot soup can burst out of a blender. Blend in small batches with the lid vent open and a towel held over it, or use a stick blender in the pot.',original:[3]},
+   {id:'cream',title:'Stir in the cream',text:'Stir the heavy cream into the blended soup.',uses:[{row:8}],original:[3]},
+   {id:'grilled',title:'Make the grilled cheese',text:'Put cheese between slices of bread and toast the sandwiches in the skillet until golden on both sides and melted inside. Serve them with the soup for dipping.',uses:[{row:14},{row:15}],original:[4]}
+  ],
+  unplaced:[
+   {row:6,reason:'Listed in the ingredients, but the method does not say when it goes in. Check the video.'},
+   {row:13,reason:'Listed as optional, but the method does not say when it goes in. Check the video.'}
+  ],
+  notes:[7]
+ },
+ 'fb-20261130-bocelli-meatballs':{
+  source:'1n7q5t4apqa',
+  description:'Meatballs of ground meat, day-old bread, Parmigiano, parsley, oregano and garlic, with no onion, simmered slowly in sauce.',
+  equipment:[
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For the bread and parsley.'},
+   {id:'e-bowl',name:'Large mixing bowl',basis:'implied',tip:'For mixing the meatballs.'},
+   {id:'e-pot',name:'Large pot',basis:'implied',tip:'The meatballs simmer in sauce.'}
+  ],
+  steps:[
+   {id:'bread',title:'Break up the bread',text:'Break or cut the day-old bread into small pieces.',uses:[{row:1}],original:[1]},
+   {id:'mix',title:'Mix the meatballs',text:'Chop the parsley. In a large bowl, mix the ground meat with the bread, eggs, parsley, Parmigiano, oregano and crushed garlic. No onions.',uses:[{row:0},{row:1,words:'All, broken up'},{row:2},{row:3},{row:4},{row:5},{row:6}],original:[1]},
+   {id:'form',title:'Form the meatballs',text:'Shape the mixture into meatballs.',uses:[{row:0,words:'All, mixed'}],tip:'Keep them the same size so they cook evenly.',original:[2]},
+   {id:'simmer',title:'Simmer in sauce',text:'Lower the meatballs into a pot of sauce and let them simmer slowly.',uses:[],tip:'The recipe does not list a sauce or give a time. Keep the bubbles gentle so the meatballs hold together, and cut one open to check there is no pink inside.',original:[2]},
+   {id:'serve',title:'Serve with pasta',text:'Serve the meatballs and sauce with pasta.',uses:[],original:[3]}
+  ],
+  notes:[6,7]
+ },
+ 'fb-20261130-oven-fried-catfish':{
+  source:'15g4vnjo382',
+  description:'Catfish dipped in egg and hot sauce, coated in cornmeal and flour, sprayed and baked crisp instead of deep-fried.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'stated'},
+   {id:'e-dishes',name:'Two shallow dishes',basis:'implied',tip:'One for the egg, one for the cornmeal coating.'},
+   {id:'e-whisk',name:'Whisk or fork',basis:'implied',tip:'For beating the eggs.'},
+   {id:'e-sheet',name:'Sheet pan',basis:'stated'}
+  ],
+  steps:[
+   {id:'preheat',title:'Heat the oven',text:'Turn the oven on to heat. The recipe does not state a temperature, so check the video for it.',uses:[],original:[5]},
+   {id:'egg',title:'Whisk the egg dip',text:'In a shallow dish, whisk the eggs with the hot sauce.',uses:[{row:1},{row:2}],original:[1]},
+   {id:'coating',title:'Mix the coating',text:'In a second shallow dish, mix the cornmeal, flour and fish seasoning.',uses:[{row:3},{row:4},{row:5}],original:[2]},
+   {id:'dredge',title:'Coat the catfish',text:'Dip each catfish fillet in the egg and let the extra drip off. Then dredge it in the cornmeal mix until coated on both sides.',uses:[{row:0}],original:[3]},
+   {id:'pan',title:'Spray and arrange',text:'Grease the sheet pan and lay the fillets on it in one layer. Spray the tops with cooking spray.',uses:[{row:6}],tip:'The recipe calls the spray the key to the crunch. Cover every dry, floury spot.',original:[4]},
+   {id:'bake',title:'Bake until crisp',text:'Bake until golden and crisp.',uses:[],tip:'The recipe gives no time. The fish is done when it flakes apart easily with a fork.',original:[5]}
+  ],
+  notes:[8]
+ },
+ 'fb-20261130-sous-vide-beef-heart':{
+  source:'6vkmx9qb8f',
+  description:'Beef heart cooked sous vide all day with teriyaki and hot sauce, seared in butter, with a buckwheat gravy from the bag juices.',
+  equipment:[
+   {id:'e-sous',name:'Sous vide cooker and water bath',basis:'stated'},
+   {id:'e-bag',name:'Sealable cooking bag',basis:'stated',tip:'The heart cooks sealed in a bag with the sauces.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For slicing the heart into strips.'},
+   {id:'e-skillet',name:'Skillet',basis:'implied',tip:'For searing the strips in butter.'},
+   {id:'e-saucepan',name:'Small saucepan and whisk',basis:'implied',tip:'For the gravy.'}
+  ],
+  steps:[
+   {id:'bag',title:'Bag the heart',text:'Put the beef heart ({0}) in the bag with the teriyaki and hot sauce. Press out the air and seal it.',uses:[{row:0,share:1},{row:1},{row:2}],original:[1]},
+   {id:'cook',title:'Sous vide all day',text:'Set the water bath to 140°F. Put the bag in and cook all day.',uses:[],tip:'Keep the bag fully under the water so it cooks evenly.',original:[2]},
+   {id:'slice',title:'Slice into strips',text:'Lift the heart out of the bag. Keep the juices in the bag; they make the gravy. Slice the heart into strips.',uses:[{row:0,words:'All, cooked'}],original:[3]},
+   {id:'sear',title:'Sear in butter',text:'Melt butter in the skillet over high heat. Sear the strips 1 minute per side.',uses:[{row:3}],timers:[{id:'t0',label:'1 minute per side',min:60,max:60}],tip:'Do not crowd the pan; sear in batches so the strips brown.',original:[3]},
+   {id:'gravy',title:'Whisk the gravy',text:'Pour the bag juices into the small saucepan. Whisk in the buckwheat flour to make a gravy.',uses:[{row:4}],tip:'Warm it while you whisk; the gravy thickens as it heats.',original:[4]}
+  ],
+  notes:[7]
+ },
+ 'fb-20261130-ramsay-texas-steak-eggs':{
+  source:'24hygcas3gf',
+  description:'Bone-in ribeye rubbed with coffee and two paprikas, seared on a hot grill, served with buttery scrambled eggs and scallions.',
+  equipment:[
+   {id:'e-grill',name:'Grill',basis:'stated'},
+   {id:'e-bowl',name:'Small bowl',basis:'implied',tip:'For mixing the rub.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For slicing the scallions.'},
+   {id:'e-pan',name:'Nonstick pan and spatula',basis:'implied',tip:'For scrambling the eggs.'}
+  ],
+  steps:[
+   {id:'rub',title:'Rub the ribeye',text:'Mix the salt, ground coffee, chili paprika and smoked paprika. Rub it all over the ribeye.',uses:[{row:0},{row:1},{row:2},{row:3},{row:4}],original:[1]},
+   {id:'sear',title:'Sear on the grill',text:'Heat the grill until very hot. Sear the ribeye on both sides.',uses:[],tip:'The recipe gives no time. Turn the steak once, when it lifts off the grill easily.',original:[2]},
+   {id:'scallions',title:'Slice the scallions',text:'Slice the scallions and keep the green parts for the eggs.',uses:[{row:7}],original:[3]},
+   {id:'eggs',title:'Scramble the eggs',text:'Melt the butter in the pan. Add the eggs and scramble them, then stir in the scallion greens.',uses:[{row:5},{row:6},{row:7,words:'Green parts, sliced'}],tip:'Low heat and slow stirring keep scrambled eggs soft.',original:[3]},
+   {id:'serve',title:'Serve together',text:'Serve the steak and eggs together.',uses:[],original:[4]}
+  ],
+  notes:[7]
  }
 };
