@@ -1,7 +1,7 @@
 // The guided cooking card (brief §5 Stage 3): one component for every recipe, in its own <dialog>.
 // Overview → options → ingredients → equipment → one step at a time with timers → completion.
 // It reads guides from guide-model.js and saves progress through the save() it is given (state.cookSessions only).
-import {guideFor,checklist,resolveStep,applyChoices,overviewFacts,recipeText,defaultChoices,isFamily,sourceLines,cookAmount,ingredientRows} from './guide-model.js';
+import {guideFor,checklist,resolveStep,applyChoices,overviewFacts,chosenTime,recipeText,defaultChoices,isFamily,sourceLines,cookAmount,ingredientRows} from './guide-model.js';
 import {linkTerms,renderTerm,renderTermList,safetyNotes} from './glossary.js';
 import {newSession,reconcile,toggle,startTimer,pauseTimer,resumeTimer,resetTimer,extendTimer,tick,secondsLeft,finishedAgo,timerKey,clock,runningTimers,BATCHES} from './cook-session.js';
 import {icon} from './ui.js';
@@ -23,7 +23,8 @@ export function mountCook({doc=document,getState,save,findRecipe,media,copyText,
  let recipe=null,guide=null,session=null,warned=false,unsaved=false,audio=null,wake=null,lastView=null,ticker=null;
 
  // ---------- Derived values ----------
- const facts=()=>overviewFacts(recipe,guide);
+ const facts=()=>{const f=overviewFacts(recipe,guide),t=chosenTime(guide,session?.choices);return t?{...f,timeText:t}:f;};
+ const sourceBox=(label,nums,cls='cook-source-box')=>{const box=el('div',undefined,cls),lines=sourceLines(recipe);box.append(el('p',label,'cook-label'));for(const n of nums)box.append(el('p',lines[n-1].trim()));return box;};
  const scalable=()=>checklist(recipe,guide,1).some(r=>r.amount!==null);
  const usesBatch=()=>isFamily(recipe)||!facts().servingsStated;
  const multiplier=()=>usesBatch()?(session.batch??1):(session.servings??facts().baseServings)/facts().baseServings;
@@ -93,6 +94,7 @@ export function mountCook({doc=document,getState,save,findRecipe,media,copyText,
   if(guide.editedNotice)body.append(el('p',guide.editedNotice+'. These steps come straight from your recipe text.','cook-note'));
   else if(guide.kind==='parsed')body.append(el('p','These steps come straight from the recipe text.','caption'));
   if(isFamily(recipe))body.append(el('p','The handwritten card stays in the Family tab exactly as written.','caption'));
+  if(guide.before?.length)body.append(sourceBox('Before you start',guide.before));
   if(guide.conflicts?.length){const box=el('div',undefined,'cook-kitchen-note');box.append(el('p','Kitchen note','cook-label'));for(const c of guide.conflicts)box.append(el('p',c.text));body.append(box);}
   const s=getState().cookSessions?.[recipe.id];
   foot.append(primary(cookLabel(recipe,getState().cookSessions).replace('Cook again','Start cooking'),()=>{
@@ -147,6 +149,8 @@ export function mountCook({doc=document,getState,save,findRecipe,media,copyText,
  }
  function ingredients(){
   body.append(el('p','GATHER','eyebrow'),heading('Ingredients'));ingredientList(body);
+  const hidden=applyChoices(guide,session.choices).hiddenRows,unplaced=(guide.unplaced||[]).filter(u=>!hidden.has(u.row));
+  if(unplaced.length){const box=el('div',undefined,'cook-kitchen-note');box.append(el('p','Not used in a step','cook-label'));const names=ingredientRows(recipe);for(const u of unplaced)box.append(el('p',names[u.row].name+': '+u.reason));body.append(box);}
   foot.append(navBack('Back',()=>go(hasOptions()?'options':'overview')),primary(guide.equipment.length?'Next: equipment':'Start the steps',()=>guide.equipment.length?go('equipment'):startSteps()));
  }
  function equipment(){
@@ -192,6 +196,7 @@ export function mountCook({doc=document,getState,save,findRecipe,media,copyText,
   if(s.tip){const box=el('div',undefined,'cook-kitchen-note');box.append(el('p','Kitchen note','cook-label'),el('p',s.tip));body.append(box);}
   const names=ingredientRows(recipe).map(r=>r.name),safety=safetyNotes(recipe,list.map(x=>({...x,plain:resolveStep(recipe,x,1).plain})),names).get(s.id)||[];
   for(const note of safety){const box=el('div',undefined,'cook-kitchen-note cook-safety');box.append(el('p','Kitchen note · Food safety','cook-label'),el('p',note));body.append(box);}
+  if(n===list.length-1&&guide.notes?.length)body.append(sourceBox('From the recipe',guide.notes));
   const original=el('details',undefined,'cook-original'),lines=sourceLines(recipe);
   original.append(el('summary','Original wording'));for(const line of s.original)original.append(el('p',lines[line-1]));body.append(original);
   live.textContent='Step '+(n+1)+' of '+list.length+': '+s.title;

@@ -162,6 +162,7 @@ h3.cook-heading{font-size:clamp(22px,5.4vw,28px);margin:4px 0 12px}
 .cook-note a{color:var(--accent);font-weight:700}
 .cook-label{margin:0 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--accent)}
 .cook-kitchen-note{margin:16px 0;padding:12px 16px;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;background:var(--soft);font-size:16px;line-height:1.55}.cook-kitchen-note p:not(.cook-label){margin:0 0 6px}
+.cook-source-box{margin:16px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font-size:16px;line-height:1.55}.cook-source-box p:not(.cook-label){margin:0 0 6px;white-space:pre-wrap}
 .cook-choice{border:1px solid var(--line);border-radius:16px;padding:8px 16px 12px;margin:0 0 16px;background:var(--white)}.cook-choice legend{font-weight:800;padding:0 6px;font-size:15px}
 .cook-radio{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;font-weight:400;margin:0}.cook-radio input{width:22px;height:22px;min-height:0;accent-color:var(--accent)}
 .cook-servings{display:grid;grid-template-columns:1fr 52px minmax(56px,auto) 52px;align-items:center;gap:10px;padding:14px 16px;margin:0 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--white)}.cook-servings .cook-label{margin:0}.cook-servings button{min-height:52px;font-size:22px;padding:0}.cook-servings-value{text-align:center;font:700 26px Georgia,serif}

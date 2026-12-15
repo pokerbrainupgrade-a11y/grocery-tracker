@@ -189,6 +189,7 @@ export function validGuide(g,recipe){
 function validOverrides(o,g,rows){
  if(o===undefined)return true;if(!o||typeof o!=='object')return false;
  const ids=new Set(g.steps.map(s=>s.id));
+ if(o.time!==undefined&&!isStr(o.time,80))return false;
  if(o.skip!==undefined&&!(Array.isArray(o.skip)&&o.skip.every(id=>ids.has(id))))return false;
  if(o.hideRows!==undefined&&!(Array.isArray(o.hideRows)&&o.hideRows.every(r=>rows[r])))return false;
  if(o.steps!==undefined){if(typeof o.steps!=='object')return false;for(const [id,patch]of Object.entries(o.steps)){const base=g.steps.find(s=>s.id===id);if(!base||!validStep({...base,...patch},rows))return false;}}
@@ -208,6 +209,11 @@ export function guideFor(recipe){
 // Display amounts: kitchen fractions when exact, otherwise two decimals.
 export function cookAmount(n){const text=formatAmount(n);return /\.\d{3,}/.test(text)?String(Number(n.toFixed(2))):text;}
 export const quantityText=(amount,unit)=>amount===null?'Amount not stated':(cookAmount(amount)+(unit&&unit!=='each'?' '+unit:'')).trim();
+// The total time a chosen variation states, when it states one (carnitas on low or high).
+export function chosenTime(guide,choices={}){
+ for(const v of guide.variations||[]){const o=v.options.find(x=>x.id===choices[v.id])||v.options[0];if(o.overrides?.time)return o.overrides.time;}
+ return null;
+}
 export function defaultChoices(guide){return Object.fromEntries((guide.variations||[]).map(v=>[v.id,v.options[0].id]));}
 export function applyChoices(guide,choices={}){
  let steps=guide.steps.map(s=>({...s})),hidden=new Set();
@@ -265,9 +271,12 @@ function familyTime(recipe){const m=recipe.original.match(/Time required: ([^\n]
 export function recipeText(recipe,guide,{multiplier=1,servingsLabel='',choices={}}={}){
  const lines=[recipe.name,servingsLabel,''],rows=checklist(recipe,guide,multiplier,choices);
  lines.push('INGREDIENTS');for(const r of rows)lines.push('- '+(r.family?r.original+(multiplier!==1?' (×'+cookAmount(multiplier)+')':''):r.text+' — '+r.name)+(r.optional?' (optional)':''));
- const {steps}=applyChoices(guide,choices);
+ const {steps}=applyChoices(guide,choices),src=sourceLines(recipe),time=chosenTime(guide,choices);
+ if(time)lines.splice(2,0,time);
+ if(guide.before?.length){lines.push('','BEFORE YOU START');for(const n of guide.before)lines.push(src[n-1].trim());}
  lines.push('','STEPS');steps.forEach((s,n)=>{lines.push((n+1)+'. '+s.title+' — '+resolveStep(recipe,s,multiplier).plain);if(s.tip)lines.push('   Kitchen note: '+s.tip);});
- const src=sourceLines(recipe);for(const n of guide.sourceBlock||[])lines.push('',src[n-1].trim());
+ if(guide.notes?.length){lines.push('','NOTES');for(const n of guide.notes)lines.push(src[n-1].trim());}
+ for(const n of guide.sourceBlock||[])lines.push('',src[n-1].trim());
  if(recipe.url)lines.push('','Link: '+recipe.url);
  return lines.filter((l,i,a)=>!(l===''&&a[i-1]==='')).join('\n').trim()+'\n';
 }
