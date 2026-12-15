@@ -14,7 +14,7 @@ export const HEALTHY_GUIDES={
   ],
   steps:[
    {id:'preheat',title:'Heat the oven',text:'Heat the oven to 375°F. It warms up while you make the filling.',uses:[],temp:{f:375,for:'oven'},original:[1]},
-   {id:'chop',title:'Chop the vegetables',text:'Chop {0} yellow onion and {1} red bell pepper. Finely chop {2} garlic and keep it separate; it goes in with the beef.',uses:[{row:4,share:1},{row:5,share:1},{row:7,share:1}],original:[2,3]},
+   {id:'chop',title:'Chop the vegetables',text:'Chop the yellow onion ({0}) and the red bell pepper ({1}). Finely chop {2} garlic and keep it separate; it goes in with the beef.',uses:[{row:4,share:1},{row:5,share:1},{row:7,share:1}],original:[2,3]},
    {id:'soften',title:'Soften the onion and pepper',text:'Heat {0} avocado oil in the large skillet over medium heat. Add the onion and bell pepper and cook 4–5 minutes, stirring now and then, until soft.',uses:[{row:3,share:1},{row:4,words:'All, chopped'},{row:5,words:'All, chopped'}],timers:[{id:'t0',label:'4–5 minutes',min:240,max:300}],original:[2]},
    {id:'brown',title:'Brown the beef',text:'Add {0} Ancestral Blend beef and the garlic. Cook, breaking the meat up as it browns, until it reaches 160°F inside.',uses:[{row:0,share:1},{row:7,words:'All, chopped'}],temp:{f:160,for:'inside'},original:[3]},
    {id:'season',title:'Season the filling',text:'Stir in {0} cumin, then season with sea salt and black pepper to taste.',uses:[{row:8,share:1},{row:13,words:'To taste'},{row:14,words:'To taste'}],original:[3]},
@@ -24,7 +24,7 @@ export const HEALTHY_GUIDES={
    {id:'roll',title:'Fill and roll',text:'Spoon about 1/2 cup of filling onto each tortilla. Roll it up and set it seam-side down in the dish.',uses:[{row:2,words:'All, warmed'}],original:[6]},
    {id:'top',title:'Add sauce and cheese',text:'Pour the rest of the enchilada sauce over the rolled tortillas. Sprinkle {0} Monterey Jack on top.',uses:[{row:9,share:1},{row:1,words:'The rest'}],original:[7]},
    {id:'bake',title:'Bake until bubbling',text:'Bake 18–20 minutes, until the sauce is bubbling.',uses:[],temp:{f:375,for:'oven'},timers:[{id:'t0',label:'18–20 minutes',min:1080,max:1200}],original:[7]},
-   {id:'finish',title:'Add the toppings',text:'Slice {0} avocado and chop {1} cilantro. Top the enchiladas with the avocado, cilantro and {2} Greek yogurt.',uses:[{row:10,share:1},{row:11,share:1},{row:12,share:1}],original:[8]}
+   {id:'finish',title:'Add the toppings',text:'Slice the avocado ({0}) and chop {1} cilantro. Top the enchiladas with the avocado, cilantro and {2} Greek yogurt.',uses:[{row:10,share:1},{row:11,share:1},{row:12,share:1}],original:[8]}
   ]
  }
 };
