@@ -12,13 +12,13 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 
 | Field | Value |
 |---|---|
-| Stage | 1 done → Stage 2 next |
+| Stage | 2 done → Stage 3 next |
 | Last commit | see `git log -1` on `guided-cards` |
-| Tests | 122 of 122 |
+| Tests | 130 of 130 |
 | Recipes with authored guides | 0 of 124 |
 | Photos | 0 hero · 0 technique |
 | Blockers | none |
-| Next action | Stage 2: `cook-session.js` (optional `state.cookSessions`) + tests |
+| Next action | Stage 3: `cook-view.js` cooking card + `tests/cook-mode-browser.mjs` |
 
 ## Stage log
 
@@ -49,6 +49,19 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
   fail against deliberately broken code (FILLING line, hash check, unstated amounts).
 - Wired: `guide-model.js` in `build.mjs` and `sw.js` ASSETS; `guides/` copied whole by the build and
   `guides/index.js` in ASSETS.
+
+### Stage 2 — 2026-12-14
+- `cook-session.js`: optional `state.cookSessions[recipeId]` = {v, source, servings, batch, choices, gathered,
+  equipment, done, view, step, timers, started, updated, completed}. Strict per-session check (`validSession`,
+  unknown keys rejected); `cleanSessions` drops bad sessions and sessions for unknown recipes. `validate()` in
+  `model.js` is unchanged, so a damaged session can never stop the app loading.
+- Timers keep `endsAt`; time left is always `endsAt − now`. Pause stores `remaining`. Range timers start at
+  the low end; `extendTimer` adds the rest once. `tick` marks finished timers with `finishedAt` = end time.
+- `app.js` wiring only: `cleanSessions` on load and on Import backup.
+- `tests/cook-session.test.mjs` (8): two recipes independent, reset one, reload restore (fake IndexedDB),
+  pre-sprint backup import, damaged/unknown sessions dropped on load and import, backup round trip, guide
+  change reconcile, fake-clock timers (10 min background, reload mid-timer, pause across reload, zero while
+  closed), two timers at once. Three proven to fail against broken code.
 
 ## Decisions and notes
 - Fixture maker runs `initializeInventory` + `refreshRecipeLines` before saving, because the app runs both on
