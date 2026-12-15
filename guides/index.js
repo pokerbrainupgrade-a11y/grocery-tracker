@@ -3,5 +3,6 @@
 import {HEALTHY_GUIDES} from './healthy.js';
 import {AIP_GUIDES} from './aip.js';
 import {FAMILY_GUIDES} from './family.js';
+import {VIDEO_GUIDES} from './videos.js';
 import {STARTER_GUIDES} from './starter.js';
 export const GUIDES={...HEALTHY_GUIDES,...AIP_GUIDES,...FAMILY_GUIDES,...STARTER_GUIDES};
