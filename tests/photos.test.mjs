@@ -70,6 +70,13 @@ test('every technique photo is a credited 900×675 JPEG of at most 90 KB, and ev
  for(const [term,slug]of Object.entries(TERM_PHOTOS)){if(!termById(term))problems.push(term+': no such cooking term');if(!TECHNIQUE_PHOTOS[slug])problems.push(term+': no technique photo '+slug);}
  assert.deepEqual(problems,[]);
 });
+// Failure caught: one stock photo standing in for two different recipes.
+test('no photo file is used for two recipes or two techniques',async()=>{
+ const {createHash}=await import('node:crypto'),seen=new Map(),dupes=[];
+ for(const e of [...Object.values(HERO_PHOTOS),...Object.values(TECHNIQUE_PHOTOS)]){const h=createHash('sha256').update(await readFile(new URL(e.file,root))).digest('hex');if(seen.has(h))dupes.push(seen.get(h)+' = '+e.file);else seen.set(h,e.file);}
+ const sources=new Map();for(const e of Object.values(HERO_PHOTOS)){if(sources.has(e.source))dupes.push(sources.get(e.source)+' and '+e.file+' share '+e.source);sources.set(e.source,e.file);}
+ assert.deepEqual(dupes,[]);
+});
 // Failure caught: the photo library outgrowing the budget, or a photo in the install list (one failed download breaks the install).
 test('photos stay within 25 MB and are cached on first view, not at install',async()=>{
  let total=0;for(const folder of ['hero','technique'])for(const f of await readdir(new URL('recipe-photos/'+folder+'/',root)))total+=(await stat(new URL('recipe-photos/'+folder+'/'+f,root))).size;
