@@ -1,7 +1,8 @@
 // The guided cooking card (brief §5 Stage 3): one component for every recipe, in its own <dialog>.
 // Overview → options → ingredients → equipment → one step at a time with timers → completion.
 // It reads guides from guide-model.js and saves progress through the save() it is given (state.cookSessions only).
-import {guideFor,checklist,resolveStep,applyChoices,overviewFacts,recipeText,defaultChoices,isFamily,sourceLines,cookAmount} from './guide-model.js';
+import {guideFor,checklist,resolveStep,applyChoices,overviewFacts,recipeText,defaultChoices,isFamily,sourceLines,cookAmount,ingredientRows} from './guide-model.js';
+import {linkTerms,renderTerm,renderTermList,safetyNotes} from './glossary.js';
 import {newSession,reconcile,toggle,startTimer,pauseTimer,resumeTimer,resetTimer,extendTimer,tick,secondsLeft,finishedAgo,timerKey,clock,runningTimers,BATCHES} from './cook-session.js';
 import {icon} from './ui.js';
 
@@ -15,7 +16,7 @@ export function cookLabel(recipe,sessions){
 }
 export const inProgress=(recipe,sessions)=>!!sessions?.[recipe.id]&&!sessions[recipe.id].completed;
 
-export function mountCook({doc=document,getState,save,findRecipe,media,copyText,linkTerms=null,openTerms=null,photoFor=()=>null,now=()=>Date.now()}){
+export function mountCook({doc=document,getState,save,findRecipe,media,copyText,photoFor=()=>null,now=()=>Date.now()}){
  const win=doc.defaultView||globalThis,$=id=>doc.getElementById(id),dialog=$('cook-dialog'),body=$('cook-body'),foot=$('cook-foot'),banner=$('cook-banner'),live=$('cook-live'),strip=$('cook-strip'),sheet=$('cook-sheet'),sheetBody=$('cook-sheet-body');
  const el=(tag,text,cls)=>{const e=doc.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
  const btn=(text,fn,cls='secondary')=>{const b=el('button',text,cls);b.type='button';b.addEventListener('click',fn);return b;};
@@ -177,11 +178,11 @@ export function mountCook({doc=document,getState,save,findRecipe,media,copyText,
   const s=list[n],view=resolveStep(recipe,s,multiplier());
   body.append(segments(list,s.id),el('p','Step '+(n+1)+' of '+list.length+(session.done.includes(s.id)?' · done':''),'cook-step-count'));
   if(s.photo){const p=photoFor(recipe,'technique',s.photo);if(p){const fig=el('figure',undefined,'cook-photo cook-step-photo'),img=el('img');img.src=p.src;img.alt=p.alt;img.decoding='async';fig.append(img);if(p.credit)fig.append(el('figcaption',p.credit,'cook-credit'));body.append(fig);}}
-  const tools=el('div',undefined,'cook-step-tools');tools.append(btn('All ingredients',()=>openSheet('ingredients'),'secondary cook-tool'));if(openTerms)tools.append(btn('Cooking terms',()=>openTerms(sheetBody,()=>{if(!sheet.open)sheet.showModal();}),'secondary cook-tool'));body.append(tools);
+  const tools=el('div',undefined,'cook-step-tools');tools.append(btn('All ingredients',()=>openSheet('ingredients'),'secondary cook-tool'),btn('Cooking terms',()=>openSheet('terms'),'secondary cook-tool'));body.append(tools);
   body.append(heading(s.title,'h3'));
   const text=el('p',undefined,'cook-step-text');
-  for(const part of view.parts){if(part.type==='amount')text.append(el('strong',part.text,'cook-amount'));else if(linkTerms)text.append(...linkTerms(part.text,doc,used=>used));else text.append(part.text);}
-  if(linkTerms)dedupeTerms(text);
+  const seen=new Set(),exclude=ingredientRows(recipe).map(r=>r.name.replace(/\([^)]*\)|\[[^\]]*\]/g,'').replace(/^organic\s+/i,'').trim());
+  for(const part of view.parts){if(part.type==='amount')text.append(el('strong',part.text,'cook-amount'));else text.append(...linkTerms(part.text,doc,{seen,exclude,onTerm:id=>openSheet('term',id)}));}
   body.append(text);
   if(s.parsed&&multiplier()!==1&&AMOUNT_IN_TEXT.test(s.text))body.append(el('p','Amounts in this sentence are for '+(usesBatch()?'the original batch':facts().baseServings+' servings')+'; use the amounts listed below.','cook-note'));
   if(multiplier()!==1&&!usesBatch())body.append(el('p','Times and pan sizes are written for '+facts().baseServings+' servings. Go by the doneness cues.','caption'));
@@ -189,13 +190,13 @@ export function mountCook({doc=document,getState,save,findRecipe,media,copyText,
   if(s.temp)body.append(el('p',(s.temp.for==='oven'?'Oven: ':s.temp.for==='inside'?'Inside temperature: ':'Oil: ')+s.temp.f+'°F','cook-temp'));
   for(const t of s.timers||[])body.append(timerBlock(s,t));
   if(s.tip){const box=el('div',undefined,'cook-kitchen-note');box.append(el('p','Kitchen note','cook-label'),el('p',s.tip));body.append(box);}
-  for(const note of s.notes||[]){const box=el('div',undefined,'cook-kitchen-note');box.append(el('p','Kitchen note','cook-label'),el('p',note));body.append(box);}
+  const names=ingredientRows(recipe).map(r=>r.name),safety=safetyNotes(recipe,list.map(x=>({...x,plain:resolveStep(recipe,x,1).plain})),names).get(s.id)||[];
+  for(const note of safety){const box=el('div',undefined,'cook-kitchen-note cook-safety');box.append(el('p','Kitchen note · Food safety','cook-label'),el('p',note));body.append(box);}
   const original=el('details',undefined,'cook-original'),lines=sourceLines(recipe);
   original.append(el('summary','Original wording'));for(const line of s.original)original.append(el('p',lines[line-1]));body.append(original);
   live.textContent='Step '+(n+1)+' of '+list.length+': '+s.title;
   foot.append(navBack('Back',()=>{if(n===0)go(guide.equipment.length?'equipment':'ingredients');else go('step',list[n-1].id);}),primary(n===list.length-1?'Complete step · finish':'Complete step',()=>completeStep(s.id)));
  }
- function dedupeTerms(text){const seen=new Set();for(const a of text.querySelectorAll('[data-term]')){if(seen.has(a.dataset.term)){a.replaceWith(a.textContent);}else seen.add(a.dataset.term);}text.normalize();}
  function completeStep(id){
   session.done=toggle(session.done,id,true);const list=steps(),n=list.findIndex(s=>s.id===id);
   if(n===list.length-1){session.completed=now();go('done');return;}
@@ -279,10 +280,13 @@ export function mountCook({doc=document,getState,save,findRecipe,media,copyText,
  async function keepAwake(){try{if(!wake&&win.navigator.wakeLock&&doc.visibilityState==='visible'){wake=await win.navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null;});}}catch{wake=null;}}
  function releaseWake(){try{wake?.release();}catch{}wake=null;}
  // Bottom sheet for "All ingredients" (and Cooking terms in Stage 4). Closing returns to the same place.
- function openSheet(kind){
+ function openSheet(kind,id){
   sheetBody.replaceChildren();
-  if(kind==='ingredients'){sheetBody.append(el('h2','All ingredients','cook-heading'));ingredientList(sheetBody);}
-  if(!sheet.open)sheet.showModal();
+  let focus=null;
+  if(kind==='ingredients'){focus=el('h2','All ingredients','cook-heading');focus.tabIndex=-1;sheetBody.append(focus);ingredientList(sheetBody);}
+  if(kind==='terms')focus=renderTermList(sheetBody,doc,{onPick:id=>openSheet('term',id)});
+  if(kind==='term')focus=renderTerm(sheetBody,id,doc,{onList:()=>openSheet('terms')});
+  if(!sheet.open)sheet.showModal();sheet.scrollTop=0;focus?.focus({preventScroll:true});
  }
  sheet.addEventListener('close',()=>{if(session&&session.view==='ingredients')draw();});
  function preload(){for(const kind of ['hero']){const p=photoFor(recipe,kind);if(p){const img=new win.Image();img.src=p.src;}}for(const s of guide.steps)if(s.photo){const p=photoFor(recipe,'technique',s.photo);if(p){const img=new win.Image();img.src=p.src;}}}

@@ -12,13 +12,13 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 
 | Field | Value |
 |---|---|
-| Stage | 3 done → Stage 4 next |
+| Stage | 4 done → Release A next (3 authored guides, then checks 1–20) |
 | Last commit | see `git log -1` on `guided-cards` |
 | Tests | 130 of 130 |
 | Recipes with authored guides | 0 of 124 |
 | Photos | 0 hero · 0 technique |
 | Blockers | none |
-| Next action | Stage 4: `glossary.js` tap-to-learn terms + food-safety notes + tests |
+| Next action | Release A: author carnitas, Siete enchiladas, Quincy cookies guides; acceptance walk; cache bump; merge; push |
 
 ## Stage log
 
@@ -81,6 +81,21 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 - **Existing assertion changed (brief §8):** `tests/ui.test.mjs` asserted Family cards have 0 buttons (to
   prove no store buttons). They now carry one "Start cooking" button each; the assertion now checks every
   Family button is the cooking button and none mentions Costco, Sprouts or Add.
+
+### Stage 4 — 2026-12-14
+- `glossary.js`: 110 entries (means · how 2–4 steps · looks right · common mistake), all brief terms plus
+  re-scan finds (season, strain, mash, soak, melt, sprinkle, brush, peel, scoop, chill, scramble, grate,
+  dust, pipe, bloom, confit, garnish, tender-crisp, fragrant, opaque, heat levels, air fry, sous vide, mixer,
+  food processor, blender, loaf pan, baking dish, roll into balls, pinch together). Matching: one regex,
+  longest phrase first, inflections listed per term, once per step, `NEVER` list + the recipe's own
+  ingredient names masked. Term tap opens `#cook-sheet`; "Cooking terms" list is searchable.
+- Food safety (`safetyNotes`): USDA numbers confirmed on FoodSafety.gov "Safe Minimum Internal Temperature
+  Chart" (page last reviewed 2024-11-21; read 2026-12-14): steaks/roasts/chops 145°F + 3 min rest; ground
+  meat and sausage 160°F; poultry 165°F; fish 145°F or flakes; shrimp/crab/scallops pearly and opaque; egg
+  dishes 160°F. Note goes on the last step that cooks that food; none when the recipe states the same number;
+  both shown when it differs. Fixed during testing: a step borrowed another food's stated temperature.
+- `tests/glossary.test.mjs` (4); three proven to fail against broken code. Browser walk still PASS at all six
+  widths with term links (tap area ≥48 px via padding).
 
 ## Decisions and notes
 - Fixture maker runs `initializeInventory` + `refreshRecipeLines` before saving, because the app runs both on
