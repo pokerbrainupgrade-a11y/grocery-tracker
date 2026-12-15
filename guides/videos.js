@@ -905,5 +905,249 @@ export const VIDEO_GUIDES={
    {id:'serve',title:'Serve together',text:'Serve the steak and eggs together.',uses:[],original:[4]}
   ],
   notes:[7]
+ },
+ 'fb-20261130-bobby-flay-fried-chicken':{
+  source:'1ce7hs5pztd',
+  description:'Chicken soaked in spiced buttermilk, double-dipped in seasoned flour, fried at 375°F and drizzled with hot honey.',
+  equipment:[
+   {id:'e-pot',name:'Heavy pot or deep fryer',basis:'implied',tip:'The chicken is fried in oil; a deep, heavy pot keeps the oil steady and contained.'},
+   {id:'e-thermometer',name:'Frying thermometer',basis:'implied',tip:'The recipe fries at 375°F; a thermometer is the way to know the oil is there.'},
+   {id:'e-bowl',name:'Bowl for the buttermilk soak',basis:'implied'},
+   {id:'e-dish',name:'Shallow dish for the flour',basis:'implied'},
+   {id:'e-tongs',name:'Tongs',basis:'implied',tip:'For moving the chicken between the buttermilk, the flour and the hot oil.'},
+   {id:'e-rack',name:'Wire rack or paper-towel-lined plate',basis:'implied',tip:'For draining the fried chicken.'},
+   {id:'e-small-bowl',name:'Small bowl',basis:'implied',tip:'For mixing the honey and hot sauce.'}
+  ],
+  steps:[
+   {id:'soak',title:'Soak the chicken',text:'In a bowl, stir hot sauce and chili powder into the buttermilk. Add the chicken pieces and turn them so every piece is coated. Leave them to soak.',uses:[{row:1},{row:2},{row:3},{row:0}],tip:'The recipe does not say how long to soak. Check the video. Keep the chicken in the fridge while it soaks.',original:[1]},
+   {id:'flour',title:'Season the flour',text:'In a shallow dish, mix the flour with garlic powder, onion powder, paprika and cayenne.',uses:[{row:4},{row:5},{row:6},{row:7},{row:8}],original:[2]},
+   {id:'dredge',title:'Dredge in the flour',text:'Lift a piece of chicken out of the buttermilk, let the extra drip off, and roll it in the seasoned flour until it is covered. Repeat with every piece.',uses:[{row:0,words:'All, soaked'}],original:[2]},
+   {id:'double',title:'Dip and dredge again',text:'Dip each floured piece back into the buttermilk, then roll it in the flour again. This second coat is what makes the crust extra crunchy.',uses:[{row:1,words:'The rest of the soak'},{row:4,words:'The rest, seasoned'}],original:[3]},
+   {id:'heat',title:'Heat the oil',text:'Pour the frying oil into the heavy pot and heat it to 375°F.',uses:[{row:9}],temp:{f:375,for:'oil'},tip:'Use enough oil to cover the chicken pieces, and never fill the pot more than halfway.',original:[4]},
+   {id:'fry',title:'Fry the chicken',text:'Lower the chicken into the 375°F oil a few pieces at a time and fry until it is cooked through. Lift it out onto the rack or paper towels to drain.',uses:[{row:0,words:'All, coated'}],temp:{f:375,for:'oil'},tip:'The recipe does not give a frying time; check the video. Crowding the pot drops the oil temperature, so fry in batches and let the oil come back to 375°F between them.',original:[4]},
+   {id:'honey',title:'Drizzle the spicy honey',text:'In a small bowl, mix the honey with hot sauce. Drizzle it over the fried chicken and serve.',uses:[{row:10},{row:2,words:'More, for the honey'}],original:[5]}
+  ],
+  notes:[8]
+ },
+ 'fb-20261130-ramsay-steak-sandwich':{
+  source:'eyolqsfcp6',
+  description:'A pepper-crusted fillet seared with garlic, thyme and butter, served on chargrilled bread with tomato relish and mustard mayo.',
+  equipment:[
+   {id:'e-pan',name:'Oven-safe skillet',basis:'implied',tip:'The steak is seared in a pan and then rests in the oven.'},
+   {id:'e-oven',name:'Oven',basis:'stated'},
+   {id:'e-grill',name:'Grill pan or grill',basis:'implied',tip:'For chargrilling the bread.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied'},
+   {id:'e-spoon',name:'Large spoon',basis:'implied',tip:'For basting the steak with the melted butter.'},
+   {id:'e-bowls',name:'Two small bowls',basis:'implied',tip:'One for the relish, one for the mustard mayo.'}
+  ],
+  steps:[
+   {id:'season',title:'Pepper the fillet',text:'Crack the black peppercorns coarsely and press them all over the fillet steak.',uses:[{row:1},{row:0}],tip:'The steak finishes resting in the oven later. The recipe does not give an oven setting, so check the video and turn the oven on now.',original:[1]},
+   {id:'sear',title:'Sear with garlic and thyme',text:'Heat the oven-safe skillet until hot. Sear the fillet on all sides, with the garlic and fresh thyme in the pan beside it.',uses:[{row:0,words:'All, peppered'},{row:2},{row:3}],original:[1]},
+   {id:'baste',title:'Baste with butter',text:'Add the butter to the pan. As it melts and foams, tilt the pan and spoon the butter over the steak again and again.',uses:[{row:4}],tip:'Basting means spooning the hot butter over the meat. It carries the garlic and thyme flavor onto the steak.',original:[1]},
+   {id:'rest',title:'Rest in the oven',text:'Put the pan with the steak in the oven to rest for 8–10 minutes.',uses:[],timers:[{id:'t0',label:'8–10 minutes',min:480,max:600}],original:[2]},
+   {id:'chop',title:'Chop the relish',text:'While the steak rests, dice the red onion and the chili. Chop the yellow and red tomatoes and the basil.',uses:[{row:5},{row:6},{row:7},{row:8},{row:10}],original:[3]},
+   {id:'relish',title:'Mix the relish',text:'In a small bowl, mix the onion, chili, tomatoes and basil with the cherry vinegar.',uses:[{row:9},{row:5,words:'All, diced'},{row:6,words:'All, diced'},{row:7,words:'All, chopped'},{row:8,words:'All, chopped'},{row:10,words:'All, chopped'}],original:[3]},
+   {id:'mayo',title:'Make the mustard mayo',text:'In the other small bowl, mix the mayonnaise with the wholegrain mustard.',uses:[{row:11},{row:12}],original:[4]},
+   {id:'bread',title:'Chargrill the bread',text:'Grill the bread slices on the hot grill pan until they have dark grill marks on both sides.',uses:[{row:13}],original:[5]},
+   {id:'slice',title:'Slice the steak',text:'Take the steak out of the oven and slice it thinly across the grain.',uses:[{row:0,words:'All, rested'}],tip:'Across the grain means cutting across the lines you see running through the meat. It makes each slice more tender.',original:[5]},
+   {id:'build',title:'Build the sandwich',text:'Spread the mustard mayo on the bread. Layer on the lettuce, the sliced steak and the relish, then serve.',uses:[{row:13,words:'All, grilled'},{row:11,words:'All, mixed with the mustard'},{row:14},{row:0,words:'All, sliced'}],tip:'The recipe mixes the mustard mayo but does not say where it goes; spreading it on the bread is the usual place.',original:[5]}
+  ],
+  notes:[8]
+ },
+ 'fb-20261130-ramsay-spicy-beef-salad':{
+  source:'2bvu6l627pc',
+  description:'Seared sirloin sliced over a crunchy Thai-style salad with a chili, lime and fish sauce dressing and crushed peanuts.',
+  equipment:[
+   {id:'e-pan',name:'Heavy skillet or grill pan',basis:'implied',tip:'For searing the steak.'},
+   {id:'e-mortar',name:'Mortar and pestle',basis:'implied',tip:'The recipe grinds the chili and garlic with salt and sugar into a paste.'},
+   {id:'e-peeler',name:'Vegetable peeler',basis:'implied',tip:'For shaving the carrots into ribbons.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied'},
+   {id:'e-bowl',name:'Large salad bowl',basis:'implied'}
+  ],
+  steps:[
+   {id:'sear',title:'Sear the sirloin',text:'Heat the skillet until very hot. Sear the sirloin steak about 2.5 minutes per side.',uses:[{row:0}],timers:[{id:'t0',label:'About 2.5 minutes per side',min:150,max:150}],tip:'Start the timer again after you flip the steak.',original:[1]},
+   {id:'rest',title:'Rest the steak',text:'Move the steak to a board and let it rest until it is medium rare.',uses:[{row:0,words:'All, seared'}],tip:'Resting lets the juices settle so they stay in the meat when you slice it.',original:[1]},
+   {id:'grind',title:'Grind the dressing base',text:'In the mortar, grind the chili and garlic with the salt and palm sugar into a rough paste.',uses:[{row:1},{row:2},{row:3},{row:4}],original:[2]},
+   {id:'dressing',title:'Finish the dressing',text:'Squeeze the juice from the lime. Stir the fish sauce and lime juice into the paste.',uses:[{row:5},{row:6}],original:[2]},
+   {id:'ribbon',title:'Ribbon the carrots',text:'Peel the carrots, then keep peeling along their length with the vegetable peeler to make long, thin ribbons. Put them in the salad bowl.',uses:[{row:7}],original:[3]},
+   {id:'veg',title:'Add the vegetables',text:'Slice the radishes, banana shallots, cucumber and spring onions. Halve the cherry tomatoes, tear the baby gem lettuce and pick the mint leaves. Add them all to the carrots.',uses:[{row:8},{row:9},{row:10},{row:11},{row:12},{row:13},{row:14}],original:[3]},
+   {id:'toss',title:'Toss with dressing',text:'Pour some of the dressing over the salad and toss it well. Keep the rest of the dressing for the top.',uses:[],original:[4]},
+   {id:'serve',title:'Top and serve',text:'Slice the steak thinly and lay it over the salad. Crush the roasted peanuts and scatter them on top, then spoon over the rest of the dressing.',uses:[{row:0,words:'All, rested'},{row:15}],original:[4]}
+  ],
+  notes:[7]
+ },
+ 'fb-20261130-sicilian-bottled-tomato-sauce':{
+  source:'xuyh9y7d9o',
+  description:'A year\'s supply of Sicilian tomato sauce: ripe tomatoes milled smooth, salted and sealed in jars with basil and olive oil.',
+  equipment:[
+   {id:'e-trays',name:'Trays',basis:'stated',tip:'For laying the tomatoes out to ripen.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied'},
+   {id:'e-pot',name:'Large pot',basis:'implied',tip:'For boiling the tomatoes, and later the filled jars.'},
+   {id:'e-mill',name:'Food mill',basis:'stated',tip:'It pushes the pulp through and holds back the skins.'},
+   {id:'e-jars',name:'Sterilized jars with lids',basis:'stated'}
+  ],
+  steps:[
+   {id:'ripen',title:'Ripen the tomatoes',text:'Spread the tomatoes out on trays and leave them until they are fully ripe.',uses:[{row:0}],original:[1]},
+   {id:'prep',title:'Wash and quarter',text:'Wash the tomatoes. Cut each into quarters and cut out the green core.',uses:[{row:0,words:'All, ripened'}],original:[1]},
+   {id:'boil',title:'Boil briefly',text:'Bring a large pot of water to a boil. Add the tomato quarters and boil them briefly, then drain.',uses:[{row:0,words:'All, quartered'}],tip:'The recipe does not give a time for this boil. Check the video.',original:[2]},
+   {id:'mill',title:'Pass through the food mill',text:'Turn the tomatoes through the food mill into a large bowl. The pulp goes through and the skins stay behind; throw the skins away.',uses:[],original:[2]},
+   {id:'salt',title:'Salt the pulp',text:'Stir salt into the tomato pulp.',uses:[{row:1}],original:[3]},
+   {id:'bottle',title:'Fill the jars',text:'Ladle the pulp into the sterilized jars. Push a sprig of basil into each jar and pour a layer of olive oil on top. Close the lids.',uses:[{row:2},{row:3}],tip:'Sterilized means the jars and lids have been boiled or washed hot and are spotless inside. Follow tested canning guidance for how to do it.',original:[3]},
+   {id:'process',title:'Boil the jars',text:'Stand the closed jars in a large pot, cover them with water and boil about 3 hours.',uses:[],timers:[{id:'t0',label:'About 3 hours',min:10800,max:10800}],original:[4]},
+   {id:'seal',title:'Leave overnight to seal',text:'Turn off the heat and leave the jars in the water overnight. They seal as they cool.',uses:[],original:[4]}
+  ],
+  notes:[6,8,9]
+ },
+ 'fb-20261130-greek-tzatziki':{
+  source:'19et7r5uswm',
+  description:'Thick Greek yogurt dip with grated cucumber, garlic, pepper and vinegar, served with pita.',
+  equipment:[
+   {id:'e-grater',name:'Box grater',basis:'implied',tip:'For grating the cucumber.'},
+   {id:'e-towel',name:'Clean kitchen towel or cheesecloth',basis:'implied',tip:'For squeezing the water out of the cucumber.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For mincing the garlic.'},
+   {id:'e-bowl',name:'Mixing bowl',basis:'implied'}
+  ],
+  steps:[
+   {id:'grate',title:'Grate the cucumber',text:'Grate the cucumber on the large holes of the box grater.',uses:[{row:1}],original:[1]},
+   {id:'squeeze',title:'Squeeze out the water',text:'Wrap the grated cucumber in the towel and squeeze hard until no more water comes out.',uses:[{row:1,words:'All, grated'}],tip:'This is what keeps the tzatziki thick. Watery cucumber makes it runny.',original:[1]},
+   {id:'mince',title:'Mince the garlic',text:'Mince the garlic very finely.',uses:[{row:2}],original:[2]},
+   {id:'mix',title:'Mix the tzatziki',text:'In the bowl, mix the Greek yogurt with the squeezed cucumber, the garlic, black pepper and vinegar. The recipe says no lemon and no mint.',uses:[{row:0},{row:1,words:'All, squeezed'},{row:2,words:'All, minced'},{row:3},{row:4}],original:[2]},
+   {id:'serve',title:'Serve with pita',text:'Serve the tzatziki with pita bread.',uses:[{row:5}],original:[3]}
+  ],
+  notes:[6]
+ },
+ 'fb-20261130-bacon-onion-jam':{
+  source:'i8r9l227gh',
+  description:'A sweet and savory jam of bacon, onions and tomatoes cooked down with thyme, brown sugar and bourbon.',
+  equipment:[
+   {id:'e-pot',name:'Large pot',basis:'stated'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For chopping the onions and tomatoes.'},
+   {id:'e-spoon',name:'Wooden spoon',basis:'implied',tip:'For stirring as the jam cooks down.'}
+  ],
+  steps:[
+   {id:'chop',title:'Chop the onions and tomatoes',text:'Chop the onions and the tomatoes so they are ready to go in the pot.',uses:[{row:1},{row:2}],original:[2]},
+   {id:'render',title:'Render the bacon',text:'Put the bacon in the large pot and cook it until its fat melts out into the pot.',uses:[{row:0}],tip:'Render means cooking slowly so the fat melts out. The recipe does not say whether to chop the bacon first; check the video.',original:[1]},
+   {id:'cook',title:'Cook the onions and tomatoes',text:'Add the onions, tomatoes, spices and fresh thyme to the bacon fat. Cook, stirring often, until the onions are soft.',uses:[{row:1,words:'All, chopped'},{row:2,words:'All, chopped'},{row:7},{row:3}],tip:'The recipe does not name the spices. Check the video.',original:[2]},
+   {id:'sweeten',title:'Add sugar, salt and bourbon',text:'Stir in the brown sugar, salt and bourbon.',uses:[{row:4},{row:5},{row:6}],original:[3]},
+   {id:'reduce',title:'Cook down into jam',text:'Keep cooking, stirring now and then, until the mixture cooks down into a thick, sticky jam.',uses:[],tip:'It is ready when most of the liquid is gone and a spoon dragged through leaves a clear path. Stir more often near the end so the sugar does not burn.',original:[3]}
+  ],
+  notes:[6]
+ },
+ 'fb-20261130-garlic-confit-tomatoes-burrata':{
+  source:'11p23e1l6jt',
+  description:'Grape tomatoes roasted at 450°F with oven-roasted garlic confit, topped with burrata and basil, served with crostini.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'stated'},
+   {id:'e-dish',name:'Small baking dish',basis:'implied',tip:'For roasting the garlic in olive oil.'},
+   {id:'e-skillet',name:'Oven-safe skillet',basis:'stated',tip:'The tomatoes and confit roast in it.'},
+   {id:'e-board',name:'Cutting board and bread knife',basis:'implied',tip:'For slicing the baguette.'}
+  ],
+  steps:[
+   {id:'peel',title:'Peel the garlic',text:'Break the garlic bulbs into cloves and peel every clove.',uses:[{row:0}],original:[1]},
+   {id:'confit',title:'Roast the garlic confit',text:'Put the peeled garlic in the small baking dish. Pour in olive oil, and add salt, thyme and rosemary. Roast about 1 hour, until the garlic is soft.',uses:[{row:0,words:'All, peeled'},{row:1},{row:2},{row:3},{row:4}],timers:[{id:'t0',label:'About 1 hour',min:3600,max:3600}],tip:'The recipe gives 450°F only for the tomatoes, not for the garlic. Check the video for the confit oven setting.',original:[1]},
+   {id:'preheat',title:'Heat the oven',text:'Set the oven to 450°F for the tomatoes.',uses:[],temp:{f:450,for:'oven'},original:[2]},
+   {id:'roast',title:'Roast the tomatoes',text:'Put the grape tomatoes in the oven-safe skillet and spoon the garlic confit over them. Roast 15–20 minutes at 450°F.',uses:[{row:5},{row:0,words:'The confit'}],temp:{f:450,for:'oven'},timers:[{id:'t0',label:'15–20 minutes',min:900,max:1200}],original:[2]},
+   {id:'top',title:'Top with burrata',text:'Set the burrata on top of the hot tomatoes. Season with black pepper and scatter on the basil leaves.',uses:[{row:6},{row:7},{row:8}],original:[3]},
+   {id:'crostini',title:'Make the crostini',text:'Slice the baguette and toast the slices until crisp. Rub each slice with garlic. Serve them with the tomatoes and burrata.',uses:[{row:9},{row:0,words:'A little, for rubbing'}],tip:'The recipe does not say how to toast them. Check the video.',original:[4]}
+  ],
+  notes:[7]
+ },
+ 'fb-20261130-roasted-garlic-bread':{
+  source:'se5c6tgux0',
+  description:'Bread rolls spread with roasted garlic mashed into butter, cream cheese, Parmesan and chives, then baked until browned.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'implied',tip:'The garlic roasts and the bread bakes. The recipe does not give an oven setting; check the video.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied'},
+   {id:'e-dish',name:'Small baking dish',basis:'implied',tip:'For roasting the garlic.'},
+   {id:'e-bowl',name:'Mixing bowl and fork',basis:'implied',tip:'For mashing the garlic into the spread.'},
+   {id:'e-sheet',name:'Baking sheet',basis:'implied'}
+  ],
+  steps:[
+   {id:'chop',title:'Chop the garlic',text:'Peel and chop the garlic. Put it in the small baking dish and drizzle it with oil.',uses:[{row:0},{row:1}],original:[1]},
+   {id:'roast',title:'Roast the garlic',text:'Roast the garlic until it is brown.',uses:[{row:0,words:'All, chopped'}],tip:'Watch it closely near the end. Brown garlic is sweet; burnt garlic is bitter.',original:[1]},
+   {id:'spread',title:'Make the spread',text:'Chop the chives. In the bowl, mash the roasted garlic, then mix in the butter, cream cheese, Parmesan and chives.',uses:[{row:0,words:'All, roasted'},{row:2},{row:3},{row:4},{row:5}],tip:'Soft butter and cream cheese mix in much more easily than cold.',original:[2]},
+   {id:'fill',title:'Spread on the bread',text:'Cut the bread rolls open and spread the garlic mixture over the cut sides. Set them on the baking sheet.',uses:[{row:6}],original:[3]},
+   {id:'bake',title:'Bake until browned',text:'Bake the bread until the top is browned.',uses:[],original:[3]}
+  ],
+  notes:[6]
+ },
+ 'fb-20261130-steak-pan-sauce':{
+  source:'2cx84x4c828',
+  description:'A quick sauce of butter, cream, balsamic and raw honey made in the steak pan while the steak rests.',
+  equipment:[
+   {id:'e-pan',name:'The pan the steak was cooked in',basis:'stated',tip:'Do not wash it. The browned bits in the pan flavor the sauce.'}
+  ],
+  steps:[
+   {id:'rest',title:'Rest the steak',text:'Move the cooked steak out of the pan to a plate and let it rest. Keep the pan on the stove.',uses:[],tip:'This recipe is only the sauce. Cook your steak first, in the way you like.',original:[1]},
+   {id:'add',title:'Add the sauce ingredients',text:'In the same pan, add a splash of water, a pat of butter, a little heavy cream, a touch of balsamic vinegar and the raw honey.',uses:[{row:0},{row:1},{row:2},{row:3},{row:4}],tip:'Scrape the browned bits off the bottom of the pan as the water hits it.',original:[2]},
+   {id:'simmer',title:'Simmer and swirl',text:'Let the sauce simmer, swirling the pan, until the butter melts and everything comes together.',uses:[],original:[3]},
+   {id:'pour',title:'Pour over the steak',text:'Pour the sauce over the rested steak and serve.',uses:[],original:[3]}
+  ],
+  notes:[6]
+ },
+ 'fb-20261130-crispy-sweet-potato-balls':{
+  source:'123c6x8tbn',
+  description:'Mashed sweet potato mixed with tapioca starch, rolled into small balls and fried crisp outside and chewy inside.',
+  equipment:[
+   {id:'e-masher',name:'Potato masher or fork',basis:'implied'},
+   {id:'e-bowl',name:'Mixing bowl',basis:'implied'},
+   {id:'e-pot',name:'Heavy pot for frying',basis:'implied',tip:'The balls are fried in oil.'},
+   {id:'e-spoon',name:'Slotted spoon',basis:'implied',tip:'For lifting the balls out of the oil.'},
+   {id:'e-airfryer',name:'Air fryer',basis:'stated',tip:'Only needed if you make the balls ahead and reheat them.'}
+  ],
+  steps:[
+   {id:'cook',title:'Cook the sweet potatoes',text:'Cook the sweet potatoes until they are completely soft.',uses:[{row:0}],tip:'The recipe does not say how to cook them. Check the video.',original:[1]},
+   {id:'mash',title:'Mash the sweet potatoes',text:'Scoop the cooked sweet potato into the bowl and mash it smooth.',uses:[{row:0,words:'All, cooked'}],original:[1]},
+   {id:'mix',title:'Mix in the starch',text:'Mix the tapioca starch and baking powder into the mash until it forms a soft dough.',uses:[{row:1},{row:2}],original:[1]},
+   {id:'shape',title:'Shape the balls',text:'Roll the dough into 3/4-inch balls.',uses:[],tip:'Keep them all the same size so they fry evenly.',original:[2]},
+   {id:'heat',title:'Heat the oil',text:'Heat the frying oil in the heavy pot.',uses:[{row:3}],tip:'The recipe does not give an oil temperature. Check the video.',original:[3]},
+   {id:'fry',title:'Fry until crisp',text:'Fry the balls 3–4 minutes, until crisp outside and chewy inside. Lift them out with the slotted spoon.',uses:[],timers:[{id:'t0',label:'3–4 minutes',min:180,max:240}],tip:'Fry a few at a time so they do not stick together.',original:[3]}
+  ],
+  notes:[4,7]
+ },
+ 'fb-20261130-carrot-retinol-salad':{
+  source:'a6rznmlvjh',
+  description:'Carrot ribbons tossed with jicama, radish, herbs and cashews in a ginger-sesame dressing with chili crunch.',
+  equipment:[
+   {id:'e-peeler',name:'Vegetable peeler',basis:'implied',tip:'For peeling the carrots into ribbons.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied'},
+   {id:'e-bowl',name:'Large salad bowl',basis:'implied'},
+   {id:'e-whisk',name:'Whisk and small bowl',basis:'stated',tip:'For whisking the dressing.'},
+   {id:'e-grater',name:'Fine grater',basis:'implied',tip:'For the ginger and garlic.'}
+  ],
+  steps:[
+   {id:'ribbon',title:'Peel the carrot ribbons',text:'Peel the carrots, then keep peeling along their length to make long, thin ribbons. Put them in the salad bowl.',uses:[{row:0}],original:[1]},
+   {id:'prep',title:'Cut the vegetables',text:'Chop the cilantro and slice the scallions. Peel the jicama and cut it into small, thin pieces. Slice the radish.',uses:[{row:1},{row:2},{row:3},{row:4}],original:[2]},
+   {id:'toss',title:'Toss the salad',text:'Add the cilantro, scallions, jicama, radish and roasted cashews to the carrots and toss.',uses:[{row:1,words:'All, chopped'},{row:2,words:'All, sliced'},{row:3,words:'All, cut'},{row:4,words:'All, sliced'},{row:5}],original:[2]},
+   {id:'aromatics',title:'Grate ginger and garlic',text:'Peel and finely grate the fresh ginger and the garlic. Squeeze the juice from the citrus.',uses:[{row:6},{row:7},{row:8}],original:[3]},
+   {id:'whisk',title:'Whisk the dressing',text:'In the small bowl, whisk the ginger, garlic and citrus juice with the sesame oil, rice wine vinegar, soy sauce, maple syrup and garlic chili crunch.',uses:[{row:6,words:'All, grated'},{row:7,words:'All, grated'},{row:8,words:'All, juiced'},{row:9},{row:10},{row:11},{row:12},{row:13}],original:[3]},
+   {id:'dress',title:'Dress the salad',text:'Pour the dressing over the salad and toss. Add your protein on top if you like.',uses:[{row:14}],original:[4]}
+  ],
+  notes:[7]
+ },
+ 'fb-20261130-texas-roadhouse-rolls':{
+  source:'1wqvizldglq',
+  description:'Soft copycat Texas Roadhouse yeast rolls baked at 350°F and served with whipped cinnamon butter.',
+  equipment:[
+   {id:'e-bowl',name:'Large mixing bowl',basis:'implied'},
+   {id:'e-measure',name:'Measuring cups',basis:'implied'},
+   {id:'e-pan',name:'Baking pan or sheet',basis:'implied',tip:'For the shaped rolls.'},
+   {id:'e-oven',name:'Oven',basis:'stated'},
+   {id:'e-mixer',name:'Mixer or whisk',basis:'implied',tip:'For whipping the cinnamon butter.'}
+  ],
+  conflicts:[{text:'The video shows 2.5 cups of flour on screen. The recipe notes that is a typo; this guide uses 3.5 cups.'}],
+  steps:[
+   {id:'warm',title:'Warm the milk',text:'Warm the milk until it feels warm, not hot, on your wrist. Melt the butter for the dough.',uses:[{row:2},{row:4}],tip:'Hot milk can kill the yeast. Warm is enough. Keep some butter back: the cinnamon spread uses softened butter.',original:[1]},
+   {id:'mix',title:'Mix the wet ingredients',text:'In the large bowl, mix the warm milk with the instant yeast, sugar, melted butter, egg and salt.',uses:[{row:2,words:'All, warmed'},{row:1},{row:3},{row:4,words:'Melted, for the dough'},{row:5},{row:6}],original:[1]},
+   {id:'flour',title:'Add the flour',text:'Add the flour ({0}) and stir until a shaggy dough forms.',uses:[{row:0,share:1}],original:[1]},
+   {id:'knead',title:'Knead the dough',text:'Turn the dough onto a lightly floured counter and knead it.',uses:[],tip:'The recipe does not give a kneading time. Kneaded dough feels smooth and springs back when you press it.',original:[2]},
+   {id:'rise',title:'Let it rise',text:'Put the dough back in the bowl, cover it and let it rise.',uses:[],tip:'The recipe does not give a rise time. Check the video. Dough usually rises until it looks puffy and about doubled.',original:[2]},
+   {id:'shape',title:'Shape the rolls',text:'Shape the risen dough into rolls. Set them on the baking pan.',uses:[],original:[2]},
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven to 350°F while the rolls rise again.',uses:[],temp:{f:350,for:'oven'},original:[3]},
+   {id:'rise2',title:'Let the rolls rise again',text:'Cover the shaped rolls and let them rise again.',uses:[],original:[2]},
+   {id:'bake',title:'Bake the rolls',text:'Bake 15–18 minutes at 350°F.',uses:[],temp:{f:350,for:'oven'},timers:[{id:'t0',label:'15–18 minutes',min:900,max:1080}],original:[3]},
+   {id:'butter',title:'Whip the cinnamon butter',text:'Whip softened butter with cinnamon and vanilla extract until fluffy. Serve it with the warm rolls.',uses:[{row:4,words:'Softened, for the spread'},{row:7},{row:8}],original:[4]}
+  ],
+  notes:[7]
  }
 };
