@@ -441,5 +441,201 @@ export const VIDEO_GUIDES={
   ],
   before:[7],
   notes:[6]
+ },
+ 'fb-20261130-smores-cups':{
+  source:'1ouaxkdzr6v',
+  description:'Bite-size graham crumb cups made in a mini muffin tin, topped with a toasted marshmallow and Hershey\'s chocolate.',
+  equipment:[
+   {id:'e-tin',name:'Mini muffin tin (24-cup)',basis:'stated'}
+  ],
+  steps:[
+   {id:'crust',title:'Press in the crust',text:'Press graham cracker crumbs into each cup of the mini muffin tin to make a little crust.',uses:[{row:0}],tip:'The summary does not say what holds the crumbs together. The full recipe is offered in the video\'s comments.',original:[1]},
+   {id:'marshmallow',title:'Add and toast the marshmallows',text:'Set a large marshmallow in each cup, then toast the marshmallows.',uses:[{row:1}],tip:'The summary does not say how to toast them. Watch closely; marshmallows go from golden to burnt fast.',original:[2]},
+   {id:'chocolate',title:'Top with chocolate',text:'Top each cup with a piece of Hershey\'s chocolate bar.',uses:[{row:2}],original:[3]}
+  ],
+  notes:[6]
+ },
+ 'fb-20261130-air-fryer-smores-pie':{
+  source:'xs8sw6znsn',
+  description:'Little s\'mores pies of chocolate chip cookie dough, chocolate and marshmallow, cooked in foil cups in the air fryer.',
+  equipment:[
+   {id:'e-airfryer',name:'Air fryer',basis:'stated'},
+   {id:'e-cups',name:'Small foil cups',basis:'stated'}
+  ],
+  steps:[
+   {id:'press',title:'Press in the dough',text:'Press chocolate chip cookie dough into the small foil cups.',uses:[{row:0}],original:[1]},
+   {id:'fill',title:'Add chocolate and marshmallows',text:'Add chocolate pieces and marshmallows to each cup.',uses:[{row:2},{row:1}],original:[2]},
+   {id:'airfry',title:'Air fry until set',text:'Set the cups in the air fryer basket and air fry until the cookie is set. The marshmallow stays gooey inside.',uses:[],tip:'The summary gives no air fryer temperature or time. Check the video before you start.',original:[3]}
+  ],
+  notes:[6]
+ },
+ 'fb-20261130-grand-marnier-souffle':{
+  source:'1zntetlgqq9',
+  description:'A Grand Marnier soufflé: eggs tempered into a hot base, lightened with whipped egg whites and baked in ramekins.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'implied',tip:'The soufflés bake.'},
+   {id:'e-ramekins',name:'Ramekins',basis:'stated'},
+   {id:'e-saucepan',name:'Saucepan',basis:'implied',tip:'For the hot base.'},
+   {id:'e-mixer',name:'Mixer or whisk and a clean bowl',basis:'implied',tip:'For whipping the egg whites.'},
+   {id:'e-spatula',name:'Rubber spatula',basis:'implied',tip:'For folding gently.'}
+  ],
+  unplaced:[{row:1,reason:'The summary does not say when the Grand Marnier goes in. Check the video.'}],
+  steps:[
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven. The summary gives no temperature; use the one in the video.',uses:[],original:[3]},
+   {id:'temper',title:'Temper the eggs',text:'Add the eggs to the hot base slowly, a little at a time, stirring the whole time so they do not scramble.',uses:[{row:0}],tip:'The base itself is shown in the video. The summary does not say whether whole eggs or only yolks go in here; the egg whites are whipped for the next step.',original:[1]},
+   {id:'whip',title:'Whip the egg whites',text:'Whip the egg whites in a clean bowl.',uses:[{row:0,words:'The whites'}],tip:'Any speck of yolk or grease in the bowl stops the whites from whipping up.',original:[2]},
+   {id:'fold',title:'Fold in the whites',text:'Gently fold the whipped egg whites into the base.',uses:[],tip:'Fold with a spatula: cut down through the middle, sweep along the bottom and turn it over. Stirring knocks the air out.',original:[2]},
+   {id:'bake',title:'Bake in ramekins',text:'Spoon the mixture into the ramekins and bake until risen and airy.',uses:[],tip:'Keep the oven door shut while they rise. The summary gives no bake time; check the video.',original:[3]}
+  ],
+  notes:[6,7]
+ },
+ 'fb-20261130-sticky-toffee-pudding':{
+  source:'1hcy5d87ejf',
+  description:'Fallow\'s sticky toffee pudding: a suet and muscovado sponge soaked in a cream and dark muscovado caramel with a touch of soy.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'stated'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For chopping the dates.'},
+   {id:'e-bowl',name:'Heatproof bowl',basis:'implied',tip:'For steeping the dates in hot coffee.'},
+   {id:'e-pan',name:'Baking pan',basis:'implied',tip:'The summary does not name the pan or its size.'},
+   {id:'e-saucepan',name:'Saucepan',basis:'implied',tip:'For the caramel.'},
+   {id:'e-skewer',name:'Skewer or fork',basis:'implied',tip:'For pricking the sponge.'}
+  ],
+  steps:[
+   {id:'chop',title:'Chop the dates',text:'Chop the dates.',uses:[{row:0}],original:[1]},
+   {id:'steep',title:'Steep the dates',text:'Put the chopped dates in a heatproof bowl. Pour in hot brewed coffee, add the vanilla and let them steep for at least 30 minutes.',uses:[{row:0,words:'All, chopped'},{row:1},{row:2}],timers:[{id:'t0',label:'30 minutes',min:1800,max:1800}],original:[1]},
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven to 170°C (338°F).',uses:[],temp:{f:338,for:'oven'},original:[2]},
+   {id:'sponge',title:'Make the sponge batter',text:'Make the sponge batter with the beef suet and light muscovado sugar, then pour it into the baking pan.',uses:[{row:3},{row:4}],tip:'The summary does not list the flour, eggs or leavening, or say how the steeped dates go in. Follow the video for the batter.',original:[2]},
+   {id:'bake',title:'Bake the sponge',text:'Bake about 55 minutes at 170°C (338°F).',uses:[],temp:{f:338,for:'oven'},timers:[{id:'t0',label:'55 minutes',min:3300,max:3300}],original:[2]},
+   {id:'caramel',title:'Make the caramel',text:'In a saucepan, make a caramel of heavy cream, dark muscovado sugar and a touch of soy sauce.',uses:[{row:5},{row:6},{row:7}],tip:'Hot caramel burns badly. Stir with a long spoon and keep your hands clear.',original:[3]},
+   {id:'soak',title:'Soak the sponge',text:'Prick the sponge all over with a skewer or fork. Pour the caramel over it so it soaks in.',uses:[],original:[4]},
+   {id:'serve',title:'Serve',text:'Serve with clotted cream and flaky salt.',uses:[{row:8},{row:9}],original:[5]}
+  ],
+  notes:[8,9]
+ },
+ 'fb-20261130-upside-down-smores-pie':{
+  source:'17p4od340gc',
+  description:'A layered s\'mores pie: graham crust, a melted dark chocolate layer, whipped marshmallow and whipped cream on top.',
+  equipment:[
+   {id:'e-pan',name:'Pie pan',basis:'implied',tip:'The summary says "the pan" without a size.'},
+   {id:'e-bowl',name:'Heatproof bowl',basis:'implied',tip:'For melting the chocolate.'},
+   {id:'e-mixer',name:'Mixer or whisk',basis:'implied',tip:'For whipping the cream.'}
+  ],
+  steps:[
+   {id:'crush',title:'Crush the graham crackers',text:'Crush the graham crackers into crumbs.',uses:[{row:0}],tip:'A zip-top bag and a rolling pin work well.',original:[1]},
+   {id:'crust',title:'Press in the crust',text:'Press the crumbs into the pan to make a crust, and crumble some more around the edges.',uses:[{row:0,words:'All, crushed'}],tip:'The summary does not say what binds the crust. Check the video.',original:[1]},
+   {id:'melt',title:'Melt the chocolate',text:'Melt the dark chocolate.',uses:[{row:1}],tip:'Melt it gently, in short bursts in the microwave or over low heat, stirring often so it does not scorch.',original:[2]},
+   {id:'base',title:'Pour the chocolate layer',text:'Pour the melted chocolate into the crust as the base layer.',uses:[{row:1,words:'All, melted'}],original:[2]},
+   {id:'fluff',title:'Add the marshmallow layer',text:'Pour the whipped marshmallow fluff over the chocolate and spread it out.',uses:[{row:2}],original:[3]},
+   {id:'whip',title:'Whip the cream',text:'Whip the heavy whipping cream.',uses:[{row:3}],tip:'Stop when it holds soft peaks. Going too far turns it grainy.',original:[4]},
+   {id:'top',title:'Top with whipped cream',text:'Spread the whipped cream over the top of the pie.',uses:[{row:3,words:'All, whipped'}],original:[4]}
+  ],
+  notes:[7,8]
+ },
+ 'fb-20261130-honey-marshmallow-fluff':{
+  source:'lluzh9k8pw',
+  description:'Homemade marshmallow fluff whipped from bloomed gelatin and hot honey syrup, kept in a jar in the fridge.',
+  equipment:[
+   {id:'e-mixer',name:'Stand mixer',basis:'stated'},
+   {id:'e-saucepan',name:'Saucepan',basis:'implied',tip:'For heating the honey syrup.'},
+   {id:'e-thermometer',name:'Candy thermometer',basis:'implied',tip:'The syrup is heated to a set temperature; a thermometer is the way to check it.'},
+   {id:'e-jar',name:'Jar with lid',basis:'stated'}
+  ],
+  unplaced:[{row:3,reason:'The summary does not say when the vanilla goes in. Check the video.'}],
+  steps:[
+   {id:'bloom',title:'Bloom the gelatin',text:'Pour the water into the stand mixer bowl and sprinkle the gelatin over it. Let it sit and bloom.',uses:[{row:1},{row:0}],tip:'Blooming means the gelatin soaks up the water and turns spongy.',original:[1]},
+   {id:'syrup',title:'Heat the honey syrup',text:'Heat the honey syrup in a saucepan to about 240°F.',uses:[{row:2}],tip:'Hot syrup climbs fast near the end. Watch the thermometer and keep children back.',original:[2]},
+   {id:'whip',title:'Whip in the hot syrup',text:'With the mixer running, pour the hot syrup into the gelatin. Whip until thick and pale.',uses:[],tip:'Pour the syrup down the side of the bowl, away from the whisk, so it does not splash.',original:[3]},
+   {id:'store',title:'Store in the fridge',text:'Spoon the fluff into a jar, close it and store it in the fridge.',uses:[],original:[4]}
+  ],
+  notes:[7,8]
+ },
+ 'fb-20261130-ramsay-raspberry-lemon-cheesecake':{
+  source:'16v2bmispxc',
+  description:'Gordon Ramsay\'s New York cheesecake: cream cheese, sugar and eggs scented with raspberries and lemon, baked in a cake tin.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'implied',tip:'The cheesecake bakes.'},
+   {id:'e-tin',name:'Cake tin',basis:'stated'},
+   {id:'e-mixer',name:'Mixer or sturdy spoon and a large bowl',basis:'implied',tip:'For creaming the cheese and sugar.'}
+  ],
+  steps:[
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven. The summary gives no temperature; use the one in the video.',uses:[],original:[3]},
+   {id:'cream',title:'Cream the cheese and sugar',text:'Beat the cream cheese and sugar together until smooth and creamy.',uses:[{row:0},{row:1}],tip:'Soft, room-temperature cream cheese creams without lumps.',original:[1]},
+   {id:'eggs',title:'Add the eggs',text:'Add the eggs and mix them in.',uses:[{row:2}],tip:'Mix just until each egg disappears. Beating hard adds air, which can crack the top.',original:[2]},
+   {id:'flavor',title:'Add raspberries and lemon',text:'Scent the batter with the raspberries and lemon.',uses:[{row:3},{row:4}],tip:'The summary does not say whether the lemon goes in as zest or juice. Check the video.',original:[2]},
+   {id:'bake',title:'Pour and bake',text:'Pour the batter into the cake tin and bake.',uses:[],tip:'The summary gives no bake time and does not describe a crust. Check the video before you start.',original:[3]}
+  ],
+  notes:[6,7]
+ },
+ 'fb-20261130-layered-peppermint-brownies':{
+  source:'q0w1z52ef3',
+  description:'Fudgy brownies under peppermint cream cheese frosting, swirled dark and white chocolate ganache and crushed candy canes.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'implied',tip:'The brownie base bakes.'},
+   {id:'e-pan',name:'Baking pan',basis:'implied',tip:'The summary does not name the pan or its size.'},
+   {id:'e-mixer',name:'Mixer or sturdy spoon and a bowl',basis:'implied',tip:'For the frosting.'},
+   {id:'e-saucepan',name:'Small saucepan',basis:'implied',tip:'For heating the cream for the ganache.'},
+   {id:'e-bowls',name:'Two heatproof bowls',basis:'implied',tip:'One for the dark ganache, one for the white.'}
+  ],
+  steps:[
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven. The summary gives no temperature; use the one in the video.',uses:[],original:[1]},
+   {id:'brownie',title:'Bake the brownie base',text:'Spread the fudgy brownie batter in the pan and bake it.',uses:[{row:0}],tip:'The summary gives no bake time. Check the video.',original:[1]},
+   {id:'cool',title:'Cool the brownie',text:'Let the brownie base cool.',uses:[],tip:'Let it cool all the way. Frosting melts on a warm brownie.',original:[1]},
+   {id:'frosting',title:'Make the peppermint frosting',text:'Beat the cream cheese with the peppermint extract to make the peppermint cream cheese frosting.',uses:[{row:1},{row:2}],tip:'Only cream cheese and peppermint extract are listed. Check the video for the rest of the frosting.',original:[2]},
+   {id:'spread',title:'Spread the frosting',text:'Spread the frosting over the cooled brownie.',uses:[],original:[2]},
+   {id:'ganache',title:'Make the two ganaches',text:'Make a dark chocolate ganache and a white chocolate ganache with the heavy cream, keeping the two apart.',uses:[{row:3},{row:4},{row:5}],tip:'Ganache is chocolate melted into hot cream and stirred until smooth. The summary does not say how the cream is split between the two.',original:[3]},
+   {id:'swirl',title:'Swirl on the ganache',text:'Spoon both ganaches over the frosting and swirl them together with a knife.',uses:[],original:[3]},
+   {id:'candy',title:'Add the candy canes',text:'Crush the candy canes and sprinkle them over the top.',uses:[{row:6}],original:[3]},
+   {id:'chill',title:'Chill the brownies',text:'Chill the brownies.',uses:[],tip:'The summary gives no chill time. Chilled layers cut cleaner.',original:[4]},
+   {id:'cut',title:'Cut the brownies',text:'Cut the chilled brownies into pieces.',uses:[],tip:'Wipe the knife clean between cuts for neat layers.',original:[4]}
+  ],
+  notes:[7]
+ },
+ 'fb-20261130-smores-cookie-bars':{
+  source:'1lvvyhu5kb0',
+  description:'Bar cookies layered with cookie dough, graham crackers, chocolate chips and marshmallows, baked in one pan and cut.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'implied',tip:'The bars bake.'},
+   {id:'e-pan',name:'Baking pan',basis:'stated',tip:'The summary does not give the pan size.'}
+  ],
+  steps:[
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven. The summary gives no temperature; use the one in the video.',uses:[],original:[2]},
+   {id:'dough',title:'Press in the cookie dough',text:'Press the cookie dough into the pan as the bottom layer.',uses:[{row:0}],original:[1]},
+   {id:'layers',title:'Add the other layers',text:'Layer the graham crackers over the dough, then the chocolate chips, then the marshmallows.',uses:[{row:3},{row:1},{row:2}],original:[1]},
+   {id:'bake',title:'Bake',text:'Bake the bars.',uses:[],tip:'The summary gives no bake time. Check the video.',original:[2]},
+   {id:'cut',title:'Cut into bars',text:'Cut into bars.',uses:[],tip:'Let them cool a little first; hot marshmallow pulls and sticks to the knife.',original:[2]}
+  ],
+  notes:[5]
+ },
+ 'fb-20261130-skillet-cookie-hersheys-kitkat':{
+  source:'1g3omgsi4jy',
+  description:'One big chocolate chip cookie baked in a cast-iron skillet, half topped with Hershey\'s bars and half with KitKats.',
+  equipment:[
+   {id:'e-oven',name:'Oven',basis:'implied',tip:'The cookie bakes.'},
+   {id:'e-skillet',name:'Cast-iron skillet',basis:'stated'},
+   {id:'e-mitt',name:'Oven mitt',basis:'implied',tip:'The cast-iron handle gets very hot.'}
+  ],
+  steps:[
+   {id:'preheat',title:'Heat the oven',text:'Heat the oven. The summary gives no temperature; use the one in the video.',uses:[],original:[3]},
+   {id:'press',title:'Press in the dough',text:'Press the chocolate chip cookie dough into the cast-iron skillet in an even layer.',uses:[{row:0}],original:[1]},
+   {id:'top',title:'Add the candy bars',text:'Top half of the dough with Hershey\'s bars and the other half with KitKat bars.',uses:[{row:1},{row:2}],original:[2]},
+   {id:'bake',title:'Bake the cookie',text:'Bake the skillet cookie.',uses:[],tip:'The summary gives no bake time. Check the video.',original:[3]},
+   {id:'serve',title:'Serve warm',text:'Serve it warm, straight from the skillet, by the spoonful.',uses:[],tip:'Use an oven mitt; the skillet stays hot long after it leaves the oven.',original:[3]}
+  ],
+  notes:[6]
+ },
+ 'fb-20261130-glycine-sleep-jello':{
+  source:'i3jq3kzv55',
+  description:'Ben Greenfield\'s homemade gelatin made with glycine and berry essential amino acids, chilled and eaten at night.',
+  equipment:[
+   {id:'e-saucepan',name:'Saucepan',basis:'implied',tip:'For making the gelatin.'},
+   {id:'e-dish',name:'Dish or small containers',basis:'implied',tip:'For setting the gelatin in the fridge.'}
+  ],
+  steps:[
+   {id:'gelatin',title:'Make the gelatin',text:'Make a homemade gelatin with the gelatin and glycine.',uses:[{row:0},{row:1}],tip:'The summary does not say which liquid or how much. Check the video.',original:[1]},
+   {id:'aminos',title:'Stir in the amino acids',text:'Stir in the berry essential amino acids.',uses:[{row:2}],original:[2]},
+   {id:'chill',title:'Chill until set',text:'Pour the mixture into a dish or small containers and chill until set.',uses:[],original:[3]},
+   {id:'eat',title:'Eat at night',text:'Eat it at night.',uses:[],original:[3]}
+  ],
+  notes:[5,7,8]
  }
 };
