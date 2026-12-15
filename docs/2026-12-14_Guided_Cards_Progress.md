@@ -1,0 +1,51 @@
+# Guided Recipe Cards — progress
+
+Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file, the brief and `git log`.
+
+- **Work happens in:** worktree `~/Personal-Apps/grocery-tracker-cook` on branch `guided-cards` (the Mac checkout
+  `~/Personal-Apps/grocery-tracker` stays on `main`). `node_modules` there is a symlink to the main checkout's
+  (excluded in `.git/info/exclude`).
+- **Browser walks:** Playwright from `~/Personal-Apps/boundless-neon/node_modules/playwright/index.mjs`, `dist/`
+  served under `/grocery-tracker/`.
+
+## Current
+
+| Field | Value |
+|---|---|
+| Stage | 0 done → Stage 1 next |
+| Last commit | see `git log -1` on `guided-cards` |
+| Tests | 113 of 113 (baseline 112 + pre-sprint backup test) |
+| Recipes with authored guides | 0 of 124 |
+| Photos | 0 hero · 0 technique |
+| Blockers | none |
+| Next action | Stage 1: `guide-model.js` parser + tests |
+
+## Stage log
+
+### Stage 0 — 2026-12-14
+- Local `main` was at `f320dd0`; fast-forwarded to `origin/main` `eb138df` (no local changes, only untracked
+  `.DS_Store` and `local-playwright-results/`).
+- **The two 12-12 commits are missing.** `origin/main` has no "Shopping list: one checkbox behavior…" commit.
+  `~/Downloads/2026-12-12_Grocery_Checkbox_And_Refresh_v2.patch` does not exist. `~/Downloads/grocery-fix-1212b`
+  and `~/Downloads/grocery-fix-1212` are fresh clones at `eb138df` with clean status, no stash, no other branch
+  and a reflog of only the clone. Per the brief: the checkbox fix is not rebuilt; the network-first service
+  worker is built in Stage 6 (done earlier if Release A needs it — see Decisions).
+- Baseline: `npm test` 112 of 112 at `eb138df`.
+- Facts table re-checked against the code: 12 starter, 12 Healthy (incl. the two 12-12 enchilada recipes),
+  10 AIP, 84 Saved Videos (12 Full, 49 Ingredients, 23 Partial), 6 Family = 124. 485 numbered steps, 2–9 per
+  recipe, every regular recipe has numbered lines. 65 recipes state no amounts; 103 have at least one
+  `| taste |`. Cache is `grocery-v10-enchiladas`. All rows match.
+- Pre-sprint backup fixture: `tests/fixtures/backup-2026-12-14-pre-guided-cards.json`, built by
+  `tests/fixtures/make-pre-guided-fixture.mjs` from `eb138df` code (synthetic, `test:true`; every state field,
+  an edited built-in recipe, a hand-added recipe, Family checklists, a receipt batch). Test
+  `tests/pre-guided-backup.test.mjs` — proven to fail when `validate()` was deliberately broken, then restored.
+
+## Decisions and notes
+- Fixture maker runs `initializeInventory` + `refreshRecipeLines` before saving, because the app runs both on
+  every load and save; without them the fixture was a state the app never writes.
+
+## Recipes done (authored guides)
+_none yet_
+
+## Photos done
+_none yet_
