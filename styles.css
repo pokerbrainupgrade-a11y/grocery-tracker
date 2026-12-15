@@ -154,7 +154,8 @@ h3.cook-heading{font-size:clamp(22px,5.4vw,28px);margin:4px 0 12px}
 .cook-description{font-size:18px;line-height:1.55;margin:0 0 14px}
 .cook-photo{margin:0 0 18px}.cook-photo img,.cook-photo .cook-media{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:var(--soft)}
 .cook-photo-card img{object-fit:contain;max-height:340px;background:var(--white);border:1px solid var(--line)}
-.cook-step-photo img{aspect-ratio:3/2}
+.cook-step-photo img{aspect-ratio:16/9;max-height:min(30vh,240px)}
+.cook-photo:not(.cook-step-photo):not(.cook-photo-card) img{max-height:min(38vh,360px)}
 .cook-credit{margin:6px 2px 0;font-size:11px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
 .cook-facts{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:0 0 16px;font-size:16px}.cook-facts li{display:inline-flex;align-items:center;gap:6px}.cook-facts .icon{width:20px;height:20px;color:var(--accent)}
 .cook-note,.cook-warning{margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px;line-height:1.55}
