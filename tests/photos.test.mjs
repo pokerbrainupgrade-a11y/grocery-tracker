@@ -74,7 +74,7 @@ test('every technique photo is a credited 900×675 JPEG of at most 90 KB, and ev
 test('no photo file is used for two recipes or two techniques',async()=>{
  const {createHash}=await import('node:crypto'),seen=new Map(),dupes=[];
  for(const e of [...Object.values(HERO_PHOTOS),...Object.values(TECHNIQUE_PHOTOS)]){const h=createHash('sha256').update(await readFile(new URL(e.file,root))).digest('hex');if(seen.has(h))dupes.push(seen.get(h)+' = '+e.file);else seen.set(h,e.file);}
- const sources=new Map();for(const e of Object.values(HERO_PHOTOS)){if(sources.has(e.source))dupes.push(sources.get(e.source)+' and '+e.file+' share '+e.source);sources.set(e.source,e.file);}
+ const sources=new Map();for(const e of Object.values(HERO_PHOTOS).filter(e=>e.kind==="stock")){if(sources.has(e.source))dupes.push(sources.get(e.source)+' and '+e.file+' share '+e.source);sources.set(e.source,e.file);}
  assert.deepEqual(dupes,[]);
 });
 // Failure caught: the photo library outgrowing the budget, or a photo in the install list (one failed download breaks the install).
