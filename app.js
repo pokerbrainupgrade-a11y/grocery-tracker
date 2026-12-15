@@ -17,6 +17,7 @@ import {recipeMedia,renderRecipeTile} from './recipe-view.js';
 import {formatQuantity} from './units.js';
 import {cleanSessions} from './cook-session.js';
 import {mountCook,cookLabel,inProgress} from './cook-view.js';
+import {photoFor} from './photo-credits.js';
 const $=id=>document.getElementById(id),uid=()=>crypto.randomUUID(),money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
 let state,blocked=false,editing=null,editPhoto='',editingRecipe=null,tab='list',tile=false,focus=false,installPrompt,undo;
 const recipeServings=new Map(),selectedRecipes=new Set();
@@ -69,7 +70,7 @@ function renderRecipeSelection(){
 function renderRecipeDetail(r){
  const content=$('recipe-dialog-content');content.replaceChildren();
  const photo=recipeMedia(r,'recipe-media recipe-detail-photo'),body=el('div',undefined,'recipe-detail-body');
- body.append(el('p',photo.className.includes('recipe-media-fallback')?'Your own recipe.':'AI-generated serving inspiration.','caption photo-credit'));
+ body.append(el('p',photo.dataset.credit||(photo.className.includes('recipe-media-fallback')?'Your own recipe.':'AI-generated illustration.'),'caption photo-credit'));
  const heading=el('h2',r.name);heading.id='recipe-dialog-title';body.append(heading);
  const category=el('span',r.recipeCategory||recipeProtein(r),'recipe-category');category.dataset.protein=recipeProtein(r);body.append(category);if(r.dietaryLabel)body.append(el('span',r.dietaryLabel,'dietary-label'));
  const cookStart=btn(cookLabel(r,state.cookSessions),()=>{$('recipe-dialog').close();cook.open(r);},'cook-start');cookStart.setAttribute('aria-label',cookLabel(r,state.cookSessions)+' — '+r.name);body.append(cookStart);
@@ -155,7 +156,7 @@ $('family-search').addEventListener('input',renderFamily);
 const inventoryUI=mountInventory({root:$('pantry-items'),getState:()=>state,change,message});
 const plannerUI=mountPlanner({root:$('planner-root'),getState:()=>state,change,message,openRecipe});
 // Guided cooking card: saves only state.cookSessions, through the same store and queue; never re-renders the screen.
-const cook=mountCook({getState:()=>state,save:fn=>change(fn,'',false),findRecipe:id=>state.recipes.find(r=>r.id===id)||FAMILY_RECIPES.find(r=>r.id===id),media:recipeMedia,copyText:copyOrShow});
+const cook=mountCook({getState:()=>state,save:fn=>change(fn,'',false),findRecipe:id=>state.recipes.find(r=>r.id===id)||FAMILY_RECIPES.find(r=>r.id===id),media:recipeMedia,copyText:copyOrShow,photoFor});
 $('cook-dialog').addEventListener('close',()=>render());
 addRecipeRow();
 render();

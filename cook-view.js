@@ -78,7 +78,7 @@ export function mountCook({doc=document,getState,save,findRecipe,media,copyText,
   const p=photoFor(recipe,kind);
   if(p){const fig=el('figure',undefined,'cook-photo'),img=el('img');img.src=p.src;img.alt=p.alt;img.decoding='async';fig.append(img);if(p.credit)fig.append(el('figcaption',p.credit,'cook-credit'));return fig;}
   if(isFamily(recipe)){const fig=el('figure',undefined,'cook-photo cook-photo-card'),img=el('img');img.src=recipe.photos[0].src;img.alt=recipe.name+' — original handwritten card';fig.append(img,el('figcaption','Original handwritten card','cook-credit'));return fig;}
-  const m=media(recipe,'recipe-media cook-media');if(m.classList.contains('recipe-media-fallback'))return '';const fig=el('figure',undefined,'cook-photo');fig.append(m,el('figcaption','AI-generated serving inspiration','cook-credit'));return fig;
+  const m=media(recipe,'recipe-media cook-media');if(m.classList.contains('recipe-media-fallback'))return '';const fig=el('figure',undefined,'cook-photo');fig.append(m,el('figcaption','AI-generated illustration','cook-credit'));return fig;
  }
  function primary(text,fn,label){const b=btn(text,fn,'cook-primary');if(label)b.setAttribute('aria-label',label);return b;}
  function navBack(text,fn){return btn(text,fn,'secondary cook-back');}
@@ -183,7 +183,7 @@ export function mountCook({doc=document,getState,save,findRecipe,media,copyText,
   const list=steps(),n=stepIndex();if(n<0){session.step=list[0]?.id;return stepView();}
   const s=list[n],view=resolveStep(recipe,s,multiplier());
   body.append(segments(list,s.id),el('p','Step '+(n+1)+' of '+list.length+(session.done.includes(s.id)?' · done':''),'cook-step-count'));
-  if(s.photo){const p=photoFor(recipe,'technique',s.photo);if(p){const fig=el('figure',undefined,'cook-photo cook-step-photo'),img=el('img');img.src=p.src;img.alt=p.alt;img.decoding='async';fig.append(img);if(p.credit)fig.append(el('figcaption',p.credit,'cook-credit'));body.append(fig);}}
+  {const p=photoFor(recipe,'technique',s.photo,s.id);if(p){const fig=el('figure',undefined,'cook-photo cook-step-photo'),img=el('img');img.src=p.src;img.alt=p.alt;img.decoding='async';fig.append(img);if(p.credit)fig.append(el('figcaption',p.credit,'cook-credit'));body.append(fig);}}
   const tools=el('div',undefined,'cook-step-tools');tools.append(btn('All ingredients',()=>openSheet('ingredients'),'secondary cook-tool'),btn('Cooking terms',()=>openSheet('terms'),'secondary cook-tool'));body.append(tools);
   body.append(heading(s.title,'h3'));
   const text=el('p',undefined,'cook-step-text');
@@ -292,11 +292,11 @@ export function mountCook({doc=document,getState,save,findRecipe,media,copyText,
   let focus=null;
   if(kind==='ingredients'){focus=el('h2','All ingredients','cook-heading');focus.tabIndex=-1;sheetBody.append(focus);ingredientList(sheetBody);}
   if(kind==='terms')focus=renderTermList(sheetBody,doc,{onPick:id=>openSheet('term',id)});
-  if(kind==='term')focus=renderTerm(sheetBody,id,doc,{onList:()=>openSheet('terms')});
+  if(kind==='term')focus=renderTerm(sheetBody,id,doc,{onList:()=>openSheet('terms'),photo:photoFor(recipe,'term',id)});
   if(!sheet.open)sheet.showModal();sheet.scrollTop=0;focus?.focus({preventScroll:true});
  }
  sheet.addEventListener('close',()=>{if(session&&session.view==='ingredients')draw();});
- function preload(){for(const kind of ['hero']){const p=photoFor(recipe,kind);if(p){const img=new win.Image();img.src=p.src;}}for(const s of guide.steps)if(s.photo){const p=photoFor(recipe,'technique',s.photo);if(p){const img=new win.Image();img.src=p.src;}}}
+ function preload(){for(const kind of ['hero']){const p=photoFor(recipe,kind);if(p){const img=new win.Image();img.src=p.src;}}for(const s of guide.steps){const p=photoFor(recipe,'technique',s.photo,s.id);if(p){const img=new win.Image();img.src=p.src;}}}
 
  // Resume any timers left running from an earlier visit.
  if(runningTimers(getState().cookSessions,now()).length){onTick();startTicker();}

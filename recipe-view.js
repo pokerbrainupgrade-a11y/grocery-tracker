@@ -1,9 +1,11 @@
 import {icon} from './ui.js';
 import {recipeProtein} from './recipe-metadata.js';
 import {PHOTO_ATLASES,RECIPE_ART} from './recipe-art.js';
+import {heroPhoto} from './photo-credits.js';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 export function recipeMedia(recipe,cls='recipe-media'){
- const frame=el('div',undefined,cls),art=RECIPE_ART[recipe.id];
+ const frame=el('div',undefined,cls),art=RECIPE_ART[recipe.id],photo=heroPhoto(recipe.id);
+ if(photo){const img=el('img',undefined,'recipe-photo-img');img.src=photo.src;img.alt=photo.alt;img.loading='lazy';img.decoding='async';frame.classList.add('recipe-media-photo');frame.dataset.credit=photo.credit;frame.append(img);return frame;}
  if(!art){frame.classList.add('recipe-media-fallback');frame.append(icon('meals'),el('span','Your own creation'));return frame;}
  const atlas=PHOTO_ATLASES[art.atlas],w=atlas.width/4,h=atlas.height/4;
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');

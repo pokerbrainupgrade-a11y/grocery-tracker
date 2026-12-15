@@ -151,10 +151,11 @@ export function linkTerms(text,doc,{seen,exclude,onTerm}={}){
   b.setAttribute('aria-label',p.text+' — what this means');b.addEventListener('click',()=>onTerm?.(p.term,b));return b;
  });
 }
-export function renderTerm(container,id,doc,{onList}={}){
+export function renderTerm(container,id,doc,{onList,photo}={}){
  const t=termById(id),make=(tag,text,cls)=>{const e=doc.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
  container.replaceChildren();if(!t)return;
  const h=make('h2',t.term,'cook-heading');h.tabIndex=-1;container.append(make('p','COOKING TERM','eyebrow'),h,make('p',t.means,'cook-description'));
+ if(photo){const fig=make('figure',undefined,'cook-photo cook-step-photo'),img=make('img');img.src=photo.src;img.alt=photo.alt;img.decoding='async';fig.append(img,make('figcaption',photo.credit,'cook-credit'));container.append(fig);}
  container.append(make('p','How to do it','cook-label'));const ol=make('ol',undefined,'cook-term-how');for(const s of t.how)ol.append(make('li',s));container.append(ol);
  container.append(make('p','Looks right','cook-label'),make('p',t.looks,'cook-term-text'),make('p','Common mistake','cook-label'),make('p',t.mistake,'cook-term-text'));
  if(onList){const b=make('button','All cooking terms','secondary cook-tool');b.type='button';b.addEventListener('click',onList);container.append(b);}
