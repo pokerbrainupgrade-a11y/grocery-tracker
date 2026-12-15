@@ -1,3 +1,6 @@
 // Hand-written cooking guides, one file per collection, keyed by recipe ID. A guide is used only while its
 // `source` hash matches the recipe's ingredients + notes (Family: the card text); see guide-model.js.
-export const GUIDES={};
+import {HEALTHY_GUIDES} from './healthy.js';
+import {AIP_GUIDES} from './aip.js';
+import {FAMILY_GUIDES} from './family.js';
+export const GUIDES={...HEALTHY_GUIDES,...AIP_GUIDES,...FAMILY_GUIDES};

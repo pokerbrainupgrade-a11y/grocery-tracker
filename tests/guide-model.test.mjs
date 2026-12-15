@@ -68,7 +68,7 @@ test('an authored guide is used only while its source hash matches; an edited re
 
 // Failure caught: Family card text altered, optional "(opt)" lost, or the oven temperature missed.
 test('a Family recipe parses from its card text: verbatim lines, (opt) optional, 350° oven, no servings',()=>{
- const cookies=FAMILY_RECIPES.find(r=>r.name==='Quincy Choco Chip Cookies'),g=guideFor(cookies),rows=checklist(cookies,g,2);
+ const cookies=FAMILY_RECIPES.find(r=>r.name==="Quincy Choco Chip Cookies"),g=parseGuide(cookies),rows=checklist(cookies,g,2);
  assert.deepEqual(rows.map(r=>r.original),[...cookies.ingredients]);assert.equal(rows.find(r=>r.original==='1 1/2 C Brown Sugar').text,'3 cup');
  assert.ok(g.steps.some(s=>s.text==='Cream together.'&&s.uses.length===4),'"Cream together." takes the four lines above it');
  const facts=overviewFacts(cookies,g);assert.equal(facts.ovenF,350);assert.equal(facts.servingsStated,false);
@@ -78,7 +78,7 @@ test('a Family recipe parses from its card text: verbatim lines, (opt) optional,
 
 // Failure caught: a step showing a total as if it were that step's amount, or a scaled sentence not updating.
 test('amount rules: one step shows the amount; several steps show "Recipe total"; tokens scale with servings',()=>{
- const r=byId('healthy-20261212-siete-enchiladas'),g=guideFor(r);
+ const r=byId("healthy-20261212-siete-enchiladas"),g=parseGuide(r);
  const sauce=resolveStep(r,g.steps.find(s=>/Pour the remaining sauce/.test(s.text)),1).items.find(i=>/Enchilada Sauce/.test(i.name));assert.equal(sauce.text,'Recipe total: 2 jar (15 oz)');
  const cumin=resolveStep(r,g.steps.find(s=>/cumin/.test(s.text)),1.5).items.find(i=>/cumin/i.test(i.name));assert.equal(cumin.text,'1½ tsp');
  const authored={id:'x',title:'Test',text:'Brown {0} of beef, then {1:total} total.',uses:[{row:0,share:.5},{row:0}],original:[1]};
