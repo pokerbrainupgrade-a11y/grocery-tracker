@@ -12,13 +12,13 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 
 | Field | Value |
 |---|---|
-| Stage | 5 done (124 of 124 hand-written guides) → Stage 6 photos |
+| Stage | 6 photos: stock done (76 heroes, 63 technique); generated heroes in progress |
 | Last commit | see `git log -1` on `guided-cards` |
-| Tests | 149 of 149 (`npm test`) |
+| Tests | 150 of 150 (`npm test`) |
 | Recipes with authored guides | 124 of 124 |
-| Photos | 0 hero · 0 technique |
+| Photos | 76 hero (stock) · 63 technique (stock) · 48 recipes awaiting generated images |
 | Blockers | none |
-| Next action | Stage 6: photo pilot (3 heroes + shredding-pork) decides the download route; then photo batches into `recipe-photos/` + `photo-credits.js`; then Release B |
+| Next action | Merge the generated batch (scratch `stage6/generated.json`, review on a contact sheet first); checks 21–22 in `tests/acceptance-browser.mjs`; cache bump; Release B |
 
 ## Stage log
 
@@ -154,3 +154,16 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 
 ## Photos done
 _none yet_
+
+### Stage 6 — photos — 2026-12-14
+- Pilot proved the routes: web-fetch for photo pages, curl from the image CDNs, the Commons API with a generic
+  client name. An Unsplash internal-API call was refused by the session's safety check and was not retried.
+- 12 stock batches (10 hero, 2 technique) ran in parallel agents; each logged rejects with reasons. Every
+  accepted photo was then looked at again on a contact sheet beside its recipe name and ingredients, and
+  24 more were rejected in that review (wrong form, extra foods, AIP risks, two duplicates of one photo).
+  The review record is `tests/fixtures/photo-review.json`; check 22 fails on any photo missing from it.
+- Duplicate guard: `tests/photos.test.mjs` fails when one file or one source page serves two recipes
+  (proved failing on the sweet-butter-rolls / texas-roadhouse-rolls pair before that pair was resolved).
+- Totals after stock: 76 hero, 63 technique (139 steps and 34 glossary terms point at them), about 12 MB.
+- 48 recipes had no accurate stock photo; these go to generation (Gemini in Q's Chrome), labelled
+  "AI-generated image (Gemini)".
