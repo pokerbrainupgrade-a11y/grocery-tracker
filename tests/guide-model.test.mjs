@@ -98,3 +98,10 @@ test('variations patch steps, skip steps and hide rows; the first option is the 
  assert.deepEqual(applyChoices(g,{}).steps.map(s=>s.text),['Low','Broil']);
  const high=applyChoices(g,{v:'high'});assert.deepEqual(high.steps.map(s=>s.text),['High']);assert.ok(high.hiddenRows.has(2));
 });
+
+// Failure caught: a stored ⅓ (0.333) reading "0.33 cup" on the cooking card, or a real decimal being rounded to a fraction.
+test('cooking amounts show thirds stored as 0.333 as kitchen fractions',async()=>{
+ const {cookAmount}=await import('../guide-model.js');
+ assert.equal(cookAmount(0.333),'⅓');assert.equal(cookAmount(0.666),'⅔');assert.equal(cookAmount(1.333),'1⅓');
+ assert.equal(cookAmount(0.3),'0.3');assert.equal(cookAmount(2.5),'2½');
+});

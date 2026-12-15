@@ -207,7 +207,8 @@ export function guideFor(recipe){
 
 // ---------- Reading a guide at a serving size and with chosen options ----------
 // Display amounts: kitchen fractions when exact, otherwise two decimals.
-export function cookAmount(n){const text=formatAmount(n);return /\.\d{3,}/.test(text)?String(Number(n.toFixed(2))):text;}
+// A third stored to three places (0.333, 0.666) is shown as ⅓ or ⅔.
+export function cookAmount(n){const whole=Math.floor(n),rest=n-whole;for(const third of [1/3,2/3])if(Math.abs(rest-third)<0.005)n=whole+third;const text=formatAmount(n);return /\.\d{3,}/.test(text)?String(Number(n.toFixed(2))):text;}
 export const quantityText=(amount,unit)=>amount===null?'Amount not stated':(cookAmount(amount)+(unit&&unit!=='each'?' '+unit:'')).trim();
 // The total time a chosen variation states, when it states one (carnitas on low or high).
 export function chosenTime(guide,choices={}){
