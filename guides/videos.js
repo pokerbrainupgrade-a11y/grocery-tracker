@@ -1400,5 +1400,235 @@ export const VIDEO_GUIDES={
    {id:'cut',title:'Cut into bars',text:'Cut into bars.',uses:[],original:[4]}
   ],
   notes:[7,8]
+ },
+ 'fb-20261130-peach-cobbler-margarita':{
+  source:'17nihll2esp',
+  description:'A peach margarita with tequila, Cointreau and lemon, served in a glass rimmed with brown sugar and cinnamon.',
+  equipment:[
+   {id:'e-shaker',name:'Cocktail shaker',basis:'stated'},
+   {id:'e-muddler',name:'Muddler',basis:'implied',tip:'For crushing the peach in the shaker. The handle end of a wooden spoon works too.'},
+   {id:'e-glass',name:'Cocktail glass',basis:'implied',tip:'The rim gets the sugar coating.'},
+   {id:'e-plate',name:'Small plate',basis:'implied',tip:'For the brown sugar and cinnamon you dip the rim into.'},
+   {id:'e-brush',name:'Pastry brush or clean fingertip',basis:'implied',tip:'For brushing agave on the rim.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For cutting the peach and lemon.'}
+  ],
+  steps:[
+   {id:'rim-mix',title:'Mix the rim sugar',text:'On a small plate, mix brown sugar with some cinnamon.',uses:[{row:7},{row:5}],tip:'Save some cinnamon. It is dusted into the drink later.',original:[1]},
+   {id:'rim',title:'Rim the glass',text:'Brush agave syrup around the rim of the glass. Dip the rim into the brown sugar and cinnamon so it sticks.',uses:[{row:4}],original:[1]},
+   {id:'cut',title:'Cut the peach and lemon',text:'Cut the fresh peach into pieces, leaving out the pit. Cut the lemon in half.',uses:[{row:0},{row:3}],original:[2,3]},
+   {id:'muddle',title:'Muddle the peach',text:'Put the peach pieces in the cocktail shaker with agave syrup. Muddle them (press and crush) until the peach breaks down and turns juicy.',uses:[{row:0},{row:4}],original:[2]},
+   {id:'add',title:'Add the spirits and lemon',text:'Add Cointreau and the tequila (añejo or reposado) to the shaker. Squeeze in the lemon juice. Dust the top with nutmeg and cinnamon.',uses:[{row:2},{row:1},{row:3},{row:6},{row:5}],original:[3]},
+   {id:'shake',title:'Shake and serve',text:'Fill the shaker with ice, close it tightly and shake hard. Pour into the rimmed glass and serve.',uses:[],tip:'Shake until the outside of the shaker feels very cold.',original:[4]}
+  ]
+ },
+ 'fb-20261130-strawberry-henny-drop':{
+  source:'1eggvtrrz51',
+  description:'Hennessy, strawberry schnapps and amaretto shaken with muddled strawberries, lemon and bitters, poured over ice.',
+  equipment:[
+   {id:'e-shaker',name:'Cocktail shaker',basis:'implied',tip:'The recipe says to shake with ice.'},
+   {id:'e-muddler',name:'Muddler',basis:'implied',tip:'For crushing the strawberries. The handle end of a wooden spoon works too.'},
+   {id:'e-glass',name:'Glass',basis:'implied',tip:'The drink is poured over fresh ice.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For the strawberries and lemon.'}
+  ],
+  steps:[
+   {id:'prep',title:'Prep the fruit',text:'Cut the green tops off the fresh strawberries. Set a few aside for the top of the drink. Cut the lemon, and keep a piece for the top too.',uses:[{row:3},{row:4}],original:[1,3]},
+   {id:'muddle',title:'Muddle the strawberries',text:'Put strawberries and amaretto in the cocktail shaker. Muddle (press and crush) the strawberries into the amaretto.',uses:[{row:3},{row:2}],original:[1]},
+   {id:'add',title:'Add the spirits',text:'Add Hennessy VS cognac and strawberry schnapps. Squeeze in lemon juice and add a few dashes of bitters.',uses:[{row:0},{row:1},{row:4},{row:5}],original:[2]},
+   {id:'shake',title:'Shake with ice',text:'Fill the shaker with ice, close it tightly and shake hard.',uses:[],original:[3]},
+   {id:'serve',title:'Pour and garnish',text:'Fill the glass with fresh ice and pour the drink over it. Top with the strawberries and lemon you set aside.',uses:[{row:3},{row:4}],original:[3]}
+  ]
+ },
+ 'fb-20261130-smoked-old-fashioned':{
+  source:'1x1oo8azigg',
+  description:'Buffalo Trace bourbon stirred over ice with a muddled sugar cube, orange slice and Angostura bitters, finished with smoke.',
+  equipment:[
+   {id:'e-glass',name:'Rocks glass',basis:'implied',tip:'The drink is built and stirred in the glass.'},
+   {id:'e-muddler',name:'Muddler',basis:'implied',tip:'For crushing the sugar cube with the orange.'},
+   {id:'e-spoon',name:'Bar spoon or long spoon',basis:'implied',tip:'For stirring.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For slicing the orange.'},
+   {id:'e-smoker',name:'Cocktail smoker',basis:'implied',tip:'The recipe says to finish with smoke but does not name the tool or the wood. Check the video.'}
+  ],
+  steps:[
+   {id:'slice',title:'Slice the orange',text:'Cut a slice from the orange.',uses:[{row:1}],original:[1]},
+   {id:'muddle',title:'Muddle sugar and orange',text:'Put a sugar cube, the orange slice and Angostura bitters in the glass. Muddle them (press and crush) until the sugar breaks down.',uses:[{row:0},{row:1},{row:2}],original:[1]},
+   {id:'stir',title:'Add ice and bourbon',text:'Add ice and Buffalo Trace bourbon. Stir briefly.',uses:[{row:4},{row:3}],original:[2]},
+   {id:'smoke',title:'Finish with smoke',text:'Finish the drink with smoke.',uses:[],tip:'The recipe does not say how long to smoke it. Check the video.',original:[3]}
+  ]
+ },
+ 'fb-20261130-18th-century-hot-chocolate':{
+  source:'240deknyyyq',
+  description:'Old-style hot chocolate from Tasting History: cocoa nibs ground with sugar, cinnamon and cardamom, whisked into hot milk.',
+  equipment:[
+   {id:'e-grinder',name:'Spice grinder or mortar and pestle',basis:'implied',tip:'For grinding the cocoa nibs with the sugar and spices.'},
+   {id:'e-pan',name:'Saucepan',basis:'implied',tip:'For heating the milk.'},
+   {id:'e-whisk',name:'Whisk',basis:'stated'}
+  ],
+  notes:[5],
+  steps:[
+   {id:'grind',title:'Grind the chocolate mix',text:'Grind cocoa nibs together with sugar, cinnamon and cardamom.',uses:[{row:0},{row:1},{row:2},{row:3}],original:[1]},
+   {id:'heat',title:'Heat and whisk',text:'Put the ground mix and milk in the saucepan. Heat it, whisking, until it is hot and frothy.',uses:[{row:4}],tip:'Watch the pan. Milk can boil over quickly once it gets hot.',original:[2]}
+  ]
+ },
+ 'fb-20261130-chef-greg-strawberry-milk':{
+  source:'1mdwexb2pgd',
+  description:'Ripe strawberries macerated in sugar, blended with strawberry powder, vanilla and half-and-half, then chilled.',
+  equipment:[
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For slicing the strawberries.'},
+   {id:'e-bowl',name:'Mixing bowl',basis:'implied',tip:'The strawberries sit in sugar here for about an hour.'},
+   {id:'e-blender',name:'Blender',basis:'stated'},
+   {id:'e-jug',name:'Pitcher or jars',basis:'implied',tip:'The recipe makes about 2 quarts to chill.'}
+  ],
+  variations:[
+   {id:'sweet',label:'Sweetener',options:[
+    {id:'sugar',label:'Superfine sugar'},
+    {id:'honey',label:'Honey or maple',overrides:{hideRows:[1],steps:{
+     macerate:{text:'In a bowl, toss the sliced strawberries with honey or maple in place of the sugar. Let them sit about 1 hour, until soft and juicy.',uses:[{row:0}],tip:'The recipe offers honey or maple as a swap for the sugar but gives no amount. Check the video.'}
+    }}}
+   ]},
+   {id:'serve',label:'Milk or shake',options:[
+    {id:'milk',label:'Strawberry milk'},
+    {id:'shake',label:'Shake with ice cream',overrides:{steps:{
+     chill:{text:'Add the rest of the half-and-half and chill. For a shake, the recipe says to use ice cream.',tip:'The recipe does not say how much ice cream, or whether it replaces the half-and-half. Check the video.'}
+    }}}
+   ]}
+  ],
+  notes:[6],
+  steps:[
+   {id:'slice',title:'Slice the strawberries',text:'Cut the green tops off the ripe strawberries and slice them.',uses:[{row:0}],original:[1]},
+   {id:'macerate',title:'Macerate the strawberries',text:'In a bowl, toss the sliced strawberries with superfine sugar. Let them sit about 1 hour, until soft and juicy.',uses:[{row:0},{row:1}],timers:[{id:'t0',label:'1 hour',min:3600,max:3600}],tip:'Macerate means letting fruit sit in sugar so it softens and gives up its juice.',original:[1]},
+   {id:'blend',title:'Blend the base',text:'Put the strawberries and their juice in the blender with freeze-dried strawberry powder, vanilla bean paste and half of the half-and-half. Blend about 30 seconds.',uses:[{row:0},{row:2},{row:3},{row:4,words:'Half of it'}],timers:[{id:'t0',label:'30 seconds',min:30,max:30}],original:[2]},
+   {id:'chill',title:'Add the rest and chill',text:'Add the rest of the half-and-half and chill.',uses:[{row:4,words:'The rest'}],original:[3]}
+  ]
+ },
+ 'fb-20261130-kwok-hot-chocolate':{
+  source:'5076jidanb',
+  description:'Chopped dark chocolate melted and whisked into hot milk, topped with whipped cream and chocolate shavings.',
+  equipment:[
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For chopping the chocolate.'},
+   {id:'e-pan',name:'Saucepan',basis:'implied',tip:'For melting the chocolate and heating the milk.'},
+   {id:'e-whisk',name:'Whisk',basis:'stated'},
+   {id:'e-mug',name:'Mug',basis:'implied'}
+  ],
+  notes:[6],
+  steps:[
+   {id:'chop',title:'Chop the chocolate',text:'Chop the dark chocolate into small pieces.',uses:[{row:0}],tip:'Small, even pieces melt evenly.',original:[1]},
+   {id:'melt',title:'Melt the chocolate',text:'Melt the chopped chocolate in the saucepan, stirring, until smooth.',uses:[{row:0}],tip:'Keep the heat low. Chocolate scorches easily.',original:[1]},
+   {id:'milk',title:'Whisk in the milk',text:'Whisk in milk. Keep whisking over the heat until it is hot.',uses:[{row:1}],original:[2]},
+   {id:'top',title:'Top and serve',text:'Pour into a mug. Top with whipped cream and chocolate shavings.',uses:[{row:2},{row:3}],original:[3]}
+  ]
+ },
+ 'fb-20261130-pb-52-shot':{
+  source:'1b3d1b7pwb0',
+  description:'A layered shot: Kahlua first, then Irish cream, then peanut butter whiskey floated on top.',
+  equipment:[
+   {id:'e-shot',name:'Shot glass',basis:'stated'},
+   {id:'e-spoon',name:'Small spoon',basis:'implied',tip:'Pouring over the back of a spoon helps each layer float.'}
+  ],
+  steps:[
+   {id:'pour',title:'Pour the Kahlua',text:'Pour Kahlua into a shot glass.',uses:[{row:0}],original:[1]},
+   {id:'float-cream',title:'Float the Irish cream',text:'Gently float Irish cream on top of the Kahlua.',uses:[{row:1}],tip:'Hold a spoon upside down just above the Kahlua and pour slowly over the back of it, so the cream spreads on top instead of mixing in.',original:[2]},
+   {id:'float-whiskey',title:'Float the whiskey',text:'Float peanut butter whiskey on top last, pouring the same gentle way.',uses:[{row:2}],original:[3]}
+  ]
+ },
+ 'fb-20261130-diy-margarita-mix':{
+  source:'18xdedfanuy',
+  description:'A bottled margarita mix: half cooled simple syrup, half fresh lime and lemon juice, mixed with tequila to serve.',
+  equipment:[
+   {id:'e-pan',name:'Saucepan',basis:'implied',tip:'For boiling the sugar and water into syrup.'},
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For halving the limes and lemons.'},
+   {id:'e-juicer',name:'Citrus juicer',basis:'implied',tip:'Optional. Squeezing by hand works too.'},
+   {id:'e-bottle',name:'Bottle with a cap',basis:'stated',tip:'The mix is shaken in the bottle.'},
+   {id:'e-funnel',name:'Funnel',basis:'implied',tip:'Helps pour syrup and juice into the bottle without spills.'}
+  ],
+  notes:[6],
+  steps:[
+   {id:'syrup',title:'Make the simple syrup',text:'Put {0} sugar and water in the saucepan. Bring it to a boil, stirring until the sugar dissolves.',uses:[{row:0,share:1},{row:1}],tip:'Simple syrup is sugar dissolved in water. The recipe does not say how much water. Check the video.',original:[1]},
+   {id:'cool',title:'Cool the syrup',text:'Take the syrup off the heat and let it cool completely.',uses:[],original:[1]},
+   {id:'juice',title:'Juice the limes and lemons',text:'Halve the limes and lemons and squeeze out the juice. Keep the lime juice and lemon juice separate so you can pour equal parts.',uses:[{row:2},{row:3}],original:[2]},
+   {id:'fill',title:'Fill the bottle',text:'Fill the bottle halfway with the cooled syrup. Fill the rest of the bottle with equal parts lime juice and lemon juice.',uses:[{row:2},{row:3}],original:[2]},
+   {id:'shake',title:'Shake the mix',text:'Cap the bottle and shake to mix.',uses:[],original:[3]},
+   {id:'serve',title:'Mix with tequila',text:'To serve, mix the margarita mix with tequila.',uses:[{row:4}],tip:'The recipe does not give how much mix to use per drink. Check the video.',original:[3]}
+  ]
+ },
+ 'fb-20261130-ginger-turmeric-shot':{
+  source:'1wqmnxjonqp',
+  description:'Ginger and turmeric simmered with black pepper and cayenne, kept in jars and finished with lemon, olive oil and honey.',
+  equipment:[
+   {id:'e-grater',name:'Grater',basis:'implied',tip:'The ginger and turmeric go in grated.'},
+   {id:'e-pan',name:'Saucepan',basis:'implied',tip:'For simmering.'},
+   {id:'e-jars',name:'Small jars with lids',basis:'stated'}
+  ],
+  notes:[6,7],
+  steps:[
+   {id:'grate',title:'Grate ginger and turmeric',text:'Grate the fresh ginger and the fresh turmeric.',uses:[{row:0},{row:1}],tip:'Fresh turmeric stains hands, boards and counters yellow. Gloves help.',original:[1]},
+   {id:'simmer',title:'Simmer for 20 minutes',text:'Put the grated ginger and turmeric in the saucepan with water, black pepper and cayenne. Bring to a simmer and cook 20 minutes.',uses:[{row:0},{row:1},{row:2},{row:3},{row:4}],timers:[{id:'t0',label:'20 minutes',min:1200,max:1200}],original:[1]},
+   {id:'store',title:'Store in small jars',text:'Pour the liquid into small jars and close them.',uses:[],tip:'The recipe adds the last ingredients to the shot cold, so keep the jars in the fridge.',original:[2]},
+   {id:'finish',title:'Finish each shot',text:'Right before drinking, add lemon, olive oil and raw honey to the cold shot.',uses:[{row:5},{row:6},{row:7}],original:[3]}
+  ]
+ },
+ 'fb-20261130-onion-honey-tea':{
+  source:'jlho2vkxv',
+  description:'Red onion boiled in water and strained, then mixed with tea, honey and a little olive oil.',
+  equipment:[
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For cutting the onion.'},
+   {id:'e-pan',name:'Saucepan',basis:'implied',tip:'For boiling the onion.'},
+   {id:'e-strainer',name:'Strainer',basis:'implied',tip:'The recipe says to strain the onion out.'},
+   {id:'e-mug',name:'Mug',basis:'implied'}
+  ],
+  notes:[5,6],
+  steps:[
+   {id:'cut',title:'Cut the onion',text:'Peel the red onion and cut it into pieces.',uses:[{row:0}],original:[1]},
+   {id:'boil',title:'Boil the onion',text:'Put the onion in the saucepan with water and bring it to a boil.',uses:[{row:0},{row:1}],tip:'The recipe does not say how long to boil it. Check the video.',original:[1]},
+   {id:'strain',title:'Strain the onion water',text:'Pour it through a strainer and keep the liquid.',uses:[],original:[1]},
+   {id:'mix',title:'Mix the tea',text:'Mix the onion water with tea, honey and a little olive oil.',uses:[{row:2},{row:3},{row:4}],tip:'The recipe does not say whether the tea is brewed first. Check the video.',original:[2]}
+  ]
+ },
+ 'fb-20261130-onion-celery-garlic-broth':{
+  source:'tvrpzn3mek',
+  description:'A simple broth of onion, celery and garlic simmered in water, then strained.',
+  equipment:[
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For chopping the vegetables.'},
+   {id:'e-pot',name:'Pot',basis:'stated'},
+   {id:'e-strainer',name:'Strainer',basis:'implied',tip:'The recipe says to strain the broth.'}
+  ],
+  notes:[3,6,7],
+  steps:[
+   {id:'chop',title:'Chop the vegetables',text:'Chop the onion, celery and garlic.',uses:[{row:0},{row:1},{row:2}],original:[1]},
+   {id:'pot',title:'Add them to the water',text:'Put the chopped vegetables in a pot of water.',uses:[{row:0},{row:1},{row:2},{row:3}],original:[1]},
+   {id:'simmer',title:'Simmer the broth',text:'Bring the pot to a simmer and let it cook gently.',uses:[],tip:'The recipe does not give a time. Check the video.',original:[2]},
+   {id:'strain',title:'Strain the broth',text:'Pour the broth through a strainer into a bowl or jar and keep the liquid.',uses:[],original:[2]}
+  ]
+ },
+ 'fb-20261130-baby-first-food-bowl':{
+  source:'ayk57pkroa',
+  description:'A first-foods bowl for a baby: fully cooked egg yolk mashed with butter, kefir and unsalted beef stock.',
+  equipment:[
+   {id:'e-pot',name:'Small pot',basis:'implied',tip:'For cooking the egg.'},
+   {id:'e-bowl',name:'Small bowl and fork',basis:'implied',tip:'For mashing.'}
+  ],
+  before:[6],
+  notes:[5],
+  steps:[
+   {id:'cook',title:'Cook the egg yolk',text:'Cook a pasture-raised egg until the yolk is fully cooked and firm all the way through, with no runny part. Use only the yolk.',uses:[{row:0}],tip:'The recipe does not say how to cook it. Hard-boiling the egg, then lifting out the yolk, is one simple way.',original:[1]},
+   {id:'mash',title:'Mash the bowl',text:'Put the cooked yolk in a small bowl. Mash it with grass-fed butter, plain full-fat kefir and unsalted beef stock until smooth.',uses:[{row:1},{row:2},{row:3}],original:[2]}
+  ]
+ },
+ 'fb-20261130-watermelon-dog-treats':{
+  source:'8f1v249enj',
+  description:'Frozen dog treats made from blended watermelon and plain Greek yogurt in ice cube trays.',
+  equipment:[
+   {id:'e-board',name:'Cutting board and knife',basis:'implied',tip:'For cutting the watermelon off the rind.'},
+   {id:'e-blender',name:'Blender',basis:'stated'},
+   {id:'e-trays',name:'Ice cube trays',basis:'stated'},
+   {id:'e-freezer',name:'Freezer',basis:'stated'}
+  ],
+  before:[7],
+  notes:[6],
+  steps:[
+   {id:'cut',title:'Cut the watermelon',text:'Cut the watermelon flesh away from the rind and into chunks.',uses:[{row:0}],original:[1]},
+   {id:'blend',title:'Blend the watermelon',text:'Blend the watermelon until smooth.',uses:[{row:0}],original:[1]},
+   {id:'fill',title:'Fill the ice cube trays',text:'Pour the blended watermelon into ice cube trays and add plain Greek yogurt.',uses:[{row:0},{row:1}],tip:'The recipe does not say whether to swirl the yogurt in or layer it. Check the video.',original:[2]},
+   {id:'freeze',title:'Freeze the treats',text:'Freeze until solid.',uses:[],original:[3]}
+  ]
  }
 };
