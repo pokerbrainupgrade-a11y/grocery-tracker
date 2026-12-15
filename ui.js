@@ -23,6 +23,8 @@ const paths={
  'chevron-left':['M15 5 8 12l7 7'],
  'chevron-right':['M9 5l7 7-7 7'],
  clock:['M12 8v5l3 2','M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0'],
+ oven:['M4 3h16v18H4z','M4 8h16','M8 5.5h.01M12 5.5h.01M16 5.5h.01','M8 12h8v5H8z'],
+ check:['M5 12l5 5L20 7'],
  people:['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M2 21v-3c0-6 14-6 14 0v3M17 4c5 0 5 7 0 7M19 14c3 1 3 4 3 7']
 };
 export const CATEGORY_UI={

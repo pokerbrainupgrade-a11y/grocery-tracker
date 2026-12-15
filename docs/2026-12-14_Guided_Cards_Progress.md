@@ -12,13 +12,13 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 
 | Field | Value |
 |---|---|
-| Stage | 2 done → Stage 3 next |
+| Stage | 3 done → Stage 4 next |
 | Last commit | see `git log -1` on `guided-cards` |
 | Tests | 130 of 130 |
 | Recipes with authored guides | 0 of 124 |
 | Photos | 0 hero · 0 technique |
 | Blockers | none |
-| Next action | Stage 3: `cook-view.js` cooking card + `tests/cook-mode-browser.mjs` |
+| Next action | Stage 4: `glossary.js` tap-to-learn terms + food-safety notes + tests |
 
 ## Stage log
 
@@ -62,6 +62,25 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
   pre-sprint backup import, damaged/unknown sessions dropped on load and import, backup round trip, guide
   change reconcile, fake-clock timers (10 min background, reload mid-timer, pause across reload, zero while
   closed), two timers at once. Three proven to fail against broken code.
+
+### Stage 3 — 2026-12-14
+- `cook-view.js` (`mountCook`, `cookLabel`, `inProgress`): own `<dialog id="cook-dialog">` (full screen on
+  phones, centred panel from 820 px), help sheet `<dialog id="cook-sheet">`, timer strip `#cook-strip` on the
+  main screen. Views: overview → options (servings, or ½×/1×/2× batch for Family and placeholder-servings
+  recipes; variations) → ingredients → equipment → steps → done. One warning for unchecked ingredients, never
+  a block. Timers tick every 250 ms from `endsAt`, also on pageshow/visibilitychange/focus; finished timers
+  ring (Web Audio, unlocked by the Start tap) and vibrate; wake lock while open, re-requested on return.
+- Entry points: "Start cooking" / "Resume · step N of M" in the recipe screen (so also from the planner) and
+  on Family cards; "In progress" mark on tiles. `app.js` wiring only; the copy helper now takes any text.
+- Saving goes through `change(fn,'',false)`. Measured tap-to-screen at 4× CPU: worst 18 ms (checkbox) and
+  17 ms (Complete step) → no lighter save path needed.
+- `tests/cook-mode-browser.mjs`: full session at 320/375/390/430/820/1280 — PASS, no overflow, no clipped or
+  short controls, no console errors. Screenshots in `local-playwright-results/cook-mode/` (looked at 320,
+  375, 390, 820, 1280; fixed: empty photo box with wrong "Your own creation" text, scaling note on steps
+  with no amount, Original wording marker, tools row in the top bar, heading offset at 1280, Back wrap at 320).
+- **Existing assertion changed (brief §8):** `tests/ui.test.mjs` asserted Family cards have 0 buttons (to
+  prove no store buttons). They now carry one "Start cooking" button each; the assertion now checks every
+  Family button is the cooking button and none mentions Costco, Sprouts or Add.
 
 ## Decisions and notes
 - Fixture maker runs `initializeInventory` + `refreshRecipeLines` before saving, because the app runs both on

@@ -10,11 +10,12 @@ export function recipeMedia(recipe,cls='recipe-media'){
  svg.setAttribute('viewBox',`${art.column*w} ${art.row*h} ${w} ${h}`);svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','recipe-photograph');
  const picture=document.createElementNS('http://www.w3.org/2000/svg','image');picture.setAttribute('href',atlas.src);picture.setAttribute('width',atlas.width);picture.setAttribute('height',atlas.height);svg.append(picture);frame.append(svg);return frame;
 }
-export function renderRecipeTile(recipe,{servings,selected,valid=true,onOpen,onSelect,onAdd}){
+export function renderRecipeTile(recipe,{servings,selected,valid=true,cooking=false,onOpen,onSelect,onAdd}){
  const card=el('article',undefined,'recipe-card recipe-tile');card.dataset.recipeId=recipe.id;
  const open=el('button',undefined,'recipe-image-button');open.type='button';open.setAttribute('aria-label','View recipe '+recipe.name);open.addEventListener('click',onOpen);
  const media=recipeMedia(recipe),pill=el('span',recipe.recipeCategory||recipeProtein(recipe),'photo-category');pill.dataset.protein=recipeProtein(recipe);media.append(pill);
  if(recipe.dietaryLabel)media.append(el('span',recipe.dietaryLabel,'photo-dietary'));
+ if(cooking)media.append(el('span','In progress','photo-progress'));
  const cue=el('span',undefined,'photo-open-cue');cue.append(icon('arrow-up-right'));media.append(cue);open.append(media);
  const body=el('div',undefined,'recipe-tile-body'),title=el('h3'),titleButton=el('button',recipe.name,'recipe-title-button');titleButton.type='button';titleButton.setAttribute('aria-label','View recipe '+recipe.name);titleButton.addEventListener('click',onOpen);title.append(titleButton);body.append(title);
  const facts=el('p',undefined,'tile-facts'),time=el('span',recipe.minutes?recipe.minutes+' min':'Your pace'),servingText=el('span');time.prepend(icon('clock'));servingText.append(icon('people'),el('span',servings+' servings','tile-serving-count'));facts.append(time,servingText);body.append(facts);

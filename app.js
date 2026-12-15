@@ -16,6 +16,7 @@ import {icon,categoryBadge,CATEGORY_UI,setupTabs,updateTabs} from './ui.js';
 import {recipeMedia,renderRecipeTile} from './recipe-view.js';
 import {formatQuantity} from './units.js';
 import {cleanSessions} from './cook-session.js';
+import {mountCook,cookLabel,inProgress} from './cook-view.js';
 const $=id=>document.getElementById(id),uid=()=>crypto.randomUUID(),money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
 let state,blocked=false,editing=null,editPhoto='',editingRecipe=null,tab='list',tile=false,focus=false,installPrompt,undo;
 const recipeServings=new Map(),selectedRecipes=new Set();
@@ -71,6 +72,7 @@ function renderRecipeDetail(r){
  body.append(el('p',photo.className.includes('recipe-media-fallback')?'Your own recipe.':'AI-generated serving inspiration.','caption photo-credit'));
  const heading=el('h2',r.name);heading.id='recipe-dialog-title';body.append(heading);
  const category=el('span',r.recipeCategory||recipeProtein(r),'recipe-category');category.dataset.protein=recipeProtein(r);body.append(category);if(r.dietaryLabel)body.append(el('span',r.dietaryLabel,'dietary-label'));
+ const cookStart=btn(cookLabel(r,state.cookSessions),()=>{$('recipe-dialog').close();cook.open(r);},'cook-start');cookStart.setAttribute('aria-label',cookLabel(r,state.cookSessions)+' — '+r.name);body.append(cookStart);
  body.append(el('p',(r.baseServings?r.baseServings+' servings / pieces':'Base batch')+(r.timeLabel?' · '+r.timeLabel:r.minutes?' · '+r.minutes+' min':''),'caption'),el('p',(r.collection?r.collection+' · ':'')+'Protein: '+recipeProtein(r)+(r.style?' · '+r.style:''),'caption'));
  if(r.standardNote)body.append(el('p',r.standardNote,'recipe-exception'));
  const actions=el('div',undefined,'actions recipe-actions'),servingsLabel=el('label','Servings / pieces'),servings=el('input');servings.type='number';servings.min='1';servings.max='100';servings.step='1';servings.value=recipeServings.get(r.id)||r.baseServings||1;servings.setAttribute('aria-label','Servings for '+r.name);servingsLabel.append(servings);
@@ -100,7 +102,7 @@ function renderMeals(){
  for(const r of state.recipes){const o=el('option',r.name);o.value=r.id;$('meal-recipe').append(o);}
  if(!visible.length)empty($('recipes'),'No recipes match. Clear the search or add your own recipe.');
  for(const r of visible.slice(first,last)){
-  const card=renderRecipeTile(r,{servings:recipeServings.get(r.id)||r.baseServings||1,selected:selectedRecipes.has(r.id),valid:!!recipeRows(r),onOpen:()=>openRecipe(r),onSelect:checked=>{if(checked)selectedRecipes.add(r.id);else selectedRecipes.delete(r.id);renderRecipeSelection();},onAdd:store=>{try{addFromRecipe(r,servingsMultiplier(r,recipeServings.get(r.id)||r.baseServings||1),store);}catch(e){message(e.message,true);}}});$('recipes').append(card);
+  const card=renderRecipeTile(r,{servings:recipeServings.get(r.id)||r.baseServings||1,selected:selectedRecipes.has(r.id),valid:!!recipeRows(r),cooking:inProgress(r,state.cookSessions),onOpen:()=>openRecipe(r),onSelect:checked=>{if(checked)selectedRecipes.add(r.id);else selectedRecipes.delete(r.id);renderRecipeSelection();},onAdd:store=>{try{addFromRecipe(r,servingsMultiplier(r,recipeServings.get(r.id)||r.baseServings||1),store);}catch(e){message(e.message,true);}}});$('recipes').append(card);
  }
  if(activeRecipeId){const active=state.recipes.find(r=>r.id===activeRecipeId);if(active)renderRecipeDetail(active);else $('recipe-dialog').close();}
  $('meal-calendar').replaceChildren();for(const m of [...state.meals].sort((a,b)=>a.date.localeCompare(b.date))){const r=state.recipes.find(r=>r.id===m.recipeId),row=el('div',undefined,'history-row');row.append(el('div',m.date+' · '+(r?.name||'Recipe unavailable')+' · '+(m.servings||r?.baseServings||1)+' servings'),btn('Remove',()=>change(s=>{s.meals=s.meals.filter(x=>x.id!==m.id);})));$('meal-calendar').append(row);}for(const store of ['costco','sprouts'])$('meal-list-'+store).disabled=!state.meals.length;renderRecipeSelection();
@@ -112,7 +114,7 @@ function renderFamily(){
  renderFamilyCards($('family-recipes'),recipes,state,(id,index,checked)=>{
   const ok=change(s=>setFamilyChecked(s,id,index,checked),'Family recipe checklist saved. Regular groceries unchanged.',false);
   return ok?state:null;
- });
+ },{label:r=>cookLabel(r,state.cookSessions),open:r=>cook.open(r)});
 }
 function render(){for(const store of ['Costco','Sprouts']){document.querySelector(`[data-store="${store}"]`).setAttribute('aria-pressed',String(state.store===store));$(store.toLowerCase()+'-count').textContent=state.lists[store].filter(i=>!i.checked&&!coveredLine(i)).length;}updateTabs(document,tab);document.body.classList.toggle('meals-view',tab==='meals');$('suggestions').replaceChildren();for(const c of state.catalog.filter(c=>c.store===state.store)){const o=el('option');o.value=c.name;$('suggestions').append(o);}renderList();renderCatalog();renderPantry();renderMeals();renderFamily();plannerUI.render();}
 document.querySelectorAll('[data-store]').forEach(b=>b.addEventListener('click',()=>{if(blocked){state.store=b.dataset.store;render();return;}change(s=>{s.store=b.dataset.store;});}));setupTabs(document,name=>{tab=name;render();});$('brand-icon').append(icon('leaf'));for(const b of document.querySelectorAll('[data-store]'))b.prepend(icon(b.dataset.store==='Sprouts'?'leaf':'cart'));
@@ -128,7 +130,9 @@ $('at-home').addEventListener('click',()=>{if(change(s=>{const i=s.lists[s.store
 $('product-photo').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(!file.type.startsWith('image/')||file.size>10000000)throw Error('Choose a photo smaller than 10 MB.');const bitmap=await createImageBitmap(file),canvas=document.createElement('canvas'),scale=Math.min(1,500/Math.max(bitmap.width,bitmap.height));canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);editPhoto=canvas.toDataURL('image/jpeg',.65);bitmap.close();showPhoto();}catch(e){message(e.message,true);}e.target.value='';});
 $('barcode-photo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(!('BarcodeDetector'in window))throw Error('Barcode scanning is unavailable in this browser. Enter the code manually.');if(f.size>10000000)throw Error('Choose an image under 10 MB.');const bitmap=await createImageBitmap(f),detector=new BarcodeDetector(),codes=await detector.detect(bitmap);bitmap.close();if(!codes.length)throw Error('No barcode found. Try a clearer photo or type the code.');$('edit-barcode').value=codes[0].rawValue;}catch(e){message(e.message,true);}e.target.value='';});
 $('voice').addEventListener('click',()=>{const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){message('Use the microphone on your phone’s keyboard to dictate into Add an item.');$('name').focus();return;}if(!confirm('Start your browser’s speech recognition? Audio may be processed by its online speech service.'))return;const r=new Recognition();r.lang='en-US';r.onresult=e=>{$('name').value=e.results[0][0].transcript;message('Voice text ready. Review it, then tap Add.');};r.onerror=()=>message('Voice unavailable. Use keyboard dictation or type the item.',true);r.start();});
-function snapshotDialog(){$('share-output').value=shareText(state);$('share-dialog').showModal();}$('share').addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:state.store+' grocery list',text:shareText(state)});else snapshotDialog();}catch(e){if(e.name!=='AbortError')snapshotDialog();}});$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText(state));message('List snapshot copied.');}catch{snapshotDialog();}});$('close-share').addEventListener('click',()=>$('share-dialog').close());
+function snapshotDialog(text=shareText(state)){$('share-output').value=text;$('share-dialog').showModal();}
+// Copy helper: the clipboard, or the snapshot box to copy from by hand. Resolves true when copied.
+async function copyOrShow(text){try{await navigator.clipboard.writeText(text);return true;}catch{snapshotDialog(text);return false;}}$('share').addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:state.store+' grocery list',text:shareText(state)});else snapshotDialog();}catch(e){if(e.name!=='AbortError')snapshotDialog();}});$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText(state));message('List snapshot copied.');}catch{snapshotDialog();}});$('close-share').addEventListener('click',()=>$('share-dialog').close());
 for(const id of ['recipe-search','recipe-filter','recipe-protein','recipe-collection'])$(id).addEventListener('input',()=>{recipePage=0;renderMeals();});
 for(const [id,step]of [['recipe-prev',-1],['recipe-next',1]])$(id).addEventListener('click',()=>{recipePage+=step;renderMeals();$('recipe-count').scrollIntoView?.({block:'nearest'});});
 $('recipe-prev').prepend(icon('chevron-left'));$('recipe-next').append(icon('chevron-right'));$('recipe-add').prepend(icon('plus'));
@@ -150,6 +154,9 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installProm
 $('family-search').addEventListener('input',renderFamily);
 const inventoryUI=mountInventory({root:$('pantry-items'),getState:()=>state,change,message});
 const plannerUI=mountPlanner({root:$('planner-root'),getState:()=>state,change,message,openRecipe});
+// Guided cooking card: saves only state.cookSessions, through the same store and queue; never re-renders the screen.
+const cook=mountCook({getState:()=>state,save:fn=>change(fn,'',false),findRecipe:id=>state.recipes.find(r=>r.id===id)||FAMILY_RECIPES.find(r=>r.id===id),media:recipeMedia,copyText:copyOrShow});
+$('cook-dialog').addEventListener('close',()=>render());
 addRecipeRow();
 render();
 

@@ -1,4 +1,4 @@
-export function renderFamilyCards(root,recipes,state,onCheck){
+export function renderFamilyCards(root,recipes,state,onCheck,cook=null){
  const doc=root.ownerDocument;
  const make=(tag,text,cls)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;};
  const open=new Set([...root.querySelectorAll('details[open]')].map(d=>d.dataset.familyDetail));
@@ -6,6 +6,7 @@ export function renderFamilyCards(root,recipes,state,onCheck){
  for(const recipe of recipes){
   const card=make('article',undefined,'family-card');card.dataset.familyRecipeId=recipe.id;
   card.append(make('p','ORIGINAL FAMILY RECIPE','eyebrow'),make('h3',recipe.name));
+  if(cook){const start=make('button',cook.label(recipe),'cook-start');start.type='button';start.setAttribute('aria-label',cook.label(recipe)+' — '+recipe.name);start.addEventListener('click',()=>cook.open(recipe));card.append(start);}
   const original=make('details');original.dataset.familyDetail=recipe.id+'-original';original.open=open.has(original.dataset.familyDetail);original.append(make('summary','Original recipe · '+recipe.name));
   const body=make('div',undefined,'family-original');
   for(const block of recipe.original.split('\n\n')){
