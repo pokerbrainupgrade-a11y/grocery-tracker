@@ -12,13 +12,13 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 
 | Field | Value |
 |---|---|
-| Stage | 4 done → Release A next (3 authored guides, then checks 1–20) |
+| Stage | Release A committed on `guided-cards` → merge, push, verify live; then Stage 5 |
 | Last commit | see `git log -1` on `guided-cards` |
-| Tests | 130 of 130 |
-| Recipes with authored guides | 0 of 124 |
+| Tests | 142 of 142 (`npm test`) |
+| Recipes with authored guides | 3 of 124 |
 | Photos | 0 hero · 0 technique |
 | Blockers | none |
-| Next action | Release A: author carnitas, Siete enchiladas, Quincy cookies guides; acceptance walk; cache bump; merge; push |
+| Next action | Merge `guided-cards` to `main` (fast-forward), push, confirm the Pages deploy and the live cache `grocery-v11-guided-cards`; then Stage 5 batch 1 (Healthy) |
 
 ## Stage log
 
@@ -97,12 +97,41 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 - `tests/glossary.test.mjs` (4); three proven to fail against broken code. Browser walk still PASS at all six
   widths with term links (tap area ≥48 px via padding).
 
+### Release A — 2026-12-14 (local)
+- Three hand-written guides: `guides/healthy.js` (Siete enchiladas, 12 steps), `guides/aip.js` (carnitas, 7 steps,
+  slow cooker low/high variation that also changes the overview time), `guides/family.js` (Quincy cookies, 7 steps;
+  the card lists "Bake" before "Roll into balls", so the guide rolls first and says so in a Kitchen note).
+- The card now shows "Before you start" lines (overview), the recipe's closing notes (last step) and any
+  ingredient a guide leaves out of the steps (Ingredients view). Import placeholders ("Servings not stated; set to
+  4…") are not repeated there; the overview already says it.
+- `tests/guide-data.test.mjs`: the four Stage 5 data checks on every authored guide, plus a test that breaks a
+  guide seven ways and expects each check to report it; variation and serving checks; every guides/*.js file is in
+  the service worker list. Proven to fail against broken code (variation time removed; a source line uncovered;
+  a guide file missing from sw.js).
+- `tests/guide-model.test.mjs`: two parser tests now call `parseGuide` directly (they pin parser behaviour;
+  `guideFor` returns the authored guide for those recipes now).
+- Service worker is network-first (the missing 12-12 commit, done here so phones pick up Release A).
+  `tests/sw.test.mjs` runs `sw.js` against a fake network and cache; both tests failed against the old
+  cache-first worker.
+- Cache `grocery-v11-guided-cards`; pinned in `tests/recipes.test.mjs`, `tests/pages-browser.mjs`,
+  `tests/pantry-math-browser.mjs`.
+- **Section 9 checks 1–20: 20 of 20 PASS locally** (`tests/acceptance-browser.mjs`, built app on
+  127.0.0.1:8792, synthetic data). Fixed on the way: "Watch the video" link was under 48 px tall at 320 px.
+  `tests/cook-mode-browser.mjs` PASS at all six widths. Planner and pantry-math browser suites PASS.
+- **Noticed, not changed** (fail identically on `main` `eb138df`, not part of the deploy gate):
+  `tests/pages-browser.mjs` expects the last recipe page to hold 8 (it holds 10 since the two 12-12 enchilada
+  recipes); `tests/saved-videos-browser.mjs` expects "116 of 116 recipes" (there are 118);
+  `tests/inventory-browser.mjs` compares a state that now includes the starter lettuce wraps recipe.
+
 ## Decisions and notes
+- "to taste" rows show "Amount not stated" on checklists: 527 rows use `taste | to taste`, and in Saved Videos it
+  means no amount was given. Authored steps say "to taste" where the recipe does (salt, pepper).
+- Variation options may carry `overrides.time` (≤80 chars, numbers from the source) shown as the overview time.
 - Fixture maker runs `initializeInventory` + `refreshRecipeLines` before saving, because the app runs both on
   every load and save; without them the fixture was a state the app never writes.
 
 ## Recipes done (authored guides)
-_none yet_
+- healthy-20261212-siete-enchiladas · aip-20261009-carnitas · family-20261009-1 (Release A)
 
 ## Photos done
 _none yet_
