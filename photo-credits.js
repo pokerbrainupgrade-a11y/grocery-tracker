@@ -8,11 +8,23 @@ export const PHOTO_LICENSES={
  Pixabay:{license:'Pixabay Content License',url:'https://pixabay.com/service/license-summary/',read:'2026-12-14'},
  'Wikimedia Commons':{license:'Public domain, CC0 or CC BY (named per photo)',url:'https://commons.wikimedia.org/wiki/Commons:Licensing',read:'2026-12-14'}
 };
-export const HERO_PHOTOS={};
-export const TECHNIQUE_PHOTOS={};
 // Which technique photo goes with a step ('recipe-id/step-id') or a cooking term (glossary id).
-export const STEP_PHOTOS={};
-export const TERM_PHOTOS={};
+// BEGIN PHOTO DATA
+export const HERO_PHOTOS={
+ "aip-20261009-carnitas":{file:"recipe-photos/hero/aip-20261009-carnitas.jpg",shows:"Crispy browned shredded pork piled in a black cast-iron skillet on a wooden board.",source:"https://unsplash.com/photos/a-pan-of-food-xKAzIHRbI4E",photographer:"ALLAN LAINEZ",site:"Unsplash",license:"Unsplash License",date:"2026-12-14",kind:"stock"},
+ "family-20261009-1":{file:"recipe-photos/hero/family-20261009-1.jpg",shows:"Chocolate chip cookies on a parchment-lined baking tray, one broken open to show melted chocolate.",source:"https://www.pexels.com/photo/homemade-cookies-on-a-tray-20558711/",photographer:"Meryem Şahin",site:"Pexels",license:"Pexels License",date:"2026-12-14",kind:"stock"},
+ "healthy-20261212-siete-enchiladas":{file:"recipe-photos/hero/healthy-20261212-siete-enchiladas.jpg",shows:"Rolled enchiladas baked under browned melted cheese in a white baking dish, scattered with chopped green herbs.",source:"https://www.pexels.com/photo/delicious-baked-enchiladas-with-cheese-topping-35081817/",photographer:"Zehra Yılmaz",site:"Pexels",license:"Pexels License",date:"2026-12-14",kind:"stock"}
+};
+export const TECHNIQUE_PHOTOS={
+ "shredding-pork":{file:"recipe-photos/technique/shredding-pork.jpg",shows:"A cooked pork shoulder in a metal roasting pan being pulled into shreds with a fork.",source:"https://commons.wikimedia.org/wiki/File:Pulled_pork_007.jpg",photographer:"Christian Geischeder",site:"Wikimedia Commons",license:"CC BY 3.0",date:"2026-12-14",kind:"stock"}
+};
+export const STEP_PHOTOS={
+ "aip-20261009-carnitas/shred":"shredding-pork"
+};
+export const TERM_PHOTOS={
+ "shred":"shredding-pork"
+};
+// END PHOTO DATA
 
 export function creditLine(e){
  if(e.kind==='generated')return 'AI-generated image ('+e.site+')';
