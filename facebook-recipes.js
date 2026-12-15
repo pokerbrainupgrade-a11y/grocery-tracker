@@ -1379,5 +1379,23 @@ export const FACEBOOK_RECIPES=[
     "ingredients": "Watermelon | taste | to taste\nPlain Greek yogurt | taste | to taste",
     "notes": "1. Blend watermelon.\n2. Pour into ice cube trays with Greek yogurt.\n3. Freeze.\nSource: The Moran Fam on Facebook, saved 2025-06-09 (item N-592).\nCompleteness: ingredients and method; amounts not stated — check the video before shopping.\nServings not stated; set to 20 as a placeholder.\nDog food, not for people.",
     "sourceCompleteness": "Ingredients"
+  },
+  {
+    "id": "fb-20261215-japanese-lemon-bread",
+    "name": "Japanese Lemon Bread (Whole-Lemon Almond Loaf)",
+    "recipeCategory": "Bread",
+    "protein": "Eggs & dairy",
+    "style": "Japanese",
+    "minutes": 125,
+    "baseServings": 8,
+    "collection": "Saved Videos",
+    "kind": "Dessert",
+    "url": "https://facebook.com/reel/2059574314715885/",
+    "originalIngredients": "2 whole lemons\n4 eggs\n2 cups almond flour\n3/4 cup honey\n1 teaspoon vanilla extract\n1 teaspoon baking powder",
+    "ingredients": "Lemons | 2 | each\nEggs | 4 | each\nAlmond flour | 2 | cup\nHoney | 0.75 | cup\nVanilla extract | 1 | tsp\nBaking powder | 1 | tsp",
+    "notes": "1. Boil the 2 whole lemons, skin and all, for 1 hour.\n2. Cut the boiled lemons open, remove the seeds, and put them in a blender.\n3. Blend until they form a thick yellow paste.\n4. Pour the paste into a bowl. Add the 4 eggs and 2 cups almond flour, and gently mix together.\n5. Add 1 teaspoon vanilla, 3/4 cup honey, and 1 teaspoon baking powder. Mix until combined.\n6. Pour the batter into a lined loaf pan.\n7. Bake at 350°F for 55 minutes.\nSource: Chef Kaito - Japanese Cooking on Facebook, posted 2026-12-14, saved 2026-12-15.\nCompleteness: full — ingredients, amounts and method from the video.\nServings not stated (makes 1 loaf); set to 8 as a placeholder.\nThe boiling step is what removes the bitterness from the lemon peel; do not skip or shorten it.\nPan size, lemon size and doneness cues were not stated in the video.\nThe creator says the pectin fiber in lemon peel feeds good gut bacteria; that is his claim, not verified.",
+    "timeLabel": "Prep about 10 min, boil 1 hr, bake 55 min at 350°F",
+    "dietaryLabel": "No wheat, butter or white sugar",
+    "sourceCompleteness": "Full"
   }
 ];
