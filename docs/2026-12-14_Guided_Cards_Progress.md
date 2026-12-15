@@ -12,13 +12,13 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 
 | Field | Value |
 |---|---|
-| Stage | 0 done → Stage 1 next |
+| Stage | 1 done → Stage 2 next |
 | Last commit | see `git log -1` on `guided-cards` |
-| Tests | 113 of 113 (baseline 112 + pre-sprint backup test) |
+| Tests | 122 of 122 |
 | Recipes with authored guides | 0 of 124 |
 | Photos | 0 hero · 0 technique |
 | Blockers | none |
-| Next action | Stage 1: `guide-model.js` parser + tests |
+| Next action | Stage 2: `cook-session.js` (optional `state.cookSessions`) + tests |
 
 ## Stage log
 
@@ -39,6 +39,16 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
   `tests/fixtures/make-pre-guided-fixture.mjs` from `eb138df` code (synthetic, `test:true`; every state field,
   an edited built-in recipe, a hand-added recipe, Family checklists, a receipt batch). Test
   `tests/pre-guided-backup.test.mjs` — proven to fail when `validate()` was deliberately broken, then restored.
+
+### Stage 1 — 2026-12-14
+- `guide-model.js`: `guideFor(recipe)` (authored guide while its `source` hash matches, else the parser),
+  `parseGuide`, `checklist`, `resolveStep` (amount tokens `{n}` and `{n:total}`), `applyChoices`,
+  `overviewFacts`, `recipeText`, `validGuide`, `readTimers`, `readTemp`. Registry `guides/index.js` (empty).
+- `original` in a step = 1-based line numbers of the recipe's `notes` (Family: of the card text).
+- All 124 recipes parse: 506 steps, 109 timers. `tests/guide-model.test.mjs` (9 tests); three were proven to
+  fail against deliberately broken code (FILLING line, hash check, unstated amounts).
+- Wired: `guide-model.js` in `build.mjs` and `sw.js` ASSETS; `guides/` copied whole by the build and
+  `guides/index.js` in ASSETS.
 
 ## Decisions and notes
 - Fixture maker runs `initializeInventory` + `refreshRecipeLines` before saving, because the app runs both on
