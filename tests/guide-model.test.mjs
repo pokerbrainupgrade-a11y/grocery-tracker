@@ -30,7 +30,7 @@ test('all 124 recipes return a guide of the same shape from the built-in parser'
 
 // Failure caught: the pumpkin pies "FILLING: …" line (unnumbered, between steps 2 and 3) dropped or moved.
 test('pumpkin pies: the unnumbered FILLING line between steps 2 and 3 is its own step; COOKIE DOUGH is "Before you start"',()=>{
- const r=byId('starter-20261009-pumpkin-pies'),g=guideFor(r),lines=sourceLines(r);
+ const r=byId('starter-20261009-pumpkin-pies'),g=parseGuide(r),lines=sourceLines(r);
  assert.deepEqual(g.steps.map(s=>s.text.slice(0,8)),['Heat ove','Scoop 16','FILLING:','Fill 8 c']);
  assert.equal(g.steps[2].title,'Filling');assert.match(lines[g.steps[2].original[0]-1],/^FILLING:/);
  assert.ok(g.before.some(n=>/^COOKIE DOUGH:/.test(lines[n-1])));assert.ok(g.notes.some(n=>/^Use pasteurized cream cheese/.test(lines[n-1])));

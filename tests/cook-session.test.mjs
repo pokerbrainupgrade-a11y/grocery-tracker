@@ -7,7 +7,7 @@ import {seed,migrate,validate} from '../model.js';
 import {ensurePlanner} from '../planner-engine.js';
 import {initializeInventory} from '../inventory-model.js';
 import {refreshRecipeLines} from '../recipe-model.js';
-import {guideFor,checklist} from '../guide-model.js';
+import {parseGuide,checklist} from '../guide-model.js';
 import {FAMILY_RECIPES} from '../family-recipes.js';
 import {newSession,validSession,dropBadSessions,cleanSessions,reconcile,toggle,startTimer,pauseTimer,resumeTimer,resetTimer,extendTimer,tick,secondsLeft,finishedAgo,timerKey,clock} from '../cook-session.js';
 
@@ -15,7 +15,7 @@ const T0=Date.UTC(2026,11,14,18,0,0);
 const memory=()=>{const values=new Map();return {getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)};};
 const recipe=(s,id)=>s.recipes.find(r=>r.id===id)||FAMILY_RECIPES.find(r=>r.id===id);
 const servingsOf=r=>r.baseServings??null;
-function cooking(s,id,now,edit){const g=guideFor(recipe(s,id)),session=newSession(g,{servings:servingsOf(recipe(s,id))},now);edit?.(session,g);s.cookSessions={...s.cookSessions,[id]:session};return session;}
+function cooking(s,id,now,edit){const g=parseGuide(recipe(s,id)),session=newSession(g,{servings:servingsOf(recipe(s,id))},now);edit?.(session,g);s.cookSessions={...s.cookSessions,[id]:session};return session;}
 // What app.js does on load and on import, before saving.
 function importLike(raw){const s=migrate(raw);ensurePlanner(s);initializeInventory(s);refreshRecipeLines(s);cleanSessions(s);validate(s);return s;}
 
@@ -75,7 +75,7 @@ test('backup round trip keeps sessions exactly',()=>{
 
 // Failure caught: an app update with a changed guide throwing away all progress or pointing at a missing step.
 test('when the guide changes, matching checkmarks stay and the step moves to the nearest valid one',()=>{
- const r=seed().recipes.find(r=>r.id==='starter-20261009-chili'),g=guideFor(r);
+ const r=seed().recipes.find(r=>r.id==='starter-20261009-chili'),g=parseGuide(r);
  const old={...newSession(g,{},T0),source:'old-hash',gathered:['r0','r99'],done:['s1','s9'],view:'step',step:'s9',timers:{'s9/t0':{status:'running',min:60,max:60,duration:60,endsAt:T0+60000,remaining:null,label:'x',stepId:'s9',finishedAt:null,extended:false}},choices:{gone:'x'}};
  const fixed=reconcile(old,g,checklist(r,g).map(x=>x.id),g.equipment.map(e=>e.id));
  assert.deepEqual(fixed.gathered,['r0']);assert.deepEqual(fixed.done,['s1']);assert.equal(fixed.step,'s2');assert.deepEqual(fixed.timers,{});assert.deepEqual(fixed.choices,{});assert.equal(fixed.source,g.source);assert.ok(validSession(fixed));
