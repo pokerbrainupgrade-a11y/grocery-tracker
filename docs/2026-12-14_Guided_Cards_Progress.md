@@ -12,13 +12,13 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 
 | Field | Value |
 |---|---|
-| Stage | Release A committed on `guided-cards` → merge, push, verify live; then Stage 5 |
+| Stage | 5 done (124 of 124 hand-written guides) → Stage 6 photos |
 | Last commit | see `git log -1` on `guided-cards` |
-| Tests | 142 of 142 (`npm test`) |
-| Recipes with authored guides | 3 of 124 |
+| Tests | 149 of 149 (`npm test`) |
+| Recipes with authored guides | 124 of 124 |
 | Photos | 0 hero · 0 technique |
 | Blockers | none |
-| Next action | Merge `guided-cards` to `main` (fast-forward), push, confirm the Pages deploy and the live cache `grocery-v11-guided-cards`; then Stage 5 batch 1 (Healthy) |
+| Next action | Stage 6: photo pilot (3 heroes + shredding-pork) decides the download route; then photo batches into `recipe-photos/` + `photo-credits.js`; then Release B |
 
 ## Stage log
 
@@ -123,6 +123,25 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
   recipes); `tests/saved-videos-browser.mjs` expects "116 of 116 recipes" (there are 118);
   `tests/inventory-browser.mjs` compares a state that now includes the starter lettuce wraps recipe.
 
+### Release A — live 2026-12-14
+- `main` fast-forwarded `eb138df..0b84d78`, pushed; Pages deploy run 49450206086 succeeded; live `sw.js` serves
+  `grocery-v11-guided-cards`. Checks 1–20 on the live site, fresh Playwright profile: **20 of 20 PASS**
+  (`local-playwright-results/acceptance-live-A/report.json`).
+
+### Stage 5 — 2026-12-14
+- 121 guides written by hand in 11 batches by parallel writer sessions, each on its own recipe list, against
+  `docs`-style rules (scratch `stage5/WRITER_BRIEF.md`), each batch checked with the four data checks before
+  merging, then merged and committed one batch per commit in order Healthy → Starter → AIP → Family → Saved
+  Videos Full → Partial (2) → Ingredients (4). Own skeptical re-reads: Healthy chicken bowls, Peach Cobbler (Family),
+  plus the writers' own three-per-batch re-reads.
+- Two slips, both fixed forward: the Starter commit (3cec53e) went in with 3 parser-pinned tests failing (they
+  now call `parseGuide`); the batch merge imported but never registered `VIDEO_GUIDES`, caught by the
+  new "all 124 recipes open with a hand-written guide" test and fixed in 9859dbd. Batch commits since use a script
+  that refuses to commit unless the full suite shows 0 failures.
+- `cookAmount` shows 0.333/0.666 as ⅓/⅔ (hot cocoa water).
+- Writers' notes on source gaps (missing temps, unused ingredients, conflicts) are kept for the record's
+  "Noticed, not changed" list; sources were not edited.
+
 ## Decisions and notes
 - "to taste" rows show "Amount not stated" on checklists: 527 rows use `taste | to taste`, and in Saved Videos it
   means no amount was given. Authored steps say "to taste" where the recipe does (salt, pepper).
@@ -131,7 +150,7 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
   every load and save; without them the fixture was a state the app never writes.
 
 ## Recipes done (authored guides)
-- healthy-20261212-siete-enchiladas · aip-20261009-carnitas · family-20261009-1 (Release A)
+- All 124 (Release A: Siete enchiladas, carnitas, Quincy cookies; Stage 5: the other 121).
 
 ## Photos done
 _none yet_
