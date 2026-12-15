@@ -41,8 +41,12 @@ test('pumpkin pies: the unnumbered FILLING line between steps 2 and 3 is its own
 // Failure caught: an invented amount or timer on a Saved Video that states none.
 test('an all-unstated recipe shows "Amount not stated" everywhere and gets no invented timer',()=>{
  const r=byId('fb-20261130-cheesy-chicken-patties'),g=guideFor(r);
- assert.ok(checklist(r,g,1).every(row=>row.text==='Amount not stated'&&row.amount===null));
- for(const s of g.steps){assert.deepEqual(s.timers,[]);for(const item of resolveStep(r,s,2).items)assert.equal(item.text,'Amount not stated');}
+ // Both the parser-built guide and the hand-written one: no amount, no timer, no number in any step's list.
+ for(const guide of [parseGuide(r),g]){
+  assert.ok(checklist(r,guide,1).every(row=>row.text==='Amount not stated'&&row.amount===null));
+  for(const s of guide.steps){assert.deepEqual(s.timers||[],[]);for(const item of resolveStep(r,s,2).items)assert.ok(!/\d/.test(item.text),item.text);}
+ }
+ for(const s of parseGuide(r).steps)for(const item of resolveStep(r,s,2).items)assert.equal(item.text,'Amount not stated');
  const facts=overviewFacts(r,g);assert.equal(facts.servingsStated,false,'"Servings not stated; set to 4 as a placeholder" is not a fact');assert.equal(facts.incompleteVideo,true);
  assert.match(recipeText(r,g),/Completeness: ingredients and method; amounts not stated/);
 });
