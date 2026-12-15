@@ -12,13 +12,13 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 
 | Field | Value |
 |---|---|
-| Stage | 6 done (124 heroes: 76 stock, 48 generated; 63 technique) → Release B |
+| Stage | Done — Release B live (checks 22 of 22 on the live site) |
 | Last commit | see `git log -1` on `guided-cards` |
 | Tests | 150 of 150 (`npm test`) |
 | Recipes with authored guides | 124 of 124 |
 | Photos | 124 hero (76 stock · 48 generated) · 63 technique (stock) · 0 missing · 21 MB |
 | Blockers | none |
-| Next action | Release B: full local run 1–22, fast-forward `main`, push, watch deploy, live checks 1–22 and live walkthrough, verification record |
+| Next action | none — record: `docs/2026-12-14_Guided_Cards_Verification_v1.md` |
 
 ## Stage log
 
@@ -174,3 +174,10 @@ Brief: `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md`. Resume from this file
 - Checks 21 and 22 added and proved failing (a broken guide hash; a photo missing from the review record).
   Local run with stock photos only: 22 of 22.
 - Cache bumped to `grocery-v12-guided-photos`.
+
+### Release B — live 2026-12-14
+- Local: 22 of 22, cook-mode walk PASS at 320–1280 px, photo screens viewed at 390 and 1440 px.
+- `main` fast-forwarded `0b84d78..3829fcc`, pushed; Pages deploy run 49461665344 succeeded; live `sw.js` serves
+  `grocery-v12-guided-photos`. Live checks 1–22 in fresh profiles: **22 of 22**. Live walkthrough
+  (`tests/live-walkthrough-browser.mjs`): PASS.
+- Record: `docs/2026-12-14_Guided_Cards_Verification_v1.md`; rejects: `docs/2026-12-14_Guided_Cards_Photo_Rejects.md`.

@@ -1,0 +1,652 @@
+# Guided Recipe Cards — photo rejects and missing photos
+
+Every candidate photo that was looked at and turned down, with the reason, for the Stage 6 photo sprint (2026-12-14).
+Accepted photos are in `photo-credits.js`; the accuracy review of each accepted photo is `tests/fixtures/photo-review.json`.
+
+## Rejected in the final contact-sheet review (after a batch had accepted them)
+
+- `fb-20261130-ramen-steak-skillet`: photo adds a soft-boiled egg and red peppers the recipe does not use, and has no cheese.
+- `fb-20261130-salmon-penne-mascarpone`: long noodles in a thin butter sauce, not penne in a mascarpone sauce.
+- `fb-20261130-sous-vide-beef-heart`: served over rice; the recipe serves it with buckwheat gravy.
+- `fb-20261130-ramsay-texas-steak-eggs`: fried eggs, home fries and oranges where the recipe scrambles eggs; uploader posts AI-assisted work, so the photo's origin is uncertain.
+- `fb-20261130-oven-fried-catfish`: a deep-fried restaurant plate with fries for a recipe titled No Deep Frying.
+- `fb-20261130-ramsay-steak-sandwich`: a bun with lettuce and tomato; the recipe uses chargrilled bread and neither lettuce nor tomato.
+- `fb-20261130-texas-roadhouse-rolls`: same file as Sweet Butter Rolls (Pexels 34560964); kept there, where the glass dish and egg fit the recipe.
+- `fb-20261130-grinchmas-rice-krispies`: plain golden bars; the recipe colours them neon green with red hearts.
+- `fb-20261130-loaded-steak-bowl`: soft-boiled egg and pickled vegetables; the recipe has a fried egg, purple sweet potato and avocado, none visible.
+- `fb-20261130-sunday-dinner-pork-cabbage`: a crumb-coated chop alone; the recipe flour-coats the pork and serves it with cabbage and bean stew.
+- `fb-20261130-michelin-french-toast`: topped with yogurt and granola, which the recipe does not use; no flambeed-fig sauce.
+- `fb-20261130-smores-cookie-dough-bars`: same file as S'mores Cookie Bars (Commons, Rachel Kramer Bussel); kept there, where marshmallows and a graham base match the recipe.
+- `fb-20261130-watermelon-dog-treats`: a dog eating a fresh watermelon slice; the recipe makes frozen watermelon-yogurt cubes.
+- `fb-20261130-onion-celery-garlic-broth`: a sealed jar of amber liquid that reads as honey, not broth.
+- `starter-20261009-tomato-soup`: same Unsplash photo (kF2DHADo9Bo) as Roasted Tomato & Red Pepper Soup; kept there.
+- `starter-20261009-chili`: same Unsplash photo (HNVi6m5KCr8) as 20-Year Cookoff-Winning Chili; kept there.
+- `healthy-20261009-turkey-meatballs`: dark brown meatballs that read as beef or lamb; the page does not name the meat and the recipe is turkey.
+- `aip-20261009-coconut-soup`: the photographer's chicken and squash curry; curry can carry chili and seed spices, which AIP excludes, and no bok choy or shiitake is visible.
+- `aip-20261009-turkey-stuffing`: carved turkey with a salt-and-pepper shaker in front (black pepper is excluded on AIP) and no stuffing.
+- `aip-20261009-scallops`: a single round piece that reads as a fish cake, with chanterelles the recipe does not use.
+- `family-20261009-0`: hands crimping raw dough; Family photos show the finished dish only.
+- `starter-20261009-salmon`: salmon with zucchini and mustard, where the recipe has mushrooms, lemon and dill; replaced by Pexels 26763442 (dill salmon in foil).
+
+Every recipe above then received a generated image (or, for the starter salmon, the replacement stock photo).
+
+## Rejected while searching, by batch
+
+### generated (1)
+
+- `starter-20261009-tomato-soup` — first image added a cream swirl to the soup (cream is not in the recipe); regenerated with no cream or garnish
+
+### pilot (11)
+
+- `healthy-20261212-siete-enchiladas` https://www.pexels.com/photo/authentic-mexican-enchiladas-with-salsa-31823007/ — looks like chilaquiles (folded chips under sauce and crema), not rolled baked enchiladas
+- `healthy-20261212-siete-enchiladas` https://pixabay.com/photos/enchilada-mexican-food-plate-meal-245236/ — shredded-meat enchiladas buried under lettuce salad with refried beans and jalapeño; not ground beef baked under cheese
+- `aip-20261009-carnitas` https://www.pexels.com/photo/soup-in-bowl-on-tray-18354021/ — meat not identified as pork, sits in orange chili-looking broth, served with green chili salsa; not AIP
+- `aip-20261009-carnitas` https://www.pexels.com/photo/steaming-tender-pulled-pork-on-rustic-wooden-board-36850055/ — red chili flakes visible all over the pork; not AIP
+- `aip-20261009-carnitas` https://pixabay.com/photos/pork-meat-slow-cooked-food-dinner-1329681/ — pulled pork in a white bread bun; grain, not lettuce cups
+- `aip-20261009-carnitas` https://www.pexels.com/photo/shredded-meat-on-clay-bowls-14006143/ — taco-stand buffet with corn and red chili-sauced meat, printed flyer in frame
+- `aip-20261009-carnitas` https://pixabay.com/photos/pork-pulled-pork-pig-flesh-7009879/ — smoked BBQ pulled pork with orange barbecue sauce being drizzled on; sauce and rub likely tomato/pepper
+- `aip-20261009-carnitas` https://commons.wikimedia.org/wiki/File:Kilo_de_carnitas.jpg — pork on crumpled foil in a hand, branded soda bottle with readable label and people in frame
+- `aip-20261009-carnitas` https://commons.wikimedia.org/wiki/File:CAZO_DE_CARNITAS.jpg — large unshredded pork chunks in a commercial frying vat; not the served shredded dish
+- `aip-20261009-carnitas` https://unsplash.com/photos/a-piece-of-food-that-is-on-a-plate-gYZXvNAuBcU — breaded pork cutlet (tonkatsu) with cabbage; breaded is not AIP and not shredded
+- `family-20261009-1` https://unsplash.com/photos/freshly-baked-chocolate-chip-cookies-on-a-cooling-rack-QoAjF_FKG1s — cookies contain visible nut pieces and flaky salt; the family recipe has no nuts
+
+### videos-full (24)
+
+- `fb-20261130-quick-pickled-red-onions` https://unsplash.com/photos/a-glass-jar-filled-with-red-onions-on-top-of-a-counter-uGkDFEIw1eE — Green herbs mixed into the onions; recipe is onions and brine only. Two-jar photo is cleaner.
+- `fb-20261130-quick-pickled-red-onions` https://unsplash.com/photos/a-pile-of-sliced-red-onions-with-anise-on-top-V7T-N-GqxoQ — Unsplash+ (not free); also star anise on top.
+- `fb-20261130-balsamic-chicken-crock-pot` https://unsplash.com/photos/a-person-holding-a-pan-filled-with-food-VsITyo-Lwsg — Shows meatballs or patties in red sauce, not chicken thighs.
+- `fb-20261130-boiled-lemon-honey-cake` https://www.pexels.com/photo/delicious-lemon-cake-with-slices-on-table-40915800/ — Loaf has a white sugar glaze; recipe is an unglazed flourless lemon-honey cake.
+- `fb-20261130-basque-burnt-cheesecake` https://www.pexels.com/photo/basque-burnt-cheesecake-on-metal-table-38648017/ — Acceptable but softer focus; the Kezia Lynn photo shows the cut texture better.
+- `fb-20261130-cannoli-espresso-martini` https://www.pexels.com/photo/coupe-glass-with-coffee-cocktail-15389024/ — Thin foam layer and very dark scene; chosen photo shows a thick creamy top closer to the cannoli cream.
+- `fb-20261130-polyjuice-cocktail` https://www.pexels.com/photo/fruit-cocktail-on-black-backgrounf-16557596/ — Tall glass with mint sprigs and a foam head; recipe has no mint.
+- `fb-20261130-polyjuice-cocktail` https://www.pexels.com/photo/green-cocktail-with-limes-in-a-glass-6577234/ — Mojito-style drink with muddled lime pieces and mint, orange slice garnish; not the recipe.
+- `fb-20261130-toasted-marshmallow-hot-cocoa` https://www.pexels.com/photo/hot-chocolate-with-marshmallows-in-mug-5419231/ — Acceptable, but small in frame with a lot of empty table; overhead mug chosen instead.
+- `fb-20261130-witches-brew-cocktail` https://www.pexels.com/photo/mystical-cocktail-with-smoke-on-black-background-30840126/ — Dry-ice fog rising out of the drink itself; recipe says never put dry ice in a drink.
+- `fb-20261130-witches-brew-cocktail` https://www.pexels.com/photo/smoke-coming-out-of-glass-5546964/ — Dry-ice smoke in the glass (contradicts the safety note) and a clear drink, not orange.
+- `fb-20261130-witches-brew-cocktail` https://www.pexels.com/photo/vibrant-orange-cocktail-in-a-martini-glass-31331982/ — Glass rim cut off by the 4:3 crop; the sister shot 31331981 fits.
+- `fb-20261130-witches-brew-cocktail` https://www.pexels.com/search/halloween%20cocktail/ — Halloween results are red drinks, eyeball/skull props or people's faces; none match an orange-juice and coconut drink.
+- `fb-20261130-grinch-rice-krispie-treats` https://unsplash.com/photos/a-stack-of-crispy-rice-treats-on-a-dark-background-J-YovO9FLYw — Plain beige treats; recipe tints them red and green with green frosting.
+- `fb-20261130-grinch-rice-krispie-treats` https://pixabay.com/photos/rice-krispy-treats-marshmallow-4308945/ — Rainbow fruity-cereal treats with blue and orange; contradicts red and green.
+- `fb-20261130-grinch-rice-krispie-treats` https://commons.wikimedia.org/wiki/File:Diamond_Krispie_Treat_(28926770280).jpg — Commons results are plain or branded Kellogg's treats; others are CC BY-SA (not allowed).
+- `fb-20261130-husky-dog-treats` https://pixabay.com/photos/dog-biscuit-cookie-biscuit-reward-7662679/ — Bone-shaped biscuit; recipe makes round balls.
+- `fb-20261130-husky-dog-treats` https://pixabay.com/photos/dog-food-treats-pet-food-feed-3226266/ — Commercial chews and bone-shaped treats.
+- `fb-20261130-husky-dog-treats` https://www.pexels.com/photo/homemade-dog-biscuits-baking-in-oven-39963125/ — Bone-shaped cut-out biscuits; recipe makes round balls.
+- `fb-20261130-onion-honey-citrus-syrup` https://www.pexels.com/photo/pickled-onions-in-clear-glass-jar-12181051/ — Pickled onions in vinegar brine, not onion in honey with citrus.
+- `fb-20261130-sweet-butter-rolls` https://www.pexels.com/photo/a-homemade-bread-on-a-tray-15997563/ — Rolls flecked with herbs and a person in the background; recipe rolls are plain and sweet.
+- `fb-20261130-sweet-butter-rolls` https://www.pexels.com/photo/a-homemade-bread-on-a-tray-15997564/ — Same herb-flecked rolls; not plain sweet butter rolls.
+- `fb-20261130-sweet-butter-rolls` https://www.pexels.com/photo/fresh-bread-rolls-with-butter-on-dining-table-38864396/ — Restaurant placemat with readable printed text and address under the basket.
+- `fb-20261130-sweet-butter-rolls` https://www.pexels.com/photo/freshly-baked-garlic-herb-dinner-rolls-34560965/ — Garlic-herb rolls; herbs not in recipe.
+
+### videos-ingredients-1 (26)
+
+- `fb-20261130-oven-fried-catfish` https://www.pexels.com/photo/cooked-food-on-ceramic-plate-11568788/ — whole breaded fish with tail on greens; not titled as catfish; Commons plate names catfish and shows fillets
+- `fb-20261130-oven-fried-catfish` https://www.pexels.com/photo/close-up-shot-of-a-cooked-fish-14984051/ — whole fried fish, not breaded fillets
+- `fb-20261130-oven-fried-catfish` https://www.pexels.com/photo/fried-fish-with-lemon-wedges-and-a-spoon-17600132/ — small battered fish strips in a fry basket; not cornmeal-dredged fillets, fish not identified
+- `fb-20261130-stuffed-fried-catfish` https://www.pexels.com/photo/delicious-southern-fried-fish-and-fries-28449691/ — fried fish platter with fries and hush puppies; not stuffed fillets, no stuffed potatoes
+- `fb-20261130-oven-fried-catfish` https://commons.wikimedia.org/wiki/File:Fried_Catfish_at_Middendorf%27s.jpg — thin catfish strips piled on bread with fries; person's torso in frame
+- `fb-20261130-oven-fried-catfish` https://commons.wikimedia.org/wiki/File:Chicken_Express_Catfish_Snack.jpg — branded cup with a readable restaurant logo in frame
+- `fb-20261130-stuffed-fried-catfish` https://commons.wikimedia.org/wiki/File:Catfish_Hope,_Arkansas.jpg — plain fried catfish plate; recipe is a stuffed double fillet with twice-stuffed potatoes (used for oven-fried catfish instead)
+- `fb-20261130-spaghetti-mini-meatballs` https://unsplash.com/photos/g9HxajIIvX4 — sun-dried tomato or red pepper pieces and greens mixed in; recipe is plain tomato sauce
+- `fb-20261130-fettuccine-alfredo-roman` https://unsplash.com/photos/fettuccine-alfredo-pasta-with-parsley-garnish-S9VyNETmOlw — heap of parsley and mushroom pieces; recipe says no parsley
+- `fb-20261130-fettuccine-alfredo-roman` https://unsplash.com/photos/a-plate-of-food-on-a-wooden-table-Jrvcg9My0B4 — chicken pieces in the pasta
+- `fb-20261130-fettuccine-alfredo-roman` https://www.pexels.com/photo/traditional-italian-fettuccine-alfredo-pasta-on-ceramic-plate-11220208/ — chicken pieces in the pasta
+- `fb-20261130-fettuccine-alfredo-roman` https://www.pexels.com/photo/delicious-fettuccine-alfredo-dish-captured-indoors-37336686/ — chicken pieces in the pasta and a person in frame
+- `fb-20261130-italian-meatballs` https://www.pexels.com/photo/delicious-meatballs-in-rich-tomato-sauce-34314421/ — chunky sauce with diced pepper pieces; recipe is smooth passata
+- `fb-20261130-italian-meatballs` https://www.pexels.com/photo/pan-with-saucy-meatballs-frying-on-gas-stove-in-kitchen-6248799/ — meatballs fried with sliced red and orange peppers
+- `fb-20261130-salmon-penne-mascarpone` https://unsplash.com/photos/salmon-fillet-with-pasta-and-lemon-on-a-white-plate-vgE_xo2FtWY — same dish shot from far away in a dark restaurant; dish is small in frame
+- `fb-20261130-roasted-tomato-pepper-soup` https://unsplash.com/photos/ivryZt47zx4 — tomato soup with croutons beside plain bread with salad filling; not grilled cheese
+- `fb-20261130-ramsay-texas-steak-eggs` https://www.pexels.com/photo/delicious-breakfast-plate-with-scrambled-eggs-30195632/ — steak mostly hidden under gravy; toast, salad and red peppers dominate
+- `fb-20261130-ramsay-texas-steak-eggs` https://unsplash.com/photos/a-plate-of-food-with-eggs-and-meat-on-it-UVZpj850VSM — fried eggs with hollandaise on toast, sliced steak; eggs-benedict style, not grilled steak with eggs
+- `fb-20261130-ramsay-texas-steak-eggs` https://unsplash.com/photos/a-white-plate-topped-with-meat-and-eggs-6QAhC4Val74 — filet medallion with mushrooms and roasted tomatoes; not a grilled ribeye
+- `fb-20261130-ramsay-texas-steak-eggs` https://unsplash.com/photos/a-white-plate-topped-with-meat-and-eggs-i3N9LJuGIFs — pan-cooked chops with red sauce and onions; not grilled steak
+- `fb-20261130-ramsay-texas-steak-eggs` https://unsplash.com/photos/a-white-plate-topped-with-meat-and-eggs-DRf5fhBCAhM — chilaquiles with tortilla chips and pepper-studded potatoes
+- `fb-20261130-ramsay-texas-steak-eggs` https://www.pexels.com/photo/gourmet-steak-and-eggs-with-spinach-on-plate-37120571/ — sliced steak on spinach with fried eggs, low light; the Pixabay shot shows a grilled steak more clearly
+- `fb-20261130-ramsay-texas-steak-eggs` https://www.pexels.com/photo/fried-potatoes-sauce-steak-and-fired-egg-on-tray-15514358/ — burger-style patty under a fried egg with ketchup-like dip; not a steak
+- `fb-20261130-ramen-steak-skillet` https://www.pexels.com/photo/delicious-cast-iron-beef-and-egg-dish-flat-lay-36480215/ — near-duplicate of the chosen shot
+- `fb-20261130-ramen-steak-skillet` https://www.pexels.com/photo/photo-of-noodles-on-pan-near-wooden-chopping-board-with-oranges-4368804/ — thick udon-style noodles with decorative fern leaves; not ramen
+- `fb-20261130-ramen-steak-skillet` https://www.pexels.com/photo/top-view-photo-of-noodles-with-meat-4368803/ — thick udon-style noodles with decorative fern leaves; not ramen
+
+### videos-ingredients-2 (38)
+
+- `fb-20261130-bobby-flay-fried-chicken` https://www.pexels.com/photo/whole-fried-chicken-with-honey-and-sesame-seeds-14901472/ — whole glazed chicken covered in sesame seeds, not dredged double-dip pieces; branded red box edges in frame
+- `fb-20261130-bobby-flay-fried-chicken` https://www.pexels.com/photo/crispy-honey-chicken-on-white-plate-37107097/ — Indonesian-style boneless glazed bites with sesame and chili, not bone-in Southern fried chicken
+- `fb-20261130-ramsay-steak-sandwich` https://unsplash.com/photos/7QArL0IMyBM — shredded braised meat with white sauce in a long roll, not sliced seared steak
+- `fb-20261130-ramsay-steak-sandwich` https://unsplash.com/photos/faHNlGOlAmo — shredded braised meat sub with sauce, not sliced steak; person in background
+- `fb-20261130-ramsay-steak-sandwich` https://unsplash.com/photos/FfnlWw4cOvM — shredded braised meat sandwich, not sliced steak
+- `fb-20261130-ramsay-steak-sandwich` https://www.pexels.com/photo/delicious-meat-dish-on-table-14987799/ — restaurant name stamped on the plate (readable text); katsu-sando toast, no lettuce or relish
+- `fb-20261130-ramsay-steak-sandwich` https://www.pexels.com/photo/sandwiches-on-a-plate-top-with-basil-leaves-14987827/ — katsu-sando style toast with no lettuce or relish; wine glass and diner dominate frame
+- `fb-20261130-ramsay-steak-sandwich` https://www.pexels.com/photo/sizzling-steak-sandwich-with-crispy-fries-38673828/ — close-up mostly shows fries and shredded meat; sandwich form not visible
+- `fb-20261130-ramsay-spicy-beef-salad` https://unsplash.com/photos/a-plate-of-food-with-broccoli-tomatoes-and-meat-fB07i0-dfRw — stir-fried beef with broccoli, okra, corn and mushrooms; not a Thai-style beef salad
+- `fb-20261130-ramsay-spicy-beef-salad` https://unsplash.com/photos/a-white-plate-topped-with-meat-and-veggies-_2kxbpWQnLw — Western steak salad with avocado and black olives, not in the recipe
+- `fb-20261130-ramsay-spicy-beef-salad` https://www.pexels.com/photo/red-sauce-on-white-ceramic-plate-14226656/ — meat not clearly beef, held in a hand on a takeaway tray; dish hard to read
+- `fb-20261130-ramsay-spicy-beef-salad` https://www.pexels.com/photo/gourmet-steak-salad-with-fresh-vegetables-38495631/ — steak salad with creamy dressing and a printed card with text in frame; not Thai-style
+- `fb-20261130-sicilian-bottled-tomato-sauce` https://www.pexels.com/photo/homemade-tomato-sauce-with-bread-slice-37482870/ — thick spread on a plate with bread, looks like pepper relish rather than bottled passata
+- `fb-20261130-greek-tzatziki` https://unsplash.com/photos/creamy-dip-with-cucumber-dill-and-olive-on-plate-gNWwfcsD4ZQ — dill and olive garnish plus a cheese and vegetable platter behind; recipe has no herbs
+- `fb-20261130-greek-tzatziki` https://www.pexels.com/photo/tzatziki-on-ceramic-bowl-5191819/ — garnished with mint and a walnut; recipe explicitly says no mint and has no nuts
+- `fb-20261130-greek-tzatziki` https://www.pexels.com/photo/creamy-tzatziki-dip-with-fresh-dill-garnish-36378878/ — heavy dill garnish not in the recipe; dark, soft-focus shot
+- `fb-20261130-garlic-confit-tomatoes-burrata` https://www.pexels.com/photo/gourmet-burrata-with-tomato-sauce-dish-29380175/ — burrata on a sliced-tomato sauce with paprika dusting and a fried leaf, not roasted whole cherry tomatoes
+- `fb-20261130-garlic-confit-tomatoes-burrata` https://www.pexels.com/photo/delicious-cherry-tomato-and-burrata-dish-in-glass-bowl-34772658/ — burrata hidden under the tomatoes in a dessert glass; cheese barely visible
+- `fb-20261130-bacon-onion-jam` https://www.pexels.com/photo/bread-with-jam-19993439/ — onion jam over cream spread on toast; no bacon visible and cream spread not in recipe
+- `fb-20261130-bacon-onion-jam` https://unsplash.com/photos/a-frying-pan-filled-with-fried-food-and-a-wooden-spoon-lBV0Nbj9qNI — plain caramelized onions in a pan; no bacon
+- `fb-20261130-bacon-onion-jam` https://unsplash.com/photos/a-bowl-of-food-with-a-spoon-next-to-it-lHOFfDELBI0 — plain caramelized onions in a bowl; no bacon
+- `fb-20261130-bacon-onion-jam` https://unsplash.com/photos/a-spoon-full-of-food-sitting-on-top-of-a-jar-bDmTwRIc0Hc — yellow-green relish or chutney, not a dark bacon onion jam
+- `fb-20261130-bacon-onion-jam` https://unsplash.com/photos/a-jar-of-food-eDQO5mc187M — pale fruit-style jam in jars; no bacon or onion visible
+- `fb-20261130-roasted-garlic-bread` https://www.pexels.com/photo/freshly-baked-cheesy-garlic-dinner-rolls-34300132/ — pull-apart rolls with orange cheese in a lined dish, looks like a different cheese bake; the chosen photo shows garlic and Parmesan
+- `fb-20261130-roasted-garlic-bread` https://www.pexels.com/photo/a-cheesy-garlic-bread-on-a-ceramic-plate-9951852/ — person's legs and sleeve visible under the plate
+- `fb-20261130-steak-pan-sauce` https://www.pexels.com/photo/sauce-being-poured-over-steak-with-vegetables-18752173/ — usable, but sauce comes from a gravy boat rather than the pan; the copper-saucepan shot fits a pan sauce better
+- `fb-20261130-steak-pan-sauce` https://www.pexels.com/photo/a-close-up-shot-of-a-person-pouring-sauce-on-a-steak-meal-14077455/ — green chimichurri-style herb sauce, not a cream and balsamic pan sauce
+- `fb-20261130-steak-pan-sauce` https://www.pexels.com/photo/woman-pouring-sauce-on-a-steak-19119676/ — readable restaurant branding on the server's shirt
+- `fb-20261130-crispy-sweet-potato-balls` https://www.pexels.com/photo/close-up-of-golden-crispy-potato-balls-30648979/ — white-potato balls, not sweet potato
+- `fb-20261130-crispy-sweet-potato-balls` https://www.pexels.com/photo/crispy-golden-potato-balls-on-black-plate-39572218/ — white-potato balls, not sweet potato
+- `fb-20261130-crispy-sweet-potato-balls` https://pixabay.com/photos/asia-taiwan-snack-food-671266/ — Taiwanese shaved-ice dessert with red beans and taro, not fried balls
+- `fb-20261130-crispy-sweet-potato-balls` https://pixabay.com/photos/it-burns-it-mold-street-food-1323737/ — pale grilled balls on a street-food grill, not fried sweet potato; skewers of eggs in frame
+- `fb-20261130-crispy-sweet-potato-balls` https://unsplash.com/photos/a-basket-of-food-on-a-wooden-table-aBy9f4vpjys — breaded croquettes with ketchup and mayo dips; not identified as sweet potato
+- `fb-20261130-crispy-sweet-potato-balls` https://commons.wikimedia.org/wiki/File:Fried_Sweet_Potato_Balls,_Mar_2026.jpg — license is CC BY-SA 4.0 (not allowed); also File:地瓜球.jpg and File:公館夜市地瓜球 2019.jpg are CC BY-SA 4.0
+- `fb-20261130-carrot-retinol-salad` https://www.pexels.com/photo/healthy-carrot-and-lettuce-salad-in-white-bowl-38288635/ — roasted carrot sticks on lettuce, not raw carrot ribbons
+- `fb-20261130-carrot-retinol-salad` https://www.pexels.com/photo/close-up-shot-of-cooked-food-on-the-plate-6646080/ — shredded carrot garnish beside rice and grilled meat; not a carrot salad
+- `fb-20261130-texas-roadhouse-rolls` https://www.pexels.com/photo/a-homemade-bread-on-a-tray-15997563/ — torn rustic rolls with herb butter; diner's body in background
+- `fb-20261130-texas-roadhouse-rolls` https://www.pexels.com/photo/freshly-baked-golden-dinner-rolls-in-oven-38314235/ — pale, uneven rolls shot inside an oven; the glass-dish shot is clearer
+
+### videos-ingredients-3 (35)
+
+- `fb-20261130-tangzhong-cinnamon-rolls` https://unsplash.com/photos/a-close-up-of-a-plate-of-cinnamon-rolls-3LEpJUuT298 — Unbaked rolls with no icing; recipe shows baked rolls with cream cheese icing
+- `fb-20261130-pineapple-yogurt-ice-cream` https://unsplash.com/photos/pine-apple-ice-cream-UxjK2roLx74 — Readable 'EAT LOCAL' text on the wooden spoons
+- `fb-20261130-pineapple-yogurt-ice-cream` https://pixabay.com/photos/gelato-pineapple-watermelon-3932596/ — Shop display trays of several gelatos, watermelon gelato beside it; not one dish
+- `fb-20261130-pineapple-yogurt-ice-cream` https://www.pexels.com/photo/a-yellow-ice-cream-gelato-on-a-tray-5061193/ — Mango gelato in a shop display case, not pineapple
+- `fb-20261130-double-decker-oreo-cheesecake` https://www.pexels.com/photo/cheesecake-with-oreos-on-top-13922386/ — Whole cookies beside the cake show the readable OREO brand embossing
+- `fb-20261130-double-decker-oreo-cheesecake` https://www.pexels.com/photo/close-up-of-a-slice-of-cake-with-an-oreo-cookie-19202778/ — Cookie on top shows the readable OREO brand embossing
+- `fb-20261130-seven-layer-devils-food-cake` https://www.pexels.com/photo/delicious-rich-chocolate-layer-cake-slice-34345088/ — Chopped nuts visible in the frosting; recipe has no nuts
+- `fb-20261130-seven-layer-devils-food-cake` https://www.pexels.com/photo/close-up-of-chocolate-cakes-10249461/ — Topped with hazelnuts and nut candies; recipe has no nuts
+- `fb-20261130-seven-layer-devils-food-cake` https://www.pexels.com/photo/close-up-of-decadent-chocolate-cake-slices-35246188/ — Glazed sliced torte in a case, layers barely visible; not a frosted layer cake
+- `fb-20261130-seven-layer-devils-food-cake` https://unsplash.com/photos/layered-chocolate-cake-slice-with-cream-IiSmFyIP5js — White cream filling and whipped-cream rosette; recipe has chocolate frosting
+- `fb-20261130-seven-layer-devils-food-cake` https://www.pexels.com/photo/a-close-up-of-a-sliced-layered-cake-9553739/ — White cream layers with pastel frosting; not a chocolate-frosted devil's food cake
+- `fb-20261130-seven-layer-devils-food-cake` https://www.pexels.com/photo/chocolate-cake-in-close-up-photography-10620462/ — Light mocha cream layers; recipe uses dark chocolate frosting
+- `fb-20261130-whipped-vanilla-ganache` https://www.pexels.com/photo/person-piping-white-icing-on-brown-cake-6996357/ — Low-key and mostly empty table; the piped topping is small in frame. Felicity Tai photo shows it more clearly
+- `fb-20261130-disney-dole-whip` https://unsplash.com/photos/yhaJ4OM7ad4 — Cup printed with a readable 'HAWAII PLANTATION' logo; a person is visible
+- `fb-20261130-disney-dole-whip` https://pixabay.com/photos/pineapple-ice-cream-soft-serve-2424646/ — Readable sign text in the background ('HAVE A TA...')
+- `fb-20261130-disney-dole-whip` https://www.pexels.com/photo/ice-cream-with-spoon-17864043/ — Peach-coloured soft serve, not pineapple; cup edge printed
+- `fb-20261130-disney-dole-whip` https://www.pexels.com/photo/ice-cream-on-a-pineapple-22484690/ — Printed logo sticker on the pineapple bowl; scooped ice cream, not soft serve
+- `fb-20261130-disney-dole-whip` https://www.pexels.com/photo/delicious-vanilla-soft-serve-ice-cream-in-bowl-41273152/ — White vanilla soft serve with a green garnish; not pineapple
+- `fb-20261130-smores-cookie-dough-bars` https://www.pexels.com/photo/delicious-s-mores-dessert-layout-shot-from-above-29177392/ — Baked marshmallow dip in a glass dish, not bars
+- `fb-20261130-smores-cookie-dough-bars` https://www.pexels.com/photo/ice-cream-sandwiches-with-chocolate-18073460/ — Readable HERSHEY'S logo on the chocolate; campfire s'mores, not bars
+- `fb-20261130-smores-cookie-dough-bars` https://www.pexels.com/photo/delicious-chocolate-brownies-with-toppings-37409102/ — Cashew-topped brownies, not s'mores cookie bars
+- `fb-20261130-smores-cookie-dough-bars` https://www.pexels.com/photo/stuffed-brownies-13954607/ — Rocky-road brownies with pastel marshmallows, not s'mores cookie bars
+- `fb-20261130-smores-cookie-dough-bars` https://commons.wikimedia.org/wiki/File:S%27mores_bars,_The_Sweet_Escape_Patisserie,_Toronto_(4049583571).jpg — Bars mostly covered by parchment paper
+- `fb-20261130-grinchmas-rice-krispies` https://www.pexels.com/photo/close-up-of-traditional-rice-krispies-snacks-40000467/ — Indian puffed-rice ladoo balls, not marshmallow cereal treats
+- `fb-20261130-grinchmas-rice-krispies` https://unsplash.com/photos/a-stack-of-crispy-rice-treats-on-a-dark-background-J-YovO9FLYw — Same set as the accepted photo, but cropped tight; the accepted one frames the stack better
+- `fb-20261130-maple-olive-oil-caramel` https://www.pexels.com/photo/pouring-caramel-to-ice-cream-9227720/ — Ice cream small in frame, almonds visible; recipe has no nuts
+- `fb-20261130-maple-olive-oil-caramel` https://www.pexels.com/photo/a-vanilla-ice-cream-with-chocolate-syrup-in-white-ceramic-cup-with-saucer-9227715/ — Dish tiny in a mostly empty frame; crop would show little
+- `fb-20261130-maple-honey-marshmallows` https://commons.wikimedia.org/wiki/File:Homemade_white_marshmallows.jpg — Piped pointed dollops that read as meringues; recipe is cut squares from a tray
+- `fb-20261130-maple-honey-marshmallows` https://pixabay.com/photos/christmas-marshmallows-homemade-7622470/ — Peppermint-swirl marshmallow with candy canes; recipe is maple honey
+- `fb-20261130-maple-honey-marshmallows` https://unsplash.com/photos/white-marshmallow-mWFxLKpRGhs — Store-bought mini marshmallows in a bowl, not homemade squares
+- `fb-20261130-maple-honey-marshmallows` https://unsplash.com/photos/a-bowl-of-marshmallows-on-a-table-WKHStYh1WGI — Pink-and-white marshmallows on a printed collage with small text and images
+- `fb-20261130-maple-honey-marshmallows` https://unsplash.com/photos/a-bowl-of-marshmallows-on-a-lace-tablecloth-w5U_ll0wnE4 — Store-bought mini marshmallows; a sculpted head and props dominate the frame
+- `fb-20261130-maple-honey-marshmallows` https://unsplash.com/photos/a-close-up-of-a-plate-of-candy-TXMSPvsDwxU — Coloured twisted marshmallows, not homemade squares
+- `fb-20261130-collagen-macadamia-bars` https://www.pexels.com/photo/homemade-protein-bars-on-a-cutting-board-14513406/ — Caramel peanut-brittle bars with no blueberries; recipe is pale coconut-butter macadamia bars
+- `fb-20261130-collagen-macadamia-bars` https://unsplash.com/photos/a-couple-of-pieces-of-cake-sitting-on-top-of-a-wooden-cutting-board-PXMMqOMKvMU — Chocolate coconut lamingtons, not nut bars
+
+### videos-ingredients-4 (37)
+
+- `fb-20261130-smoked-old-fashioned` https://www.pexels.com/photo/alcoholic-cocktail-with-smoke-in-glass-at-bar-16806518/ — Smoked drink is pale and cloudy, not an amber old fashioned
+- `fb-20261130-smoked-old-fashioned` https://www.pexels.com/photo/cocktail-with-smoke-in-glass-at-bar-16806517/ — Same pale cloudy smoked cocktail, not an old fashioned
+- `fb-20261130-smoked-old-fashioned` https://www.pexels.com/photo/still-life-with-an-alcoholic-drink-20130884/ — Readable whiskey bottle label and smoking-fuel tin branding
+- `fb-20261130-smoked-old-fashioned` https://www.pexels.com/photo/cozy-bar-setting-with-smoky-ambiance-in-mexico-city-40955115/ — Drink is red (reads as a Negroni) and blurred bar patrons behind it
+- `fb-20261130-smoked-old-fashioned` https://www.pexels.com/photo/smoking-cocktail-in-mexican-bar-setting-40955114/ — Same red drink with blurred people in background; not clearly an old fashioned
+- `fb-20261130-smoked-old-fashioned` https://unsplash.com/photos/IBOTLVhgLEI — Plain whiskey on the rocks with no orange; the Allan Francis old fashioned matches better
+- `fb-20261130-smoked-old-fashioned` https://unsplash.com/photos/jT8DXxyw8o8 — Pale orange cocktail with a leaf garnish, not an old fashioned
+- `fb-20261130-smoked-old-fashioned` https://unsplash.com/photos/9GiI2fqL_Mo — Clear drink in a coupe being misted, not an old fashioned
+- `fb-20261130-kwok-hot-chocolate` https://www.pexels.com/photo/a-glass-mug-with-whipped-cream-9730435/ — A man's face is visible behind the mug
+- `fb-20261130-kwok-hot-chocolate` https://www.pexels.com/photo/a-woman-holding-a-cup-of-hot-cocoa-5426978/ — Woman's face (mouth and chin) in frame
+- `fb-20261130-kwok-hot-chocolate` https://www.pexels.com/photo/still-life-with-porcelain-vases-and-a-hot-chocolate-with-whipped-cream-on-a-marble-table-20854097/ — Acceptable but has chocolate drizzle, not shavings; the Doğu Tuncer photo matches better
+- `fb-20261130-chef-greg-strawberry-milk` https://www.pexels.com/photo/strawberry-shake-103566/ — Thick strawberry smoothie with a straw, not thin strawberry milk
+- `fb-20261130-pb-52-shot` https://www.pexels.com/photo/a-close-up-shot-of-an-alcoholic-shot-8375116/ — Layered shot has a bright green top layer; PB-52 has no green
+- `fb-20261130-pb-52-shot` https://www.pexels.com/photo/close-up-of-a-shot-of-alcohol-17383861/ — Large MONIN brand logo behind the glass
+- `fb-20261130-pb-52-shot` https://www.pexels.com/photo/glass-of-red-shot-drink-on-a-table-17383860/ — Large MONIN brand logo and red/pink layers
+- `fb-20261130-pb-52-shot` https://www.pexels.com/photo/shot-glass-with-layered-cocktail-in-a-bar-setting-31682849/ — Jägermeister label on the glass
+- `fb-20261130-pb-52-shot` https://commons.wikimedia.org/wiki/File:B-52_Splash.jpg — Shot glass carries a faint printed brand logo; the public-domain Cocktail_b52 photo has none
+- `fb-20261130-pb-52-shot` https://commons.wikimedia.org/wiki/File:Cocktail_B52_Isolated.png — Low-resolution cut-out on a black background
+- `fb-20261130-peach-cobbler-margarita` https://www.pexels.com/photo/photo-of-a-drink-beside-a-sliced-peach-9230288/ — Page tags it as iced tea/kombucha; unclear it is a cocktail
+- `fb-20261130-peach-cobbler-margarita` https://www.pexels.com/photo/refreshing-fruit-cocktail-with-lime-garnish-32662589/ — Layered fruit cup with lime, does not read as a peach margarita
+- `fb-20261130-peach-cobbler-margarita` https://unsplash.com/photos/a-glass-filled-with-ice-and-fruit-on-top-of-a-table-IvyJqrkq1Zc — Top-down peach iced tea, dark tea-coloured
+- `fb-20261130-peach-cobbler-margarita` https://unsplash.com/photos/a-close-up-of-a-drink-on-a-table-WUqYZLJPKPk — Orange-to-red gradient highball, reads as a tequila sunrise
+- `fb-20261130-peach-cobbler-margarita` https://unsplash.com/photos/a-refreshing-cocktail-with-fruit-slices-on-a-wooden-table-LUcS41UWZXY — Foamy drink with a straw, reads as peach iced tea
+- `fb-20261130-peach-cobbler-margarita` https://unsplash.com/photos/clear-drinking-glass-with-orange-liquid-on-white-table-gBvGB7mpbjk — Pink highball with an apple-like garnish, not peach
+- `fb-20261130-diy-margarita-mix` https://www.pexels.com/photo/glass-of-cocktail-20485631/ — LAVA brand bottle and margarita-salt tin labels readable
+- `fb-20261130-diy-margarita-mix` https://www.pexels.com/photo/refreshing-margarita-with-lime-on-wooden-table-28525104/ — Frozen blended margarita; the recipe is a liquid citrus mix
+- `fb-20261130-diy-margarita-mix` https://www.pexels.com/photo/yellow-cocktail-with-lemon-slice-in-close-up-view-16845296/ — Salt-rimmed margarita in a stemmed glass; lime-and-juicer photo shows the mix better
+- `fb-20261130-ginger-turmeric-shot` https://www.pexels.com/photo/clear-plastic-bottle-with-orange-liquid-inside-4443462/ — Orange juice with orange halves; recipe has no orange
+- `fb-20261130-ginger-turmeric-shot` https://unsplash.com/photos/clear-drinking-glass-with-yellow-liquid-ktwdY1TnefE — Ginger drink poured over ice in a tumbler, not a shot
+- `fb-20261130-ginger-turmeric-shot` https://unsplash.com/photos/a-glass-of-orange-juice-next-to-sliced-lemons-and-ginger-1xe1Zq4RIZg — Mostly raw ginger and lemon; drink barely in frame
+- `fb-20261130-onion-celery-garlic-broth` https://www.pexels.com/photo/hearty-homemade-broth-in-rustic-kitchen-setting-39408392/ — Pot holds carrots, squash and other vegetables not in the recipe; jars of red sauce behind
+- `fb-20261130-onion-celery-garlic-broth` https://www.pexels.com/photo/hot-bouillon-poured-from-teapot-into-clay-jug-7613271/ — Page description says 'hot beverage'; reads as coffee or tea
+- `fb-20261130-onion-celery-garlic-broth` https://www.pexels.com/photo/a-cup-of-tea-with-a-small-bowl-of-food-27944882/ — Poultry bouillon; recipe is meat-free
+- `fb-20261130-watermelon-dog-treats` https://pixabay.com/photos/hundeeis-dog-snout-eisbällchen-4379915/ — Frozen dog treat but plain white scoop, no watermelon
+- `fb-20261130-watermelon-dog-treats` https://unsplash.com/photos/-SQ1P2e16RU — Pink paw-shaped ice pop held by a person; a human dessert, no dog
+- `fb-20261130-watermelon-dog-treats` https://unsplash.com/photos/dogs-eating-ice-cream-treat-c473hO1O0Hc — Dogs eating plain ice cream from a cup, no watermelon
+- `fb-20261130-watermelon-dog-treats` https://unsplash.com/photos/a-person-holding-a-piece-of-watermelon-in-front-of-a-dog-yaa20OZPAEc — Dog is blurred in the background; the Max Bvp photo shows the dog eating the treat
+
+### videos-partial-1 (39)
+
+- `fb-20261130-chicken-sausage-gumbo` https://unsplash.com/photos/bowl-of-cooked-food-mVZ_gjm_TOk — seafood gumbo topped with whole shrimp; recipe is chicken and sausage
+- `fb-20261130-chicken-sausage-gumbo` https://unsplash.com/photos/a-close-up-of-a-bowl-of-food-on-a-table-a8CcYMfsT6g — supermarket brand logo printed on the bowl
+- `fb-20261130-chicken-sausage-gumbo` https://unsplash.com/photos/a-bowl-of-soup-with-a-spoon-in-it-9hDMVqEK6gc — same dish as accepted photo but printed paper with lettering under the bowl; tighter frame chosen instead
+- `fb-20261130-chicken-sausage-gumbo` https://www.pexels.com/photo/southern-comfort-food-with-hot-dog-and-gumbo-36128046/ — not downloaded: page describes gumbo beside a hot dog and soda, a mixed meal rather than the dish
+- `fb-20261130-cookoff-chili` https://unsplash.com/photos/a-bowl-of-soup-with-a-spoon-omP-kDbTc8w — two bowls in a portrait frame; a 4:3 crop would cut both bowls in half
+- `fb-20261130-cookoff-chili` https://unsplash.com/photos/a-bowl-of-chili-next-to-other-bowls-of-food-72oTVZs_730 — bean-and-corn chili with fall decor; corn is not in the recipe and the meat is barely visible
+- `fb-20261130-cookoff-chili` https://unsplash.com/photos/a-bowl-of-chili-next-to-some-muffins-5j0Ir7xLeTM — same bean-and-corn chili as above, little visible meat
+- `fb-20261130-loaded-steak-bowl` https://unsplash.com/photos/a-bowl-of-food-with-meat-eggs-and-onions-OzyzMJc1bVk — stewed meat with beans and rice in a takeaway bowl, not sliced grilled steak
+- `fb-20261130-loaded-steak-bowl` https://www.pexels.com/photo/gourmet-rice-bowl-with-egg-and-steak-32167344/ — dark stone pot with rice and broccoli, steak hidden under an egg; dish barely readable
+- `fb-20261130-loaded-steak-bowl` https://www.pexels.com/photo/meal-with-meat-in-bowl-16569554/ — Japanese-style rice bowl with nori, cucumber and kimchi; different dish
+- `fb-20261130-loaded-steak-bowl` https://www.pexels.com/photo/person-cutting-food-on-a-plate-14822885/ — plated steak with a potato rosti on a flat plate, not a bowl
+- `fb-20261130-loaded-steak-bowl` https://www.pexels.com/photo/delicious-breakfast-plate-with-scrambled-eggs-30195632/ — breakfast plate with scrambled eggs, toast and gravy; not a bowl
+- `fb-20261130-loaded-steak-bowl` https://www.pexels.com/photo/delicious-meal-with-fruits-vegetables-and-meat-13803797/ — busy salad bowl with corn, blueberries and fried wonton strips; does not read as a steak bowl
+- `fb-20261130-michelin-french-toast` https://unsplash.com/photos/a-white-plate-topped-with-french-toast-covered-in-powdered-sugar-xBvSySDQvRM — topped with caramelised bananas, not figs
+- `fb-20261130-michelin-french-toast` https://unsplash.com/photos/a-white-plate-topped-with-a-piece-of-toast-covered-in-fruit-kG2uX-5abUU — topped with mixed tropical fruit, not figs
+- `fb-20261130-michelin-french-toast` https://unsplash.com/photos/a-plate-of-food-on-a-table-with-a-fork-and-knife-MrqR_2IjxGQ — thin plain slices of French toast, no figs; a fig-topped photo was available
+- `fb-20261130-michelin-french-toast` https://unsplash.com/photos/a-plate-topped-with-french-toast-covered-in-powdered-sugar-PDOPR9Sw7cg — topped with berries and a meringue, not figs
+- `fb-20261130-michelin-french-toast` https://pixabay.com/photos/french-toast-dessert-food-cake-8356330/ — same dish as accepted photo but the knife handle carries engraved brand lettering
+- `fb-20261130-michelin-french-toast` https://unsplash.com/photos/a-white-plate-topped-with-french-toast-and-figs-9TZtd0NVwAk — Unsplash+ (Natalie Behn fig French toast series), not free
+- `fb-20261130-spicy-dill-pickle-egg-salad` https://www.pexels.com/photo/bread-with-salad-12782721/ — open-faced toast with a pink ham-flecked salad; not clearly egg salad
+- `fb-20261130-spicy-dill-pickle-egg-salad` https://www.pexels.com/photo/delicious-egg-salad-sandwich-on-whole-wheat-31150259/ — sliced boiled egg with shredded chicken-like filling, not chopped egg salad
+- `fb-20261130-sunday-dinner-pork-cabbage` https://www.pexels.com/photo/meat-and-vegetables-on-a-plate-18058351/ — cutlet hidden under raw carrot and sprout salad
+- `fb-20261130-sunday-dinner-pork-cabbage` https://www.pexels.com/photo/cutting-a-fried-food-with-table-knife-6419734/ — tight crop of a thin schnitzel being cut; reads as generic schnitzel
+- `fb-20261130-sunday-dinner-pork-cabbage` https://www.pexels.com/photo/crispy-tonkatsu-with-shredded-cabbage-garnish-29872968/ — cutlet buried under a mound of raw shredded cabbage; recipe cabbage is stewed with beans
+- `fb-20261130-sunday-dinner-pork-cabbage` https://www.pexels.com/photo/delicious-japanese-tonkatsu-with-sides-31417183/ — pink-centred katsu that reads as beef, plus a set-meal spread with small packaged items
+- `fb-20261130-pan-fried-garlic-focaccia` https://www.pexels.com/photo/close-up-of-bread-18453900/ — dark olive-like pieces baked into the top; not in the recipe
+- `fb-20261130-pan-fried-garlic-focaccia` https://www.pexels.com/photo/fresh-focaccia-italian-bread-18453905/ — same olive-studded focaccia, portrait frame
+- `fb-20261130-pan-fried-garlic-focaccia` https://www.pexels.com/photo/close-up-of-freshly-baked-focaccia-bread-30666814/ — heavy rosemary crust, tight crop; accepted photo is closer to a plain garlic focaccia
+- `fb-20261130-pan-fried-garlic-focaccia` https://unsplash.com/photos/two-slices-of-focaccia-bread-stacked-on-a-wooden-table-uHNvrcfrVFY — portrait shot of two small squares; crop loses the bread
+- `fb-20261130-pan-fried-garlic-focaccia` https://unsplash.com/photos/freshly-baked-focaccia-bread-with-rosemary-and-sea-salt-vS-rNm0dhwg — rosemary pressed into the crust and printed lettering on the paper
+- `fb-20261130-gluten-free-star-bread` https://www.pexels.com/photo/brown-bread-in-close-up-shot-9513724/ — extreme close-up of the centre; star shape not readable
+- `fb-20261130-gluten-free-star-bread` https://www.pexels.com/photo/close-up-shot-of-a-babka-9513729/ — near-duplicate of the accepted photo; accepted one frames the star better
+- `fb-20261130-worlds-best-cinnamon-rolls` https://unsplash.com/photos/three-sweet-cinnamon-rolls-on-a-black-plate-7Qv51sxpghM — only one of three rolls is frosted; recipe is about the frosting
+- `fb-20261130-bacon-wrapped-date-dip` https://www.pexels.com/photo/delicious-bacon-wrapped-dates-in-rustic-basket-35247163/ — bacon-wrapped dates in a buffet basket; no dip, so a different dish form
+- `fb-20261130-bacon-wrapped-date-dip` https://unsplash.com/photos/coffee-cups-and-bacon-wrapped-appetizers-Eft-4cpPpuM — bacon-wrapped street snacks in paper trays beside coffee cups; no dip
+- `fb-20261130-cranberry-jalapeno-dip` https://www.pexels.com/photo/cranberry-cheese-ball-with-toasted-baguette-slices-41634083/ — cheese ball rolled in dried cranberries; recipe is a cheese spread topped with fresh cranberry-jalapeño relish
+- `fb-20261130-crab-cream-cheese-pockets` https://commons.wikimedia.org/wiki/File:CrabRangoon.jpg — deep-fried crab rangoon; recipe boils the pockets
+- `fb-20261130-crab-cream-cheese-pockets` https://commons.wikimedia.org/wiki/File:Crab_Rangoon.jpg — deep-fried crab rangoon; recipe boils the pockets
+- `fb-20261130-crab-cream-cheese-pockets` https://commons.wikimedia.org/wiki/File:Crab_Rangoons_from_Young_Chow_with_dipping_sauce.jpg — CC BY-SA 4.0 (not allowed) and deep-fried
+
+### videos-partial-2 (31)
+
+- `fb-20261130-sticky-toffee-pudding` https://www.pexels.com/photo/pudding-cake-with-toffee-icing-and-sprinkled-with-chopped-dates-5419205/ — pecans on top; recipe has no nuts
+- `fb-20261130-sticky-toffee-pudding` https://commons.wikimedia.org/wiki/File:Sticky_Toffee_Pudding.jpg — served in a paper food boat with ice cream; weaker match than the accepted photo
+- `fb-20261130-sticky-toffee-pudding` https://commons.wikimedia.org/wiki/File:StickyToffeePudding.jpg — acceptable dish but portrait framing loses the pudding when cropped; accepted CC0 landscape photo instead
+- `fb-20261130-upside-down-smores-pie` https://www.pexels.com/photo/delicious-s-mores-dessert-layout-shot-from-above-29177392/ — s'mores dip of toasted marshmallows in a glass dish with wafer rolls, not a whipped-cream-topped pie
+- `fb-20261130-upside-down-smores-pie` https://www.pexels.com/photo/close-up-of-toasted-meringue-on-dark-crumb-pie-35765646/ — toasted meringue on a chocolate cookie crust; recipe is graham crust topped with whipped cream
+- `fb-20261130-smores-cups` https://www.pexels.com/photo/delicious-s-mores-on-a-blue-background-plate-32066903/ — a single classic graham-cracker s'more sandwich, not muffin-tin cups
+- `fb-20261130-smores-cookie-bars` https://www.pexels.com/photo/festive-holiday-s-mores-with-christmas-tree-decor-31012706/ — chocolate-chip cookie s'more sandwiches on a cake stand, not baked bars
+- `fb-20261130-smores-cookie-bars` https://commons.wikimedia.org/wiki/File:Cookie_Dough_S%27mores_(14888712420).jpg — 'personalcreations' watermark text on the image
+- `fb-20261130-smores-cookie-bars` https://commons.wikimedia.org/wiki/File:S%27mores_bar,_The_Sweet_Escape_Patisserie,_Toronto_(4049681975).jpg — single bar held in a hand at an awkward angle; the platter shot of the same bars is clearer
+- `fb-20261130-smores-cookie-bars` https://commons.wikimedia.org/wiki/File:S%27mores_bars,_The_Sweet_Escape_Patisserie,_Toronto_(4049583571).jpg — most of the tray is covered by parchment
+- `fb-20261130-smores-cookie-bars` https://commons.wikimedia.org/wiki/File:S%27mores_Bake.jpg — messy half-eaten s'mores bake with people in the background
+- `fb-20261130-smores-cookie-bars` https://unsplash.com/photos/a-close-up-of-some-food-on-a-table-ygLhCo9dc3M — rocky-road style chocolate slab, not graham/cookie bars
+- `fb-20261130-smores-cookie-bars` https://unsplash.com/photos/a-close-up-of-some-food-408TLFIr44M — caramel/biscoff slices, not s'mores bars
+- `fb-20261130-smores-cookie-bars` https://pixabay.com/photos/cake-pastry-sweet-sugar-unhealthy-2201845/ — packaged chocolate-coated s'mores cookie on white, not homemade bars
+- `fb-20261130-smores-cookie-bars` https://pixabay.com/photos/cake-pastry-sweet-sugar-unhealthy-2201786/ — single chocolate-dipped s'more cake on white, not bars
+- `fb-20261130-smores-cups` https://pixabay.com/photos/food-eat-diet-roasted-marshmallow-2202397/ — a single toasted marshmallow on a stick, no cup or crust
+- `fb-20261130-smores-cups` https://pixabay.com/photos/smores-food-dessert-sweet-graham-1582448/ — s'mores dip in a cast-iron skillet with graham crackers, not muffin-tin cups
+- `fb-20261130-skillet-cookie-hersheys-kitkat` https://www.pexels.com/photo/brown-bread-on-round-plate-6773052/ — pecans visible in the cookie; recipe has no nuts
+- `fb-20261130-skillet-cookie-hersheys-kitkat` https://www.pexels.com/photo/delicious-skillet-chocolate-chip-cookies-on-marbled-table-38935466/ — 'LAVA' brand logo on skillet handle and board, printed napkin text
+- `fb-20261130-skillet-cookie-hersheys-kitkat` https://unsplash.com/photos/a-skillet-filled-with-a-chocolate-chip-skillet-cake-bJN50ibg8BA — topped with ice cream and a bowl of hazelnuts in frame; recipe has neither
+- `fb-20261130-skillet-cookie-hersheys-kitkat` https://unsplash.com/photos/a-close-up-of-some-food-hnHOt4cKHQg — extreme close-up of cookie texture; skillet not visible
+- `fb-20261130-ramsay-raspberry-lemon-cheesecake` https://unsplash.com/photos/cheesecake-with-pink-toppings-FDYbS43jUrU — topping looks like cherry compote rather than raspberries
+- `fb-20261130-ramsay-raspberry-lemon-cheesecake` https://unsplash.com/photos/three-raspberries-on-top-of-a-white-cake-k-AFeHkNmws — mousse-like cake, not clearly a baked New York cheesecake
+- `fb-20261130-ramsay-raspberry-lemon-cheesecake` https://unsplash.com/photos/round-baked-cake-close-up-photography-ySxSlqeC0YM — chocolate cheesecake with chocolate glaze; recipe is a plain raspberry-lemon cheesecake
+- `fb-20261130-ramsay-raspberry-lemon-cheesecake` https://www.pexels.com/photo/raspberries-on-top-of-a-cake-3850977/ — jar with a readable product label in frame
+- `fb-20261130-ramsay-raspberry-lemon-cheesecake` https://www.pexels.com/photo/cheesecake-with-raspberries-11497280/ — yellow custard tart look with a pastry rim; less like New York cheesecake than the accepted photo
+- `fb-20261130-layered-peppermint-brownies` https://unsplash.com/photos/a-white-plate-topped-with-brownies-covered-in-white-frosting-sNE7TkoeTtM — peppermint bark (thin chocolate and white-chocolate layers), no brownie base
+- `fb-20261130-layered-peppermint-brownies` https://unsplash.com/photos/a-white-plate-topped-with-three-pieces-of-cake-K7MIq7EIm34 — peppermint bark stack, no brownie base
+- `fb-20261130-layered-peppermint-brownies` https://unsplash.com/photos/chocolate-cake-with-crushed-peppermint-topping-m8vwizyQUJ0 — a whole round chocolate cake, not cut layered brownies
+- `fb-20261130-layered-peppermint-brownies` https://unsplash.com/photos/chocolate-peppermint-slices-with-organic-extract-bottle-l2hAmAdYYIQ — readable product labels on extract bottle and box
+- `fb-20261130-glycine-sleep-jello` https://www.pexels.com/photo/close-up-of-red-jelly-cake-6550713/ — extreme close-up on a cut-glass dish; dish not readable as a whole
+
+### healthy (66)
+
+- `healthy-20261009-chicken-bowls` https://www.pexels.com/photo/healthy-grilled-chicken-bowl-with-quinoa-and-vegetables-34227769/ — weaker match: shredded carrot and slaw bowl with no feta or tomato; a closer Mediterranean quinoa bowl was found
+- `healthy-20261009-chicken-bowls` https://www.pexels.com/photo/delicious-healthy-food-on-a-wooden-bowl-8286788/ — pineapple, glazed chicken cubes and an orchid garnish; reads as a Hawaiian bowl, not Mediterranean
+- `healthy-20261009-salmon-vegetables` https://www.pexels.com/photo/salmon-14542171/ — salmon steak on a board with sliced bread and raw asparagus; not a roasted sheet-pan dinner
+- `healthy-20261009-salmon-vegetables` https://unsplash.com/photos/salmon-fillet-with-asparagus-and-dill-sauce-WWFPlYf1gLY — restaurant plate of poached salmon with a single asparagus spear in cream broth; no potatoes
+- `healthy-20261009-salmon-vegetables` https://unsplash.com/photos/grilled-salmon-with-asparagus-and-sauce-C9XlhByIf70 — no potatoes; served with a yellow hollandaise-style dip
+- `healthy-20261009-salmon-vegetables` https://unsplash.com/photos/fish-with-onions-and-asparagus-t05q7TZObzc — topped with pomegranate seeds and raw red onion; no potatoes
+- `healthy-20261009-salmon-vegetables` https://pixabay.com/photos/food-salmon-seeded-mustard-dinner-712666/ — salmon under a creamy mustard sauce with French fries
+- `healthy-20261009-salmon-vegetables` https://pixabay.com/photos/asparagus-salmon-fish-table-dine-6141991/ — white asparagus and a halved boiled egg on the plate
+- `healthy-20261009-salmon-vegetables` https://pixabay.com/photos/delicious-yummy-lunch-dinner-fish-1178513/ — large seeded bread roll in front and a salad with peppers; not the sheet-pan dish
+- `healthy-20261009-turkey-meatballs` https://www.pexels.com/photo/mixed-vegetables-served-on-brown-bowl-998245/ — two meatballs with raw cucumber and carrot sticks; no rice or tzatziki
+- `healthy-20261009-turkey-meatballs` https://www.pexels.com/photo/top-view-of-a-pot-with-fried-meatballs-and-a-bunch-of-herbs-in-a-cup-16461745/ — deep-fried balls that read as falafel; no rice or sauce
+- `healthy-20261009-turkey-meatballs` https://unsplash.com/photos/a-white-plate-topped-with-meatballs-and-vegetables-i-wwhdINcjc — breaded patties with white bread and sliced cheese
+- `healthy-20261009-turkey-meatballs` https://www.pexels.com/photo/close-up-of-meat-with-a-seasoning-atop-26341210/ — elongated beef kofta kebabs on saffron rice against a lime-green backdrop
+- `healthy-20261009-power-skillet` https://www.pexels.com/photo/savory-skillet-hash-with-peas-and-beef-34429594/ — ground beef with white potato and peas; no sweet potato, peppers or spinach
+- `healthy-20261009-power-skillet` https://www.pexels.com/photo/cooking-ground-beef-with-potatoes-in-skillet-34429593/ — ground beef and white potatoes with broth being poured; no sweet potato
+- `healthy-20261009-power-skillet` https://unsplash.com/photos/a-bowl-of-food-lrtfNWl3dsE — beef and sweet potato chili with kidney beans in a bowl; beans not in recipe and not a skillet
+- `healthy-20261009-power-skillet` https://unsplash.com/photos/a-plate-of-food-on-a-wooden-table-yicKRIphU1c — strips of meat with squash and raw onion; not ground beef
+- `healthy-20261009-power-skillet` https://unsplash.com/photos/black-round-plate-with-cooked-food-hzxxLzqaEjU — potato hash with baked eggs and crumbled cheese; no beef
+- `healthy-20261009-power-skillet` https://unsplash.com/photos/a-close-up-of-a-plate-of-food-with-meat-and-vegetables-s9Qty3tnXNo — red potatoes, black beans and sausage; no sweet potato or ground beef
+- `healthy-20261009-steak-bites` https://unsplash.com/photos/a-white-plate-topped-with-meat-and-veggies-BnkjG7OZzMw — lomo saltado with fries, rice and tomato; not steak bites with Brussels sprouts
+- `healthy-20261009-steak-bites` https://unsplash.com/photos/a-plate-of-food-on-a-wooden-table-kULHDJrn6AQ — stuffed rolled meat with jalapeño on a checked paper liner
+- `healthy-20261009-steak-bites` https://www.pexels.com/photo/a-close-up-shot-of-food-on-a-sizzling-plate-6378664/ — large sliced steak on a sizzling platter with corn and potatoes; not bites
+- `healthy-20261009-steak-bites` https://www.pexels.com/photo/meat-with-vegetables-17615602/ — grilled beef medallions with zucchini and pesto; no sprouts
+- `healthy-20261009-steak-bites` https://www.pexels.com/photo/grilled-steak-with-rosemary-and-butter-sauce-36617211/ — whole sliced steak being basted in a restaurant tray
+- `healthy-20261009-steak-bites` https://unsplash.com/photos/a-close-up-of-food-in-a-pan-with-a-wooden-spoon-l9mDRba1NzI — spicy beef stir-fry with chilies, curry leaves and a boiled egg
+- `healthy-20261009-steak-bites` https://unsplash.com/photos/cooked-food-on-black-bowl-kwJhh14nUcs — beef and chickpea stew with chilies
+- `healthy-20261009-steak-bites` https://unsplash.com/photos/cooked-food-on-black-pan-xuStICQ3qRg — two whole steaks with butter in a cast-iron pan; not cubes
+- `healthy-20261009-steak-bites` https://unsplash.com/photos/cooked-meat-with-green-vegetable-on-black-ceramic-plate-Dz5cgeEvEwM — whole bone-in steak with garlic cloves; not cubes
+- `healthy-20261009-steak-bites` https://unsplash.com/photos/cooked-food-on-brown-wooden-table-2NmWZAX98Pk — sliced steak with roast potatoes; not cubes, no sprouts
+- `healthy-20261009-shrimp-chickpeas` https://www.pexels.com/photo/delicious-shrimp-in-tomato-sauce-in-cast-iron-skillet-36734943/ — shrimp in a thick tomato sauce; reads as a stew; a closer shrimp-and-cherry-tomato skillet was found
+- `healthy-20261009-shrimp-chickpeas` https://www.pexels.com/photo/shrimp-in-tomato-sauce-cast-iron-skillet-36630842/ — shrimp in an orange sauce; no tomatoes, chickpeas or greens visible
+- `healthy-20261009-shrimp-chickpeas` https://www.pexels.com/photo/cooked-food-on-black-cooking-pan-10510175/ — whole shell-on prawns covered in crumbled feta; recipe has no cheese
+- `healthy-20261009-shrimp-chickpeas` https://www.pexels.com/photo/gourmet-shrimp-dish-with-tomatoes-and-herbs-38431250/ — restaurant plating in a wide bowl with a grain; not a skillet
+- `healthy-20261009-coconut-curry` https://www.pexels.com/photo/plate-of-traditional-indian-dish-curry-with-rice-4611425/ — yellow curry dominated by potato chunks, which the recipe does not have
+- `healthy-20261009-coconut-curry` https://www.pexels.com/photo/a-meal-on-a-plate-9218771/ — orange tikka-style chicken; not a coconut curry with vegetables
+- `healthy-20261009-coconut-curry` https://www.pexels.com/photo/cooked-food-on-black-ceramic-plate-7111537/ — chicken in cream sauce with spinach rice and seeds; not a vegetable curry
+- `healthy-20261009-coconut-curry` https://www.pexels.com/photo/curry-chicken-in-bowl-23897672/ — Filipino curry with star anise, chilies and potatoes; spice props in frame
+- `healthy-20261009-coconut-curry` https://www.pexels.com/photo/curry-dish-in-a-white-bowl-10692534/ — chicken and potato in thin sauce; no vegetables or rice
+- `healthy-20261009-stuffed-peppers` https://www.pexels.com/photo/vibrant-stuffed-bell-peppers-in-black-pot-40091208/ — uncooked whole peppers filled with grain only; no meat
+- `healthy-20261009-stuffed-peppers` https://www.pexels.com/photo/delicious-stuffed-bell-peppers-with-seeds-garnish-28584242/ — small roasted peppers with seed garnish; filling not visible
+- `healthy-20261009-stuffed-peppers` https://www.pexels.com/photo/top-view-of-a-dish-with-baked-peppers-23744963/ — long roasted peppers with pesto and pine nuts; not stuffed with beef
+- `healthy-20261009-stuffed-peppers` https://www.pexels.com/photo/close-up-of-a-person-putting-basil-leaves-inside-the-peppers-on-a-tray-19359974/ — raw peppers being filled with basil
+- `healthy-20261009-stuffed-peppers` https://www.pexels.com/photo/stuffed-peppers-in-a-serving-dish-19359972/ — peppers topped with sour cream and chili slices; filling not visible
+- `healthy-20261009-stuffed-peppers` https://www.pexels.com/photo/delicious-stuffed-peppers-in-metal-pan-35718863/ — whole peppers capped with tomato in a pot; filling not visible
+- `healthy-20261009-stuffed-peppers` https://unsplash.com/photos/a-white-plate-topped-with-stuffed-bell-peppers-myfDbaJr6vA — pale rice filling with sour cream; meat not identifiable as beef
+- `healthy-20261009-stuffed-peppers` https://unsplash.com/photos/a-white-plate-topped-with-food-on-top-of-a-table-RpFBVB6l44Y — whole peppers under thick browned melted cheese; filling hidden
+- `healthy-20261009-stuffed-peppers` https://unsplash.com/photos/a-plate-of-stuffed-peppers-on-a-table-rrEjq7z0qvE — mostly zucchini boats with a pale filling
+- `healthy-20261009-stuffed-peppers` https://unsplash.com/photos/stuffed-red-peppers-with-potatoes-and-sauce-GLXd0x13om4 — whole roasted peppers with potatoes and white sauce; filling hidden
+- `healthy-20261009-stuffed-peppers` https://pixabay.com/photos/paprika-peppers-filled-minced-meat-3819949/ — peppers filled with raw pink mince, with a hot chili beside them; not cooked
+- `healthy-20261009-stuffed-peppers` https://www.pexels.com/photo/meal-on-plate-and-tray-22698511/ — dolma-style green peppers in heavy tomato sauce with yogurt; filling not visible
+- `healthy-20261009-chicken-bean-soup` https://unsplash.com/photos/soup-in-black-ceramic-bowl-qjh-BCHbHis — vegan white bean soup with mushrooms; no chicken
+- `healthy-20261009-chicken-bean-soup` https://unsplash.com/photos/plate-of-soup-dish-vWNqcoSW4Tc — mung bean soup served with pork cracklings
+- `healthy-20261009-chicken-bean-soup` https://unsplash.com/photos/a-bowl-of-soup-with-a-slice-of-lemon-on-the-side-XAdhSrVmqt4 — puréed cream soup with a cream swirl; no chicken or whole beans
+- `healthy-20261009-chicken-bean-soup` https://unsplash.com/photos/stainless-steel-spoon-on-white-ceramic-bowl-90Z4qIxWc8Y — tomato vegetable soup with mushrooms; no chicken
+- `healthy-20261009-chicken-bean-soup` https://www.pexels.com/photo/delicious-chicken-and-bean-stew-in-bowl-19526778/ — whole drumsticks in a red tomato stew; recipe is a clear lemon broth
+- `healthy-20261009-chicken-bean-soup` https://www.pexels.com/photo/delicious-african-dish-with-chicken-and-beans-37100202/ — braised chicken pieces and a bean-potato side on separate plates; not a soup
+- `healthy-20261009-chicken-bean-soup` https://www.pexels.com/photo/warm-chicken-soup-in-white-ceramic-bowl-34326232/ — chicken noodle soup; noodles, no beans
+- `healthy-20261009-chicken-bean-soup` https://www.pexels.com/photo/delicious-homemade-chicken-vegetable-soup-37057656/ — soup with meatballs, dumplings and black noodles
+- `healthy-20261009-chicken-bean-soup` https://www.pexels.com/photo/soup-and-bread-served-in-a-restaurant-19503784/ — noodle-based soup with a large slice of bread in frame
+- `healthy-20261212-scratch-enchiladas` https://unsplash.com/photos/a-person-holding-a-dish-of-food-on-a-table-4vB9GNWnmbM — photo page describes it as crepes with savory pork filling, not enchiladas
+- `healthy-20261212-scratch-enchiladas` https://www.pexels.com/photo/enchiladas-in-hatch-red-chili-sauce-12097599/ — half the dish is green sauce, topped with a large dollop of sour cream
+- `healthy-20261212-scratch-enchiladas` https://www.pexels.com/photo/authentic-mexican-food-27603317/ — enchiladas buried under dark mole with rice and beans
+- `healthy-20261212-scratch-enchiladas` https://www.pexels.com/photo/traditional-mexican-mole-enchiladas-with-pickled-veggies-35983495/ — mole and green sauce with pickled onions; not red chile sauce
+- `healthy-20261212-scratch-enchiladas` https://unsplash.com/photos/a-pink-plate-topped-with-food-on-top-of-a-table-DzPZG53Wkk0 — covered in green avocado sauce and raw onion
+- `healthy-20261212-scratch-enchiladas` https://unsplash.com/photos/a-plate-of-food-on-a-table--_3OqGuSEfk — fried egg on top and branded cheese packages with readable labels in frame
+- `healthy-20261212-scratch-enchiladas` https://unsplash.com/photos/a-plate-of-food-95cl8vePOf4 — fried flautas on lettuce with guacamole; not baked enchiladas
+
+### starter (42)
+
+- `starter-20261009-lettuce-wraps` https://unsplash.com/photos/brown-and-green-dish-on-white-ceramic-bowl-cUntM83orfg — filling is full of crispy wonton strips and peanuts; recipe has neither
+- `starter-20261009-lettuce-wraps` https://unsplash.com/photos/a-lettuce-wrap-filled-with-meat-and-vegetables-MmZ0si5uhGU — red minced-meat filling topped with cheese and served with fries; not chicken thigh
+- `starter-20261009-lettuce-wraps` https://www.pexels.com/photo/food-on-plate-2531051/ — Cambodian lettuce cups with dark minced meat (not chicken), lime and edible flowers
+- `starter-20261009-lettuce-wraps` https://unsplash.com/photos/a-white-plate-topped-with-lettuce-and-sauce-y5hmDqWD6GA — Vietnamese rice dish on banana leaf with lettuce on the side; no chicken stir-fry filling
+- `starter-20261009-lettuce-wraps` https://unsplash.com/photos/a-plate-of-food-with-lettuce-and-sauce-on-it-5r7qUJEv3yw — same Vietnamese rice dish as above, different angle
+- `starter-20261009-lettuce-wraps` https://unsplash.com/photos/a-plate-of-food-with-lettuce-and-a-salad-RuS9_qlvVxI — readable printed menu text in frame; fillings include peanuts and sliced pork
+- `starter-20261009-fajitas` https://www.pexels.com/photo/sizzling-beef-fajitas-with-colorful-vegetables-40135708/ — accurate beef and pepper fajitas, but fit.sh cannot get it under 140 KB (163 KB at quality 38; tighter crops 149-155 KB)
+- `starter-20261009-fajitas` https://www.pexels.com/photo/delicious-beef-fajitas-with-colorful-vegetables-40135787/ — accurate, but 155 KB at fit.sh's lowest quality; over the hero cap
+- `starter-20261009-fajitas` https://www.pexels.com/photo/sizzling-beef-fajitas-with-assorted-peppers-40135711/ — brand name stamped on the skillet board; also 164 KB after fit.sh
+- `starter-20261009-fajitas` https://www.pexels.com/photo/delicious-steak-fajitas-on-wooden-table-36934929/ — cubed beef sauteed with diced tomatoes, not sliced fajita strips with peppers
+- `starter-20261009-fajitas` https://www.pexels.com/photo/delicious-mexican-fajitas-with-sides-32375352/ — platter mixes grilled chicken strips with the beef; recipe is beef only
+- `starter-20261009-fajitas` https://www.pexels.com/photo/mexican-cuisine-fajitas-with-tortillas-and-sauces-32375350/ — chicken and beef mixed on the skillet
+- `starter-20261009-fajitas` https://www.pexels.com/photo/mexican-fajita-platter-with-tortillas-and-sauces-32375363/ — chicken and beef mixed on the skillet
+- `starter-20261009-fajitas` https://unsplash.com/photos/a-bowl-of-food-820MBdkIVbA — shrimp fajitas
+- `starter-20261009-fajitas` https://unsplash.com/photos/a-bowl-of-food-QSHsVUTLIRU — shrimp and beef fajitas
+- `starter-20261009-fajitas` https://unsplash.com/photos/a-tray-of-food-1IrGO0Qoz7Q — shrimp-topped fajita tower on a bar counter
+- `starter-20261009-fajitas` https://unsplash.com/photos/cooked-food-WYnj4atCRFY — shredded chicken wrapped in a tortilla
+- `starter-20261009-tomato-soup` https://www.pexels.com/photo/grilled-cheese-and-tomato-soup-comfort-meal-33706245/ — tall portrait; the 4:3 crop cuts the soup bowl in half (landscape photo used instead)
+- `starter-20261009-tomato-soup` https://www.pexels.com/photo/a-bowl-of-soup-and-bread-8551534/ — soup buried under a heap of shredded cheese; recipe soup has no cheese topping
+- `starter-20261009-tomato-soup` https://unsplash.com/photos/a-bowl-of-soup-and-a-sandwich-on-a-table-ivryZt47zx4 — croutons in the soup and an untoasted bread sandwich, not grilled cheese
+- `starter-20261009-chili` https://unsplash.com/photos/a-bowl-of-soup-with-a-spoon-omP-kDbTc8w — no beans visible; recipe has kidney beans
+- `starter-20261009-chili` https://www.pexels.com/photo/cooked-food-in-the-bowl-7111387/ — corn and carrot pieces in the chili; recipe has neither
+- `starter-20261009-chili` https://www.pexels.com/photo/chili-con-carne-stew-15881322/ — corn throughout the chili
+- `starter-20261009-chili` https://www.pexels.com/photo/hearty-mexican-chili-with-tortilla-and-avocado-32667184/ — bean and vegetable chili with no visible beef
+- `starter-20261009-chili` https://unsplash.com/photos/a-bowl-of-food-VAbBclifmvY — bean and sweet potato chili, no beef
+- `starter-20261009-chili` https://unsplash.com/photos/cooked-food-on-black-bowl-kwJhh14nUcs — corn in the chili and whole red chilies scattered around
+- `starter-20261009-carrots` https://www.pexels.com/photo/roasted-carrots-with-herbs-on-wooden-table-31080455/ — one whole carrot with cheese on a plate, not a tray of roasted carrot sticks
+- `starter-20261009-salmon` https://www.pexels.com/photo/fish-in-dill-wrapped-in-aluminum-foil-26763442/ — accurate dill-baked salmon, but 150 KB at fit.sh's lowest quality (147 KB with a tighter crop); over the hero cap
+- `starter-20261009-salmon` https://www.pexels.com/photo/gourmet-salmon-fillet-with-herbs-and-lemon-31909815/ — chopped-nut and mustard crust on the salmon; recipe has no nuts
+- `starter-20261009-salmon` https://www.pexels.com/photo/a-fish-with-mushrooms-and-potatoes-on-a-ceramic-plate-13030904/ — magazine cover with readable text beside the plate
+- `starter-20261009-salmon` https://unsplash.com/photos/salmon-sliced-and-mushroom-P5GprXU-X3Y — raw cubed salmon, not a cooked dish
+- `starter-20261009-egg-skillet` https://www.pexels.com/photo/cooked-food-on-black-plate-12961891/ — fried eggs with runny yolks and halloumi cheese; recipe cooks eggs fully set and has no cheese
+- `starter-20261009-egg-skillet` https://www.pexels.com/photo/close-up-shot-of-sunny-side-up-egg-12961895/ — runny fried eggs with halloumi cheese
+- `starter-20261009-egg-skillet` https://www.pexels.com/photo/top-view-of-meal-in-pan-bread-and-greens-20674400/ — eggs covered in melted cheese; recipe has no cheese
+- `starter-20261009-egg-skillet` https://unsplash.com/photos/sliced-avocado-fruit-and-salad-with-eggs-ZFKARB5DJvs — halved quail eggs on a salad, not scrambled eggs
+- `starter-20261009-purple-potatoes` https://www.pexels.com/photo/delicious-roasted-vegetables-in-baking-tray-32659125/ — golden potatoes and carrots; no purple potatoes
+- `starter-20261009-purple-potatoes` https://commons.wikimedia.org/wiki/File:Broccoli_with_colorful_potatoes_and_oyster_mushroom.jpg — CC BY-SA 4.0 license is not allowed (not downloaded)
+- `starter-20261009-beef-bowl` https://unsplash.com/photos/a-bowl-of-food-lrtfNWl3dsE — beef with sweet potato and kidney beans, chili-style; no broccoli
+- `starter-20261009-beef-bowl` https://www.pexels.com/photo/cooked-food-on-white-ceramic-bowl-9213865/ — page calls it a vegetable bowl; protein unclear, jalapenos, radish and cream sauce
+- `starter-20261009-beef-bowl` https://www.pexels.com/photo/bowl-with-roasted-potatoes-17543143/ — white potatoes with beef chunks, not sweet potato and ground beef
+- `starter-20261009-beef-bowl` https://www.pexels.com/photo/healthy-premade-meal-in-a-box-4929675/ — meal-prep spread of separate dishes, not a bowl
+- `starter-20261009-beef-bowl` https://unsplash.com/photos/a-white-bowl-filled-with-meat-and-vegetables-ef_idsPSL34 — sliced chicken or pork over greens, not ground beef
+
+### aip-family (82)
+
+- `aip-20261009-short-ribs` https://unsplash.com/photos/braised-short-rib-garnished-with-microgreens-on-a-plate-hzxOdom4InE — Served with a cracker or toast piece (grain); recipe is AIP
+- `aip-20261009-short-ribs` https://www.pexels.com/photo/close-up-of-meat-dish-on-plate-5638533/ — Diced red pieces that look like tomato in an orange-red sauce; recipe is AIP
+- `aip-20261009-short-ribs` https://www.pexels.com/photo/delicious-braised-ribs-with-herbs-on-plate-32767703/ — Glazed pork-style spare ribs, not beef short ribs
+- `aip-20261009-short-ribs` https://unsplash.com/photos/a-white-plate-topped-with-meat-and-veggies-M6gcJ1hSTJE — Red chili halves on the meat and a pepper slaw; recipe is AIP
+- `aip-20261009-lamb-chops` https://www.pexels.com/photo/meat-on-plate-17493405/ — Tiny portion with an unrelated sauced dish in frame; no root vegetables
+- `aip-20261009-lamb-chops` https://www.pexels.com/photo/roasted-chicken-with-vegetables-and-a-dipping-sauce-14519322/ — Cherry tomatoes, bell peppers and ketchup-style sauce; recipe is AIP
+- `aip-20261009-lamb-chops` https://www.pexels.com/photo/wooden-plate-of-roasted-lamb-chops-with-vegetables-17988080/ — Served with bell pepper strips; recipe is AIP
+- `aip-20261009-lamb-chops` https://unsplash.com/photos/a-wooden-plate-topped-with-meat-and-vegetables-7UVpJFu7a0U — Served with bell pepper strips; recipe is AIP
+- `aip-20261009-lamb-chops` https://unsplash.com/photos/rack-of-lamb-with-rosemary-and-salt-pLV9EjVGEbI — Wine bottle label and a tomato salad in the background
+- `aip-20261009-lamb-chops` https://unsplash.com/photos/a-close-up-of-grilled-lamb-chops-on-a-platter-V65tvNj3GXI — Acceptable but chose a clearer herb-crusted chop photo; heavily charred ribs
+- `aip-20261009-lamb-chops` https://pixabay.com/photos/lamb-dish-lamb-steak-steak-1648602/ — Creamy sauce and strawberry garnish; not roasted root vegetables
+- `aip-20261009-lamb-chops` https://pixabay.com/photos/asparagus-lamb-chops-cooked-salt-5955403/ — Mostly asparagus; lamb barely visible
+- `aip-20261009-lamb-chops` https://pixabay.com/photos/lamb-lamb-chop-flesh-grilling-meal-1095653/ — Tomatoes and potatoes (nightshades); recipe is AIP
+- `aip-20261009-lamb-chops` https://pixabay.com/photos/rack-of-lamb-rack-lamb-chops-719639/ — Whole rack with a seed and peppercorn crust; recipe is AIP
+- `aip-20261009-lamb-chops` https://www.pexels.com/photo/meal-on-plate-5638535/ — Potato rounds and gravy likely thickened with flour; recipe is AIP
+- `aip-20261009-lamb-chops` https://www.pexels.com/photo/a-roasted-piece-of-red-meat-lying-on-the-table-25243826/ — Pepper mill prominent and peppercorn-like specks; small dish in big frame
+- `aip-20261009-coconut-soup` https://www.pexels.com/photo/delicious-tom-kha-gai-thai-coconut-soup-35049889/ — Red chili and tomato in the soup; recipe is AIP
+- `aip-20261009-coconut-soup` https://www.pexels.com/photo/delicious-thai-tom-kha-gai-soup-in-decorative-bowl-35049882/ — Red chili and tomato in the soup; recipe is AIP
+- `aip-20261009-coconut-soup` https://www.pexels.com/photo/authentic-tom-kha-soup-with-exotic-spices-35049887/ — Red chili and tomato in the soup; recipe is AIP
+- `aip-20261009-coconut-soup` https://www.pexels.com/photo/thai-coconut-soup-in-bowl-19856570/ — Pink chunk that may be tomato, and a sauced fried dish behind it
+- `aip-20261009-coconut-soup` https://www.pexels.com/photo/delicious-tom-kha-soup-with-mushrooms-37103258/ — Red chili flakes on the surface; recipe is AIP
+- `aip-20261009-coconut-soup` https://unsplash.com/photos/a-bowl-of-soup-gDwy_JEoz8k — Corn and rice in the soup; recipe is AIP
+- `aip-20261009-coconut-soup` https://unsplash.com/photos/thai-inspired-soup-wrfO9SWykdE — Red curry broth with noodles; recipe is AIP
+- `aip-20261009-coconut-soup` https://unsplash.com/photos/soup-with-meat-and-vegetables-in-white-ceramic-bowl-P5IhVmH6FoM — Dumplings (wheat) and red chili
+- `aip-20261009-coconut-soup` https://unsplash.com/photos/a-white-bowl-filled-with-soup-on-top-of-a-tiled-floor-nowTu3Mo5ls — Miso soup with tofu and sesame seeds; recipe is AIP
+- `aip-20261009-coconut-soup` https://unsplash.com/photos/chicken-and-shiitake-mushroom-soup-_354IkobM0o — Clear broth with no coconut milk; chose a closer match
+- `aip-20261009-coconut-soup` https://unsplash.com/photos/a-bowl-of-soup-with-meat-and-vegetables-in-it-Nw0XnElOnDw — Glass noodles and red chili; recipe is AIP
+- `aip-20261009-coconut-soup` https://unsplash.com/photos/a-bowl-of-soup-with-a-spoon-OPeL-54iYOU — Egg-drop style broth with no chicken pieces
+- `aip-20261009-coconut-soup` https://unsplash.com/photos/white-ceramic-bowl-with-soup-NiRrvRhGcK0 — Noodles, egg strips and sesame seeds; recipe is AIP
+- `aip-20261009-coconut-soup` https://www.pexels.com/photo/close-up-of-pea-soup-8738024/ — Mostly empty broth with no chicken visible
+- `aip-20261009-cod-salsa` https://www.pexels.com/photo/close-up-shot-of-a-delicious-food-12653397/ — Lentils, cherry tomatoes and capers; recipe is AIP
+- `aip-20261009-cod-salsa` https://www.pexels.com/photo/a-plate-with-a-restaurant-dish-in-a-seaside-restaurant-in-gdynia-18800102/ — Chili flakes and cherry tomato; recipe is AIP
+- `aip-20261009-cod-salsa` https://unsplash.com/photos/a-green-plate-topped-with-a-piece-of-meat-and-sliced-cucumbers-JNm0bXyzROw — Grilled red meat, not white fish, and salsa with red pieces
+- `aip-20261009-cod-salsa` https://unsplash.com/photos/a-gourmet-dish-of-fish-with-vegetables-and-sauce-orcFq_bhzQA — Almond crust and red chili sauce; recipe is AIP
+- `aip-20261009-cod-salsa` https://unsplash.com/photos/a-white-plate-topped-with-fish-covered-in-sauce-8uGMraUiEC0 — Red pepper pieces in the topping; recipe is AIP
+- `aip-20261009-cod-salsa` https://unsplash.com/photos/a-plate-of-food-7WBbsJqhTtQ — Rice and chili-spiced fish steaks; recipe is AIP
+- `aip-20261009-cod-salsa` https://www.pexels.com/photo/photo-of-foie-gras-served-on-white-plate-16064370/ — Mussels and pan sauce; no mango-avocado salsa
+- `aip-20261009-cod-salsa` https://www.pexels.com/photo/a-white-plate-with-fish-and-vegetables-on-it-28191271/ — Wild rice (grain) and cream sauce; recipe is AIP
+- `aip-20261009-cod-salsa` https://www.pexels.com/photo/close-up-photo-of-a-piece-of-meat-getting-fried-on-a-black-pan-7298033/ — Raw-to-frying fillets in a pan, a technique shot, not the plated dish
+- `aip-20261009-bison-burgers` https://www.pexels.com/photo/close-up-shot-of-delicious-food-3826022/ — Melted cheese and tomato slices; recipe is AIP
+- `aip-20261009-bison-burgers` https://www.pexels.com/photo/close-up-of-food-with-vegetables-14678726/ — Tomato, pickles and bacon, with tomatoes beside it; recipe is AIP
+- `aip-20261009-bison-burgers` https://www.pexels.com/photo/fries-and-vegetables-20902936/ — Cheese, tomato and fries, plus a fast-food brand logo on the cup
+- `aip-20261009-bison-burgers` https://unsplash.com/photos/a-lettuce-wrap-filled-with-meat-and-vegetables-MmZ0si5uhGU — Red chili sauce, noodles and fries; not a burger
+- `aip-20261009-turkey-stuffing` https://unsplash.com/photos/sliced-roasted-turkey-breast-on-a-platter-with-christmas-decorations-NVrPEkHWrkg — Orange-red rub on the crust that looks like paprika; recipe is AIP
+- `aip-20261009-turkey-stuffing` https://unsplash.com/photos/a-person-slicing-a-turkey-on-a-cutting-board-7UqaJcT8cyo — Breast appears wrapped in bacon strips that are not in the recipe
+- `aip-20261009-turkey-stuffing` https://www.pexels.com/photo/stainless-steel-fork-on-white-ceramic-plate-5848069/ — Seeded or peppered crust on the slice; wine glasses in frame
+- `aip-20261009-scallops` https://www.pexels.com/photo/close-up-shot-of-a-dish-on-the-plate-9201245/ — Paprika-red shrimp alongside the scallops; recipe is AIP
+- `aip-20261009-scallops` https://www.pexels.com/photo/close-up-shot-of-a-yummy-meal-on-the-plate-8208216/ — Diced red pepper and peas; recipe is AIP
+- `aip-20261009-scallops` https://www.pexels.com/photo/seared-scallops-3645126/ — Red crisp garnish that looks like chili or chorizo
+- `aip-20261009-scallops` https://unsplash.com/photos/seared-scallops-are-elegantly-presented-on-a-shell-HnSt26SdiaQ — Brown bread and chorizo-like sauce; recipe is AIP
+- `aip-20261009-scallops` https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-JFLQpW8HDmE — Tomatoes in the arugula; recipe is AIP
+- `aip-20261009-scallops` https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-uO4R-Xn3KwE — Chorizo slices and red pepper sauce; recipe is AIP
+- `aip-20261009-scallops` https://www.pexels.com/photo/close-up-photo-of-a-food-8112893/ — Chorizo slices with the scallops
+- `aip-20261009-scallops` https://www.pexels.com/photo/food-on-a-plate-8112891/ — Chorizo slices with the scallops
+- `aip-20261009-scallops` https://www.pexels.com/photo/two-scallops-are-cooking-in-a-pan-on-a-stove-28052912/ — Raw scallops in a pan, a technique shot, not the finished dish
+- `aip-20261009-pulled-chicken` https://unsplash.com/photos/shredded-roasted-poultry-in-a-white-serving-dish-X-17amlEKk0 — Dark-skinned shredded bird that looks like duck, not chicken; no cabbage
+- `aip-20261009-plantain-hash` https://unsplash.com/photos/cooked-food-on-black-cast-iron-pan-HDSX4xPIvqo — Tomato sauce and corn or beans; recipe is AIP
+- `aip-20261009-plantain-hash` https://unsplash.com/photos/cooked-food-on-black-pan-7XoIwHi56oE — Covered in melted cheese; recipe is AIP
+- `aip-20261009-plantain-hash` https://unsplash.com/photos/cooked-food-on-white-ceramic-bowl-nxeRo90wUF0 — Lentils, tomato and an egg; recipe is AIP
+- `family-20261009-0` https://pixabay.com/photos/pie-baking-pastry-croute-crust-8026562/ — Raw ground meat in frame; it is a meat pie
+- `family-20261009-0` https://www.pexels.com/photo/close-up-of-hands-preparing-fresh-pie-crust-dough-31684206/ — Messy dough scraps; the crimped pan shot shows the finished crust better
+- `family-20261009-2` https://www.pexels.com/photo/close-up-of-fresh-peach-and-blackberry-cobbler-34664641/ — Blackberries in the filling, which the recipe does not have
+- `family-20261009-2` https://unsplash.com/photos/person-holding-fork-getting-food-A8QqDl8Yl-k — Unbaked oat-topped fruit in a bowl, not a crust-topped cobbler
+- `family-20261009-2` https://pixabay.com/photos/peach-cobbler-peach-dessert-5347211/ — Mostly a scoop of ice cream; the cobbler is a small corner
+- `family-20261009-2` https://commons.wikimedia.org/wiki/File:Peach_Cobbler.jpg — Ice cream scoop covers most of the cobbler
+- `family-20261009-2` https://commons.wikimedia.org/wiki/File:Dooky_chase%27s_peach_cobbler.jpg — Whipped cream dominates; little crust visible
+- `family-20261009-3` https://unsplash.com/photos/baked-pie-bkXzABDt08Q — Lattice-top pie, not a crumb (streusel) top
+- `family-20261009-3` https://unsplash.com/photos/a-close-up-of-a-pie-on-a-table-FdqwmqKudOs — Lattice-top pie, not a crumb top
+- `family-20261009-3` https://unsplash.com/photos/brown-pie-on-brown-wooden-table-SU5jSHu1pK8 — Lattice-top pie, not a crumb top
+- `family-20261009-3` https://unsplash.com/photos/brown-pie-on-white-ceramic-bowl-4hifhaM4pVg — Cut-out pastry top, not a crumb top
+- `family-20261009-3` https://unsplash.com/photos/brown-pie-on-stainless-steel-bowl-T2mGUqEXfXI — Pastry leaf top, not a crumb top
+- `family-20261009-3` https://unsplash.com/photos/brown-desert-on-white-ceramic-plate-0lqRhBh0I40 — Open apple tart with no streusel
+- `family-20261009-3` https://unsplash.com/photos/pastry-on-pan-bplZQxsEbdo — Crumb topping visibly contains rolled oats, which the recipe does not use
+- `family-20261009-3` https://www.pexels.com/photo/close-up-of-woman-eating-a-slice-of-apple-pie-with-whipped-cream-5426888/ — Person and whipped cream dominate; the crumb tart shows the dish better
+- `family-20261009-3` https://www.pexels.com/photo/baked-goods-on-black-ceramic-baking-tray-5495055/ — Small in frame and the filling is not visible
+- `family-20261009-5` https://www.pexels.com/photo/close-up-of-dessert-bars-4765834/ — Pastry fingers with coconut and whole nuts, not a solid chocolate layer
+- `family-20261009-5` https://www.pexels.com/photo/closeup-of-a-hand-holding-a-slice-of-a-layered-cake-17043410/ — Branded wafer bars in a printed box with readable text
+- `family-20261009-5` https://unsplash.com/photos/a-stack-of-chocolate-bars-with-nuts-on-top-XAJRdCq7a0w — Chocolate-nut candy bark, not a baked shortbread square
+- `family-20261009-5` https://unsplash.com/photos/a-stack-of-chocolate-and-nuts-on-a-table-eolsKPlQWZE — Chocolate-nut candy bark, not a baked shortbread square
+- `family-20261009-5` https://unsplash.com/photos/a-stack-of-pieces-of-chocolate-with-nuts-on-top-kdcHZ3CH3tI — Chocolate-nut candy bark, not a baked shortbread square
+- `family-20261009-5` https://www.pexels.com/photo/chocolate-bars-on-shabby-surface-7538060/ — No-bake dark chocolate squares with no nuts
+- `family-20261009-5` https://www.pexels.com/photo/chocolate-bar-3735187/ — Coconut-topped chocolate bars
+
+### technique-a (58)
+
+- `browning-ground-beef` https://www.pexels.com/photo/cooking-ground-beef-in-cast-iron-skillet-34429591/ — beef still raw and pink, browning has barely started
+- `browning-ground-beef` https://www.pexels.com/photo/cooking-ground-beef-with-garlic-on-stovetop-35526334/ — raw beef in a pan; the frame is mostly a cutting board, garlic and knife
+- `browning-ground-beef` https://www.pexels.com/photo/close-up-photo-of-meat-being-cooked-on-a-large-pan-10429401/ — ground meat with red seasoning on a commercial flat-top griddle, not a home skillet
+- `searing-steak` https://www.pexels.com/photo/steak-on-a-pan-13854062/ — steak still raw-looking, no seared crust yet
+- `searing-steak` https://www.pexels.com/photo/a-hand-frying-a-meat-on-black-pan-3743389/ — good but superseded by a clearer photo of a seared crust
+- `searing-steak` https://www.pexels.com/photo/a-delicious-grilled-steak-in-a-pan-with-rosemary-tomatoes-and-green-pepper-8743943/ — grill pan with tomatoes and green chili; reads as a plated dish, not searing
+- `grilling-steak` https://www.pexels.com/photo/juicy-ribeye-steaks-grilling-outdoors-39452688/ — steaks raw, not yet cooking
+- `grilling-steak` https://www.pexels.com/photo/grilled-meat-on-black-grill-8523165/ — steak mostly hidden by tongs, flames and blur
+- `slicing-steak` https://www.pexels.com/photo/a-person-slicing-the-steak-14026707/ — carving at a buffet line with a person in frame; cluttered
+- `slicing-steak` https://www.pexels.com/photo/chef-slicing-tender-juicy-steak-on-board-36798151/ — very rare roast-beef-style slices, gloved chef; less like a home steak
+- `grilling-chicken` https://www.pexels.com/photo/black-and-brown-wooden-table-2322426/ — image failed to download (empty file); not checked
+- `whisking-eggs` https://www.pexels.com/photo/egg-yolks-in-cooking-pan-6810882/ — whisk resting beside unbroken yolks; whisking not under way
+- `whisking-eggs` https://www.pexels.com/photo/person-holding-a-whisk-8477777/ — pancake batter, not eggs
+- `roasting-salmon` https://www.pexels.com/photo/a-salmon-fillet-topped-with-lemon-slices-5722798/ — white fish, not salmon
+- `roasting-salmon` https://www.pexels.com/photo/salmon-on-a-tray-in-kitchen-19001608/ — raw salmon on parchment, not cooking
+- `scrambling-eggs` https://www.pexels.com/photo/cooked-food-in-the-frying-pan-7696496/ — eggs look dry and white like cottage cheese; poor example
+- `scrambling-eggs` https://www.pexels.com/photo/black-frying-pan-on-an-induction-stove-8430604/ — flat omelet, not scrambled curds
+- `sauteing-onions` https://www.pexels.com/photo/close-up-of-a-person-salting-red-onions-on-a-frying-pan-20616561/ — action shown is salting, onions barely cooked
+- `caramelizing-onions` https://www.pexels.com/photo/frying-pan-with-preparing-onion-slices-in-kitchen-6605782/ — red onion rings only lightly sautéed, not caramelized
+- `roasting-carrots` https://www.pexels.com/photo/a-hand-sprinkling-salt-on-carrots-11076474/ — raw whole carrots being salted, not roasting
+- `roasting-sweet-potatoes` https://www.pexels.com/photo/orange-wood-on-tray-13428154/ — raw sweet potato wedges, not yet roasted
+- `roasting-potatoes` https://www.pexels.com/photo/roasted-potato-wedges-and-mushrooms-on-the-tray-7936634/ — wedges plus mushrooms on foil; no step roasts that mix
+- `roasting-potatoes` https://www.pexels.com/photo/fresh-marble-potatoes-on-baking-tray-with-parchment-paper-12180259/ — readable spice-jar labels in frame
+- `roasting-potatoes` https://www.pexels.com/photo/delicious-roasted-vegetables-in-baking-tray-32659125/ — buffet tray of potatoes and carrots; not halved baby potatoes on a sheet pan
+- `roasting-potatoes` https://www.pexels.com/photo/potato-wedges-on-a-metal-tray-8250190/ — potato wedges mixed with fries, tongs and hand; not the recipe form
+- `roasting-vegetables` https://www.pexels.com/photo/oven-roasted-cherry-tomatoes-on-baking-tray-33984950/ — whole cherry tomatoes; the soup steps roast quartered tomatoes with onion and garlic
+- `roasting-vegetables` https://www.pexels.com/photo/mushroom-and-vegatables-on-oven-tray-5500989/ — mushroom and tomato bake in a dish; no matching step
+- `frying-chicken` https://www.pexels.com/photo/fried-chicken-in-a-frying-pan-on-a-stove-27831791/ — chicken barely coated; a clearer dredged-and-fried example was chosen
+- `browning-chicken-pieces` https://www.pexels.com/photo/raw-meat-on-a-frying-pan-23359724/ — diced chicken still raw, flowers in frame
+- `browning-chicken-pieces` https://www.pexels.com/photo/close-up-of-cooking-food-6126976/ — chicken in a green marinade; misleading for plain browning
+- `browning-chicken-pieces` https://www.pexels.com/photo/spicy-curry-chicken-cooking-in-a-frying-pan-31692606/ — carton with a readable label in frame
+- `searing-scallops` https://www.pexels.com/photo/cooking-seafood-on-pan-10432746/ — pale scallops, person torso in frame
+- `searing-scallops` https://www.pexels.com/photo/person-holding-stainless-steel-cooking-pot-with-food-3933193/ — gloved chef, scallops poaching-pale in two pans
+- `searing-burger-patties` https://www.pexels.com/photo/cooking-burgers-on-stove-in-cast-iron-skillet-36073034/ — patties share the pan with breaded cakes; dark and cluttered
+- `searing-burger-patties` https://www.pexels.com/photo/old-man-frying-beef-on-pan-8805801/ — face of the cook partly visible
+- `frying-eggs` https://www.pexels.com/photo/fried-egg-with-seasonings-722223/ — red seasoning over the egg; another photo shows the pan and stove more clearly
+- `simmering-meatballs-in-sauce` https://www.pexels.com/photo/pan-with-saucy-meatballs-frying-on-gas-stove-in-kitchen-6248799/ — meatballs frying with vegetables, not simmering in sauce
+- `simmering-meatballs-in-sauce` https://www.pexels.com/photo/crop-person-stirring-tomato-sauce-against-meatballs-in-kitchen-6248797/ — busy kitchen; meatballs in a separate pan from the sauce
+- `simmering-tomato-sauce` https://www.pexels.com/photo/photo-of-a-black-spoon-in-a-pot-with-tomato-sauce-4871235/ — chunky vegetable sauce with mushrooms, not a plain tomato sauce
+- `simmering-tomato-sauce` https://www.pexels.com/photo/simmering-pasta-sauce-on-stove-in-professional-kitchen-29964616/ — sauce in a hotel pan at the edge of a professional range; mostly a stock pot
+- `simmering-tomato-sauce` https://www.pexels.com/photo/large-pot-of-tomato-sauce-in-kitchen-34160457/ — pot sits on a counter, not cooking
+- `simmering-tomato-sauce` https://www.pexels.com/photo/crop-unrecognizable-chef-stirring-bolognese-sauce-in-saucepan-6287476/ — meat bolognese, not plain tomato sauce
+- `simmering-tomato-sauce` https://unsplash.com/photos/GDn4iLAJijo — close-up of sauce with no pot or heat visible
+- `simmering-chicken-soup` https://www.pexels.com/photo/femal-hands-cooking-in-pot-8054741/ — contents of the pot not identifiable; person in frame
+- `simmering-chicken-soup` https://www.pexels.com/photo/cooking-chicken-with-tomatoes-on-stove-36715445/ — chicken and tomato braise, not a soup
+- `simmering-chicken-soup` https://unsplash.com/photos/HRh6zeO9vdo — large vat of offal and chicken pieces; not a home chicken soup
+- `simmering-chicken-soup` https://unsplash.com/photos/qFpTSS7BSuM — bone broth with sage and whole vegetables; no matching step
+- `simmering-chicken-soup` https://www.pexels.com/photo/soup-cooking-in-a-pan-15505487/ — vegetable soup with no chicken
+- `wilting-spinach` https://www.pexels.com/photo/a-frying-pan-with-spinach-standing-on-the-stove-5056619/ — pan is a tiny part of the frame
+- `wilting-spinach` https://www.pexels.com/photo/spinach-in-a-pan-13439007/ — raw greens, not wilted
+- `wilting-spinach` https://www.pexels.com/photo/mushrooms-and-spinach-19653600/ — mostly mushrooms; spinach is not the main ingredient
+- `crisping-bacon` https://www.pexels.com/photo/bacon-on-a-pan-19158642/ — person torso fills the top of the frame; bacon pale
+- `crisping-bacon` https://www.pexels.com/photo/person-frying-a-bacon-5146872/ — a single strip with a ringed hand; little to see
+- `roasting-brussels-sprouts` https://unsplash.com/photos/ASw6C8ofGAM — bacon-wrapped sprouts; the recipe uses plain sprouts
+- `browning-short-ribs` https://unsplash.com/photos/JJ7Je0Kz8MI — served short ribs in a dish, not searing
+- `browning-short-ribs` https://unsplash.com/photos/meat-simmering-in-a-pot-with-steam-rising--kYBhOXhfHg — smoke-blurred pot; meat not identifiable
+- `checking-internal-temperature` https://unsplash.com/photos/RHxuU8lEKvo — ThermoPro brand name readable on the thermometer
+- `searing-steak` https://unsplash.com/photos/TVzSWDntlOM — raw salted steak, searing not started
+
+### technique-b (40)
+
+- `dicing-onion` https://www.pexels.com/photo/close-up-of-onion-being-chopped-on-wooden-board-36895511/ — same series as the chosen photo; tall frame that crops poorly to 4:3
+- `dicing-onion` https://www.pexels.com/photo/person-cutting-vegetables-on-chopping-board-3560586/ — a person's hair and upper body dominate; onion mixed with tomatoes and peppers
+- `dicing-onion` https://www.pexels.com/photo/cutting-onion-with-knife-in-close-up-view-21358044/ — red onion cut in the hand over a sack, not diced on a board
+- `mincing-garlic` https://www.pexels.com/photo/woman-with-bracelets-on-hand-chopping-garlic-on-wooden-board-7558099/ — whole cloves being lined up, not minced
+- `mincing-garlic` https://www.pexels.com/photo/hands-holding-garlic-10432371/ — shows peeling a clove, not mincing
+- `chopping-parsley` https://www.pexels.com/photo/a-person-chopping-green-vegetable-5737368/ — decorative sugar-skull figure in frame; herb not named
+- `chopping-parsley` https://www.pexels.com/photo/a-woman-chopping-parsley-4910313/ — the cook's face is in the frame
+- `chopping-parsley` https://www.pexels.com/photo/chef-chopping-fresh-herbs-on-wooden-board-29145745/ — part of the chef's face at the top; herb only called 'herbs'
+- `squeezing-lemon-juice` https://www.pexels.com/photo/squeezing-lemon-over-meal-in-bowl-10718878/ — lemon squeezed over a chicken and egg bowl; the dish, not the juicing, is the subject
+- `squeezing-lemon-juice` https://www.pexels.com/photo/lemons-in-kitchen-17929054/ — cut lemon wedges held, not squeezed
+- `slicing-avocado` https://www.pexels.com/photo/a-person-cutting-an-avocado-7936661/ — knife being pushed into the pit area, not slicing
+- `slicing-avocado` https://www.pexels.com/photo/a-sliced-avocado-fruit-13982787/ — halved avocado and knife at rest, no action
+- `creaming-butter-sugar` https://www.pexels.com/photo/close-up-of-baking-ingredients-in-bowl-7965955/ — sugar being poured onto butter; creaming has not started
+- `creaming-butter-sugar` https://www.pexels.com/photo/close-up-shot-of-a-person-baking-7966000/ — runny batter with a hand mixer; looks like batter, not creamed butter and sugar
+- `creaming-butter-sugar` https://www.pexels.com/photo/person-mixing-yellow-eggs-in-a-bowl-6061609/ — yolky mixture, not creamed butter and sugar; bowl of candy-coated chocolates in frame
+- `kneading-bread-dough` https://www.pexels.com/photo/person-kneading-the-dough-on-wooden-surface-10791772/ — very rough, torn dough; less clear than the chosen photo
+- `rolling-pie-crust` https://www.pexels.com/photo/woman-preparing-pie-dough-with-rolling-pin-29152672/ — hands pressing dough flat, rolling pin set aside
+- `rolling-pie-crust` https://www.pexels.com/photo/a-woman-kneading-a-dough-12738519/ — thin dough wrapped around the pin (filo or pasta style), not pie crust
+- `placing-cookie-dough-balls` https://www.pexels.com/photo/pastries-on-metal-baking-tray-13156063/ — dough balls already on the tray, no hands or action; printed paper with text in frame
+- `placing-cookie-dough-balls` https://www.pexels.com/photo/baker-preparing-dough-balls-in-a-modern-kitchen-33210360/ — printed apron and labeled packaging in frame
+- `melting-chocolate` https://www.pexels.com/photo/a-melting-chocolate-on-a-stainless-bowl-6035321/ — partial lettering visible on the cooktop edge
+- `melting-chocolate` https://www.pexels.com/photo/woman-working-with-chocolate-on-kitchen-6035336/ — the cook's face is in the frame
+- `whisking-lemon-dressing` https://www.pexels.com/photo/close-up-of-hands-preparing-green-sauce-in-kitchen-36817956/ — bright green herb sauce, not a lemon, oil and mustard dressing
+- `beating-eggs` https://www.pexels.com/photo/egg-yolks-in-cooking-pan-6810882/ — whisk resting in unbeaten eggs; no action yet
+- `beating-eggs` https://www.pexels.com/photo/a-close-up-shot-of-a-person-beating-an-egg-8055132/ — eggs mixed with chopped green onion; not plain beaten eggs
+- `blending-smoothie` https://www.pexels.com/photo/close-up-photo-of-yellow-blender-5514988/ — tattooed arms fill the frame; red berry mix, not the blueberry smoothie
+- `shaking-cocktail` https://www.pexels.com/photo/portrait-of-young-man-holding-cocktail-shaker-10331376/ — the person's face is in the frame
+- `shaking-cocktail` https://www.pexels.com/photo/a-man-in-black-vest-working-in-a-bar-4485351/ — bartender's face in frame; branded bottles behind
+- `shaking-cocktail` https://www.pexels.com/photo/a-man-using-a-shaker-while-making-an-alcoholic-beverage-4485356/ — faces in frame and a poster with a readable logo
+- `shaking-cocktail` https://www.pexels.com/photo/a-bartender-preparing-a-cocktail-14161895/ — bartender's face in frame; pouring, not shaking
+- `shaking-cocktail` https://www.pexels.com/photo/close-up-of-a-bartender-putting-ice-into-a-shaker-16052387/ — pouring between shaker tins; a digital scale with a lit display in frame
+- `icing-cinnamon-rolls` https://www.pexels.com/photo/freshly-prepared-cinnamon-roll-dough-on-tray-39432442/ — pastry mat with printed brand text; rolls are unbaked, not being iced
+- `shaping-dinner-rolls` https://unsplash.com/photos/baker-shaping-dough-balls-on-a-counter-lQfKoeq029A — hands are motion-blurred; the action cannot be seen
+- `cutting-in-shortening` https://pixabay.com/photos/kitchen-dough-blender-2202232/ — pastry blender alone on white; no flour, fat or action
+- `beating-cream-cheese` https://www.pexels.com/photo/food-in-bowls-13112022/ — finished frosting with idle beaters and no hands; no action under way
+- `grating-cheddar` https://www.pexels.com/photo/crop-faceless-housewife-grating-cheese-in-kitchen-6287522/ — hard parmesan-type cheese on a rasp grater, not cheddar
+- `whipping-egg-whites` https://www.pexels.com/photo/whipped-egg-whites-19526666/ — stand-mixer whisk lifted out over finished meringue; tinted and dark, less clear than the chosen photo
+- `letting-bread-dough-rise` https://www.pexels.com/photo/rising-bread-dough-in-metal-bowl-31774870/ — dark, low-contrast frame; dough barely visible
+- `brushing-egg-wash-rolls` https://www.pexels.com/photo/brushing-egg-wash-on-a-pie-9502638/ — egg wash on a pie, not on rolls
+- `peeling-carrot` https://www.pexels.com/photo/peeling-of-vegetables-19243759/ — purple carrot with an unusual gadget peeler
+
+## Missing after the stock search (recipes then got a generated image; techniques stay without a photo, and their steps show none)
+
+- `fb-20261130-grinch-rice-krispie-treats` (videos-full): No free photo of red-and-green tinted crispy rice treats found (Unsplash, Pexels, Pixabay, Commons); only plain beige or rainbow-cereal treats, which contradict the Grinch colors.
+- `fb-20261130-onion-honey-citrus-syrup` (videos-full): No free photo of chopped red onion steeped in honey with citrus found (Unsplash, Pexels, Pixabay, Commons); only whole onions, honey jars or pickled onions.
+- `fb-20261130-husky-dog-treats` (videos-full): Every free dog-treat photo found shows bone-shaped or commercial treats; the recipe rolls apple-carrot-oat dough into balls, and no ball-shaped dog treat photo exists on Unsplash, Pexels, Pixabay or Commons.
+- `fb-20261130-stuffed-fried-catfish` (videos-ingredients-1): No free photo shows stuffed (two fillets pinned around a crab-spinach-cheese filling) fried catfish or twice-stuffed potatoes; searched Pexels (fried catfish, catfish fillet, stuffed fish fillet), Unsplash (fried catfish), Pixabay (fried catfish) and Commons (fried catfish, catfish dish, stuffed catfish, stuffed fish fried). A plain fried-catfish plate would misstate the dish.
+- `fb-20261130-bacon-onion-jam` (videos-ingredients-2): No free photo shows bacon onion jam: Pexels, Unsplash and Pixabay 'bacon jam' results are plain bacon, burgers or fruit jam; Commons had no match; 'onion jam' results are caramelized onions or onion jam with no bacon visible.
+- `fb-20261130-crispy-sweet-potato-balls` (videos-ingredients-2): No usable photo: the only true fried sweet potato ball photos are on Wikimedia Commons under CC BY-SA 4.0 (not allowed); Pexels, Unsplash and Pixabay results are white-potato balls, croquettes, sesame balls or unrelated.
+- `fb-20261130-maple-honey-marshmallows` (videos-ingredients-3): No free photo of homemade cut marshmallow squares: Unsplash, Pexels, Pixabay and Commons gave only store-bought minis, coloured or twisted marshmallows, peppermint-swirl marshmallows with candy canes, or piped dollops that read as meringues.
+- `fb-20261130-collagen-macadamia-bars` (videos-ingredients-3): No free photo of pale no-bake nut bars with blueberries: searches (blueberry nut bars, coconut bars, no-bake bars, macadamia bars) gave peanut brittle bars, lamingtons, brownies, tarts or loose nuts only; Unsplash no-bake results were all Unsplash+.
+- `fb-20261130-onion-honey-tea` (videos-ingredients-4): No free photo shows onion tea: Pexels 'onion tea' and 'onion honey' and Unsplash 'onion-tea' return only raw onions or plain tea/lemon tea; Commons search returned nothing. A plain cup of tea would mislead.
+- `fb-20261130-baby-first-food-bowl` (videos-ingredients-4): No free photo shows mashed cooked egg yolk as baby food: Pexels 'baby food egg yolk' and Unsplash 'baby-food-egg-yolk' return raw yolks, fried eggs and baking scenes; Commons returned nothing. A generic yellow baby puree would read as squash or carrot.
+- `fb-20261130-bacon-wrapped-date-dip` (videos-partial-1): No free photo shows a creamy dip with bacon-wrapped dates. Searched Pexels and Unsplash (bacon wrapped dates), Pixabay (bacon dates) and Commons (bacon wrapped dates); the only matches are bacon-wrapped dates or other bacon appetizers served on their own, which is a different dish form (finger food, not a dip).
+- `fb-20261130-cranberry-jalapeno-dip` (videos-partial-1): No free photo shows a cheese spread topped with a cranberry-jalapeño relish. Searched Pexels (cranberry jalapeno dip), Unsplash (cranberry cream cheese), Pixabay (cranberry dip) and Commons (cranberry salsa, cranberry jalapeno); the closest was a cranberry-coated cheese ball, a different form with dried cranberries and no jalapeño.
+- `fb-20261130-crab-cream-cheese-pockets` (videos-partial-1): No free photo shows boiled triangular crab and cream-cheese pockets. Every crab rangoon photo (Commons; none on Unsplash) is deep-fried, which contradicts the boiling step; Pexels crab-dumpling and boiled-wonton results are steamed or soup dumplings with unknown or pork fillings.
+- `fb-20261130-smores-cups` (videos-partial-2): no graham-crust mini s'mores cups found; no free photo of this dish found after searches on Unsplash, Pexels, Pixabay and Wikimedia Commons; only campfire s'mores, s'mores dips and sandwiches came up
+- `fb-20261130-air-fryer-smores-pie` (videos-partial-2): no cookie-dough s'mores pie cups found; no free photo of this dish found after searches on Unsplash, Pexels, Pixabay and Wikimedia Commons; only campfire s'mores, s'mores dips and sandwiches came up
+- `fb-20261130-upside-down-smores-pie` (videos-partial-2): no s'mores pie with a whipped-cream top found (Unsplash 'smores pie' returned only fruit pies; Pexels gave a toasted-meringue pie and s'mores dips; Commons had none)
+- `fb-20261130-layered-peppermint-brownies` (videos-partial-2): no layered brownie with frosting, ganache and candy cane found; candidates were peppermint bark (no brownie layer), a round peppermint cake, plain brownies or nut-topped brownies (Unsplash, Pexels x3 queries, Pixabay, Commons)
+- `healthy-20261009-power-skillet` (healthy): No free photo of a ground beef and sweet potato skillet. Searched Pexels (ground beef sweet potato skillet; sweet potato hash), Unsplash (ground beef sweet potato; sweet potato skillet), Pixabay (sweet potato ground beef) and Commons (beef sweet potato skillet; sweet potato hash beef). Closest finds were beef chili with kidney beans, ground beef with white potatoes and peas, or egg/vegetable hashes with no beef.
+- `healthy-20261009-steak-bites` (healthy): No free photo of seared steak cubes (with or without Brussels sprouts). Searched Unsplash (steak bites; steak and brussels sprouts; beef cubes skillet; garlic butter steak), Pexels (steak brussels sprouts; garlic butter steak bites; steak bites), Pixabay (steak bites) and Commons (steak bites; beef cubes pan; Brussels sprouts steak). Every result was a whole or sliced steak, a stir-fry, raw meat, or lamb with sprouts.
+- `starter-20261009-lettuce-wraps` (starter): No free photo shows a plain chicken stir-fry spooned into lettuce leaves: candidates had wonton strips and peanuts, beef or minced meat with cheese, a Vietnamese rice dish, or readable menu text. Searched Pexels (2 queries), Unsplash (2), Pixabay (1).
+- `starter-20261009-fajitas` (starter): The only accurate beef-only fajita photos (Pexels, mehmetakifarts series) cannot be brought under the 140 KB hero cap by fit.sh (149-164 KB at the lowest quality, also with tighter crops); every other sizzling-platter photo mixed chicken or shrimp with the beef, or showed cubed beef sauté. Searched Pexels (1), Unsplash (1) and reviewed 12 candidates.
+- `starter-20261009-purple-potatoes` (starter): No free photo of roasted purple potatoes exists on the sites searched: Pexels (3 queries) and Unsplash (2) return only raw or sweet potatoes, Pixabay (2) only raw Vitelotte tubers, and the one Commons cooked colorful-potato photo is CC BY-SA (not allowed).
+- `starter-20261009-beef-bowl` (starter): No free photo shows ground beef with roasted sweet potato and broccoli in a bowl: candidates were sweet-potato bean chili, white potatoes with beef chunks, a meal-prep spread, a vegetable bowl with jalapenos and cream sauce, or sliced chicken over greens. Searched Pexels (2), Unsplash (2).
+- `aip-20261009-cod-salsa` (aip-family): Seven searches (Pexels: cod mango salsa, fish with mango salsa, white fish avocado salsa, pan seared cod; Unsplash: fish mango salsa, cod fillet; Pixabay: fish mango salsa) found no white fish with mango-avocado salsa free of tomato, chili, peppers, nuts, grains or legumes. Every plated fish shown carried tomato, chili, peppers, almonds, lentils, rice or potatoes. Commons search was rate-limited.
+- `aip-20261009-bison-burgers` (aip-family): Six searches (Unsplash: bison burger lettuce wrap, lettuce-wrapped burger; Pexels: lettuce wrap burger, burger patty sweet potato fries, burger patty caramelized onions; Pixabay: bunless burger) found only burgers with buns, cheese, tomato or potato fries. No bunless patty in lettuce passed.
+- `aip-20261009-pulled-chicken` (aip-family): Four searches (Pexels: pulled chicken cabbage, shredded chicken red cabbage; Unsplash: pulled chicken, shredded chicken) found only sandwiches on buns, tacos, rice or couscous bowls, chili-topped dishes, or shredded poultry that looks like duck. No pulled chicken over braised cabbage passed.
+- `aip-20261009-plantain-hash` (aip-family): Four searches (Pexels: plantain hash, ground beef kale; Unsplash: ground beef kale skillet, fried plantain) found plantain sides with rice, beans, peanuts or spicy sauce, and beef skillets with potatoes, peas, eggs, cheese or tomato. No beef, plantain and kale hash passed.
+- `family-20261009-5` (aip-family): Seven searches (Pexels: toffee bars, chocolate toffee squares, chocolate shortbread bars; Unsplash: toffee bars, chocolate almond bars; Pixabay: toffee bars; Commons: toffee bars, which was too busy to answer) found candy bars, brittle, brownies, branded wafer bars and coconut bars. None showed a baked shortbread base under a milk-chocolate layer with almonds.
+- `simmering-chicken-soup` (technique-a): Searched Pexels and Unsplash (chicken soup pot, vegetable soup simmering): only bone broth with offal or chicken feet, vegetable soups without chicken, or pots whose contents cannot be identified.
+- `shredding-chicken` (technique-a): Searched Pexels, Unsplash and Pixabay (shredded chicken, pulled chicken): only finished dishes (tacos, arepas, sandwiches), no chicken being pulled apart with forks.
+- `searing-steak-bites` (technique-a): Searched Pexels and Unsplash (steak bites, steak cubes skillet): only stir-fries with peppers, served steak, or raw cubes; whole-steak photos would misstate the cut-up step.
+- `browning-short-ribs` (technique-a): Searched Pexels and Unsplash (short ribs dutch oven, searing short ribs): only grilled Korean short ribs, plated braised ribs or a blurry smoky pot.
+- `roasting-turkey-breast` (technique-a): Searched Pexels (roast turkey breast): results were chicken breasts; the one turkey photo is a slice being cut on a plate.
+- `basting-steak` (technique-a): Searched Pexels and Unsplash (basting steak butter): steaks with butter in a pan but no spoon basting under way.
+- `checking-internal-temperature` (technique-a): Searched Pexels and Unsplash (meat thermometer): no probe in meat except ThermoPro photos with a readable brand name on the device.
+- `whisking-lemon-dressing` (technique-b): No free photo shows an oil, lemon and Dijon dressing being whisked; results were salads with dressing poured on, a green herb sauce, or Unsplash+ images (Pexels 'whisking salad dressing', 'vinaigrette', 'whisking olive oil lemon'; Unsplash 'whisking-vinaigrette', 'salad-dressing-whisk').
+- `pressing-crumb-crust` (technique-b): No photo of crumbs being pressed into a pan; results were finished cheesecake slices and s'mores (Pexels 'graham cracker crust', 'pressing crust into pan', 'pressing cookie crumbs crust'; Unsplash 'graham-cracker-crust'; Commons).
+- `cutting-in-shortening` (technique-b): Only a studio shot of a pastry blender by itself (no action); nothing shows fat being cut into flour (Pixabay 'pastry blender', Unsplash 'pastry-blender', Commons 'pastry blender', 'cutting in butter flour').
+- `grating-cheddar` (technique-b): Every grating-cheese result is a hard cheese (parmesan type) on a rasp grater over pasta or pizza, not cheddar on a box grater (Pexels 'grating cheese', 'box grater cheddar').
+- `grating-ginger` (technique-b): Free results show whole ginger roots only; the photos of ginger being grated are Unsplash+ (Unsplash 'grating-ginger', Pexels 'grating ginger').
+- `grating-cucumber` (technique-b): No free photo of cucumber on a grater (Pexels 'grating cucumber' returned cheese and sliced cucumbers).
+- `mashing-banana` (technique-b): No photo of banana being mashed with a fork in a bowl; results were bananas crushed by hand on a colored studio backdrop or sliced bananas (Pexels 'mashing banana').
+- `melting-marshmallows` (technique-b): Results were marshmallows toasted over a fire, not melted with butter in a pot (Pexels 'melting marshmallows').
+- `beating-cream-cheese` (technique-b): Only a bowl of finished frosting with idle beaters, no hands or action shown (Pexels 'beating cream cheese').
