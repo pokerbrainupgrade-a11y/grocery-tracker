@@ -117,3 +117,7 @@ The cache name is in `sw.js`.
 **Checks.** `npm test` for the data and model rules; `tests/acceptance-browser.mjs` runs the sprint's 22
 browser checks against a served build or the live site (`PAGES_URL`); see
 `docs/2026-12-14_Guided_Recipe_Cards_Sprint_v1.md` §9 and the dated verification record in `docs/`.
+
+## Check-off and meal search (2026-12-16)
+
+Every shopping-list checkbox works the same way, including to-taste items with 0 packages (salt, pepper). Checked rows move to one "In cart" section at the bottom; a row merged from the other store checks with it. Meal Planner cards have a Search button beside Swap Meal: type 2 or more letters of a name and tap a recipe to put it in that slot. Recipes the planner cannot use are listed with the reason. Tests: `tests/checkbox-and-meal-search.test.mjs`.

@@ -1,5 +1,5 @@
-import {planner,ensurePlanner,phoenixDate,weekStart,addDays,budget,estimate,estimatePlan,collectNeeds,eligibleRecipes,allRecipes,recipeNeeds,generateWeek,calendar,identity,spendingRecords,categoryFor,isProtein} from './planner-engine.js';
-import {savePlan,linkPlan,updateInventory,recordPurchase,prepareMeal} from './planner-integration.js';
+import {planner,ensurePlanner,phoenixDate,weekStart,addDays,budget,estimate,estimatePlan,collectNeeds,eligibleRecipes,allRecipes,recipeNeeds,generateWeek,calendar,identity,spendingRecords,categoryFor,isProtein,searchMeals} from './planner-engine.js';
+import {savePlan,linkPlan,updateInventory,recordPurchase,prepareMeal,replaceMeal} from './planner-integration.js';
 import {parseRecipeIngredients} from './recipe-model.js';
 import {recipeMedia} from './recipe-view.js';
 
@@ -12,10 +12,10 @@ function check(label,id,value){const wrap=el('label',undefined,'inline-check'),f
 function disclosure(title,id){const d=el('details',undefined,'planner-disclosure');d.id=id;d.append(el('summary',title));return d;}
 const upsert=(arr,row)=>{const old=arr.find(x=>x.id===row.id);if(old)Object.assign(old,row);else arr.push(row);};
 export function mountPlanner({root,getState,change,message,openRecipe}){
- let week=weekStart(),shoppingDate=phoenixDate(),reviewId='',priceEdit=null,pantryEdit=null,essentialEdit=null,spendingEdit=null;
+ let week=weekStart(),shoppingDate=phoenixDate(),reviewId='',priceEdit=null,pantryEdit=null,essentialEdit=null,spendingEdit=null,mealSearch=null;
  const $=id=>document.getElementById(id),val=id=>$(id).value,num=id=>Number(val(id)),tick=id=>$(id).checked;
  const act=(fn,notice='Meal planner saved.')=>{const ok=change(fn,notice);if(!ok&&$('planner-feedback'))$('planner-feedback').textContent=$('status').textContent;return ok;};
- const go=next=>{try{week=weekStart(next);shoppingDate=getState().planner?.plans.find(p=>p.id===week)?.tripDate||week;render();}catch(e){message(e.message,true);}};
+ const go=next=>{try{week=weekStart(next);mealSearch=null;shoppingDate=getState().planner?.plans.find(p=>p.id===week)?.tripDate||week;render();}catch(e){message(e.message,true);}};
  function pricesFor(name,unit){const ps=planner(getState()).prices.filter(p=>identity(p.name)===identity(name));return ps.length?ps.map(p=>p.store+': '+money(p.cents)+' / '+p.size+' '+p.unit+' · '+p.source+' · '+p.updated).join('; '):'Missing package price · required unit: '+unit;}
  function editPrice(name,unit='each',record=null){priceEdit=record?.id||null;$('planner-prices').open=true;for(const [id,value]of Object.entries({'price-name':name,'price-store':record?.store||(isProtein(name)?'Sprouts':'Costco'),'price-size':record?.size||'','price-unit':record?.unit||unit,'price-dollars':record?record.cents/100:'','price-updated':record?.updated||phoenixDate(),'price-source':record?.source||'manual'}))$(id).value=value;
   const rule=planner(getState()).rules.find(r=>identity(r.name)===identity(name));$('price-preference').value=rule?.store||'auto';$('price-taxable').checked=rule?.taxable??['Household','Personal care','Clothing'].includes(categoryFor(name));$('price-protein').checked=rule?.protein||isProtein(name);$('price-name').focus();$('planner-prices').scrollIntoView?.({block:'start'});
@@ -39,6 +39,17 @@ export function mountPlanner({root,getState,change,message,openRecipe}){
   }
  }
  function renderPrices(){const box=$('planner-price-records');box.replaceChildren();const query=identity(val('price-search'));for(const p of planner(getState()).prices.filter(p=>!query||identity(p.name).includes(query))){const row=el('div',undefined,'planner-record');row.append(el('div',p.name+' · '+p.store+' · '+money(p.cents)+' / '+p.size+' '+p.unit+' · '+p.source+' · '+p.updated),button('Edit price',()=>editPrice(p.name,p.unit,p)),button('Remove price',()=>act(s=>{s.planner.prices=s.planner.prices.filter(x=>x.id!==p.id);}), 'text-button'));box.append(row);}}
+ // Search panel inside one meal card. Typing redraws only the results, so the keyboard stays up on a phone.
+ function mealSearchPanel(index){
+  const panel=el('div',undefined,'planner-search'),results=el('div',undefined,'planner-search-results'),count=el('p','','caption');panel.id='planner-search-'+index;count.setAttribute('role','status');
+  const field=input('Find a recipe for this meal','planner-search-input',mealSearch.query,'search',{autocomplete:'off',placeholder:'Type 2 or more letters'});
+  const draw=()=>{results.replaceChildren();const query=mealSearch.query.trim(),plan=planner(getState()).plans.find(p=>p.id===week),found=searchMeals(getState(),plan,index,query);
+   count.textContent=query.length<2?'Type at least 2 letters of the recipe name.':found.length?found.length+(found.length===1?' recipe':' recipes')+' found. Tap one to use it.':'No recipe name matches “'+query+'”.';
+   for(const {recipe:r,blocked}of found){const pick=button('',()=>{const before=mealSearch;mealSearch=null;if(!act(next=>replaceMeal(next,week,index,r.id),r.name+' is now in your week.')){mealSearch=before;return;}$('planner-search-toggle-'+index)?.focus();},'planner-search-pick');pick.append(el('strong',r.name),el('small',blocked||[r.kind,r.minutes?r.minutes+' min':''].filter(Boolean).join(' · ')));pick.setAttribute('aria-label',(blocked?r.name+', not available: '+blocked:'Use '+r.name));pick.disabled=!!blocked;results.append(pick);}};
+  field.children[0].addEventListener('input',()=>{mealSearch.query=field.children[0].value;draw();});
+  field.children[0].addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();mealSearch=null;render();$('planner-search-toggle-'+index)?.focus();}});
+  draw();panel.append(field,count,results);return panel;
+ }
  function render(){
   if(root.parentNode?.hidden)return;
   const opened=[...root.querySelectorAll('details')].filter(d=>d.open).map(d=>d.id),focus=document.activeElement?.id,s=getState(),p=planner(s),plan=p.plans.find(w=>w.id===week);
@@ -63,7 +74,9 @@ export function mountPlanner({root,getState,change,message,openRecipe}){
     body.append(el('p',r.dietaryLabel||r.collection||'Regular','eyebrow'),el('h3',r.name),el('p',(cost.complete?money(cost.cents):money(cost.cents)+' known · incomplete')+' standalone checkout','caption'),el('p',Math.max(0,m.servings-(plan.eaters??2))+' leftover portions'+(m.cooked?' · prepared':''),'caption'));
     const portions=input('Servings','planner-servings-'+index,m.servings,'number',{min:Math.max(2,plan.eaters),max:6,step:1});portions.children[0].disabled=m.cooked;portions.children[0].addEventListener('change',()=>act(next=>{const value=Number(portions.children[0].value);if(!Number.isInteger(value)||value<Math.max(2,plan.eaters)||value>6)throw Error('Choose 2–6 servings, enough for everyone eating.');next.planner.plans.find(x=>x.id===week).meals[index].servings=value;}));body.append(portions);
     const actions=el('div',undefined,'actions');const lock=button(m.locked?'Unlock Meal':'Lock Meal',()=>act(next=>{next.planner.plans.find(x=>x.id===week).meals[index].locked=!m.locked;}));lock.setAttribute('aria-pressed',String(m.locked));lock.disabled=m.cooked;
-    const swap=button('Swap Meal',()=>act(next=>savePlan(next,generateWeek(next,{week,tripDate:shoppingDate,previous:next.planner.plans.find(x=>x.id===week),swap:index}))));swap.disabled=m.locked||m.cooked;actions.append(lock,swap);body.append(actions);
+    const swap=button('Swap Meal',()=>act(next=>savePlan(next,generateWeek(next,{week,tripDate:shoppingDate,previous:next.planner.plans.find(x=>x.id===week),swap:index}))));swap.disabled=m.locked||m.cooked;
+    const searching=mealSearch?.index===index&&!m.locked&&!m.cooked,find=button('Search',()=>{mealSearch=mealSearch?.index===index?null:{index,query:''};render();(mealSearch?$('planner-search-input'):$('planner-search-toggle-'+index))?.focus();});find.id='planner-search-toggle-'+index;find.setAttribute('aria-label','Search for a recipe to replace '+r.name);find.setAttribute('aria-expanded',String(searching));if(searching)find.setAttribute('aria-controls','planner-search-'+index);find.disabled=m.locked||m.cooked;
+    actions.append(lock,swap,find);body.append(actions);if(searching)body.append(mealSearchPanel(index));
     const cook=button(m.cooked?'Prepared · inventory updated':'Mark prepared',()=>act(next=>prepareMeal(next,week,index),'Meal prepared. Confirmed inventory deducted.'),'text-button');cook.disabled=m.cooked;body.append(cook);card.append(body);grid.append(card);
    });root.append(grid,el('p','Per-recipe costs show separate trips; the combined checkout below shares packages and pantry stock. Images use the existing recipe gallery. Leftovers use available portions from earlier cooked meals; open days are not extra cooked recipes.','caption'));
   }

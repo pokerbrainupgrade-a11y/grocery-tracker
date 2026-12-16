@@ -54,6 +54,26 @@ export function allRecipes(s){
 // Pet food, baby food and home remedies are not household meals: never auto-scheduled (still in the gallery and addable by hand).
 const householdMeal=r=>!['Pet','Baby food','Remedy'].includes(r.recipeCategory)&&r.style!=='Home remedy';
 export function eligibleRecipes(s){const settings=planner(s).settings,f=settings.filters;return allRecipes(s).filter(r=>householdMeal(r)&&(r.collection==='Family'?f.family:r.collection==='AIP Meals'?f.aip:f.regular)&&(r.collection==='Family'||settings.mealType==='all'||r.kind===settings.mealType));}
+// Meal search: every recipe whose name matches, with the reason when the planner can't use it in this slot.
+const searchText=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+export function mealBlocker(s,plan,index,r){
+ const {settings}=planner(s),at=plan.meals.findIndex(m=>m.recipeId===r.id);
+ if(at===index)return 'Already this meal';
+ if(at>=0)return 'Already in this week';
+ if(!householdMeal(r))return 'Not a household meal';
+ const group=r.collection==='Family'?'family':r.collection==='AIP Meals'?'aip':'regular';
+ if(!settings.filters[group])return ({family:'Family',aip:'AIP',regular:'Regular'})[group]+' recipes are turned off in Household & recipe categories';
+ if(group!=='family'&&settings.mealType!=='all'&&r.kind!==settings.mealType)return r.kind+' recipe · planner is set to '+settings.mealType+' recipes';
+ try{recipeNeeds(s,r,plan.meals[index].servings);}catch{return group==='family'?'Needs planning measures first (Recipe readiness)':'Ingredients need amounts first';}
+ return '';
+}
+export function searchMeals(s,plan,index,query){
+ const terms=searchText(query).split(' ').filter(Boolean);if(terms.join('').length<2)return [];
+ const all=allRecipes(s).map(r=>({r,name:' '+searchText(r.name)}));
+ // Match the start of a word ("ench" is enchiladas, not French toast); fall back to any part of the name.
+ let found=all.filter(x=>terms.every(t=>x.name.includes(' '+t)));if(!found.length)found=all.filter(x=>terms.every(t=>x.name.includes(t)));
+ return found.map(({r})=>({recipe:r,blocked:mealBlocker(s,plan,index,r)})).sort((a,b)=>Number(!!a.blocked)-Number(!!b.blocked)||a.recipe.name.localeCompare(b.recipe.name));
+}
 export function recipeNeeds(s,r,servings){
  if(!Number.isInteger(servings)||servings<2||servings>6)throw Error('Choose 2–6 whole servings.');
  if(!r.ingredients)throw Error(r.name+': enter planning measures from the original Family card.');

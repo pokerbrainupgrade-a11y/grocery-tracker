@@ -1,12 +1,20 @@
 import {item} from './model.js';
 import {productKey,productFor,stockLine,appendStockEvent,updateStock,takeStock,convertFor} from './inventory-model.js';
 import {validDate} from './planner-schema.js';
-import {planner,ensurePlanner,identity,estimatePlan,manualItems,manualRef,recipeNeeds,allRecipes,phoenixDate,weekStart,spendingRecords} from './planner-engine.js';
+import {planner,ensurePlanner,mealBlocker,identity,estimatePlan,manualItems,manualRef,recipeNeeds,allRecipes,phoenixDate,weekStart,spendingRecords} from './planner-engine.js';
 
 export function savePlan(s,plan){
  const p=ensurePlanner(s),index=p.plans.findIndex(x=>x.id===plan.id);
  if(index<0)p.plans.push(plan);else p.plans[index]=plan;
  if(plan.linked){p.activeWeek=plan.id;refreshGroceries(s);}
+}
+// Put one chosen recipe in one slot. Servings and the other four meals stay as they are.
+export function replaceMeal(s,week,index,recipeId){
+ const plan=planner(s).plans.find(x=>x.id===week),meal=plan?.meals[index];if(!meal)throw Error('Generate the week first.');
+ if(meal.locked||meal.cooked)throw Error('Unlock the meal before replacing it; prepared meals cannot be replaced.');
+ const r=allRecipes(s).find(r=>r.id===recipeId);if(!r)throw Error('Recipe is unavailable.');
+ const blocked=mealBlocker(s,plan,index,r);if(blocked)throw Error(r.name+': '+blocked+'.');
+ const next=structuredClone(plan);next.meals[index]={recipeId,servings:meal.servings,locked:false,cooked:false};savePlan(s,next);
 }
 export function linkPlan(s,week){
  const p=ensurePlanner(s),plan=p.plans.find(x=>x.id===week);if(!plan)throw Error('Generate the week first.');
@@ -35,6 +43,11 @@ export function refreshGroceries(s){
   master.planner=metadata;
   for(const {i}of matches.filter(m=>m.i!==master))i.planner={...metadata,generated:false,override:false,amount:0,price:0,required:'Included in the combined purchase at '+line.store};
  }
+}
+// A planner row and the hand-added rows merged into it are one purchase: they check and uncheck together.
+export function setPickedUp(s,row,checked){
+ row.checked=checked;
+ if(row.planner)for(const i of ['Costco','Sprouts'].flatMap(store=>s.lists[store]))if(i.planner?.week===row.planner.week&&i.planner.key===row.planner.key)i.checked=checked;
 }
 export function synchronizeReceipts(s){
  if(!s.planner)return;
@@ -73,7 +86,8 @@ export function recordPurchase(s,{week,store,date=phoenixDate(),cents,note='',id
  commitInventory(s,draft);ensurePlanner(s).spending.push(spending);
  const savedPlan=planner(s).plans.find(x=>x.id===week);
  if(savedPlan?.overrides)savedPlan.overrides=savedPlan.overrides.filter(o=>!lines.some(l=>l.productId===productKey(s,o.name)));
- for(const i of s.lists[store])if(selectedIds.includes(i.id))i.checked=false;
+ // The trip is over: rows with nothing to receive (to-taste items, merged copies) clear with it.
+ for(const i of s.lists[store])if(selectedIds.includes(i.id)||receive&&i.checked&&i.planner?.week===week&&i.planner.amount===0)setPickedUp(s,i,false);
  refreshGroceries(s);
 }
 export function prepareMeal(s,week,index){
